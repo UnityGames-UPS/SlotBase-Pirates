@@ -1,0 +1,1131 @@
+fileFormatVersion: 2
+guid: 8ae699eba081dfa468db197f6ca6b13d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5812106944191296286
+    second: Score Numbers_0
+  - first:
+      213: -3544148516996854703
+    second: Score Numbers_1
+  - first:
+      213: 6879187770851924384
+    second: Score Numbers_2
+  - first:
+      213: 5011035721215033896
+    second: Score Numbers_3
+  - first:
+      213: -2279624475260481373
+    second: Score Numbers_4
+  - first:
+      213: 6475075610043227142
+    second: Score Numbers_5
+  - first:
+      213: -1650870162819944309
+    second: Score Numbers_6
+  - first:
+      213: -3121274525224419820
+    second: Score Numbers_7
+  - first:
+      213: 7374053259819935832
+    second: Score Numbers_8
+  - first:
+      213: 7400092764454788706
+    second: Score Numbers_9
+  - first:
+      213: 8887665856710321341
+    second: Score Numbers_10
+  - first:
+      213: -6852876046174484244
+    second: Score Numbers_11
+  - first:
+      213: -1486516449036043555
+    second: Score Numbers_12
+  - first:
+      213: -8509752527930318351
+    second: Score Numbers_13
+  - first:
+      213: 9106652173593308380
+    second: Score Numbers_14
+  - first:
+      213: 4319291090644591586
+    second: Score Numbers_15
+  - first:
+      213: -7480998190625907243
+    second: Score Numbers_16
+  - first:
+      213: 1041499912030367448
+    second: Score Numbers_17
+  - first:
+      213: 6436762103469507737
+    second: Score Numbers_18
+  - first:
+      213: 66454504216107138
+    second: Score Numbers_19
+  - first:
+      213: -3769339822525770082
+    second: Score Numbers_20
+  - first:
+      213: 2629055540460117861
+    second: Score Numbers_21
+  - first:
+      213: 9052754845923278940
+    second: Score Numbers_22
+  - first:
+      213: 8030064827432033939
+    second: Score Numbers_23
+  - first:
+      213: 6348367206432493157
+    second: Score Numbers_24
+  - first:
+      213: -5579054858000133878
+    second: Score Numbers_25
+  - first:
+      213: -4999733587638132283
+    second: Score Numbers_26
+  - first:
+      213: -4179227031271325980
+    second: Score Numbers_27
+  - first:
+      213: -4192819351950135101
+    second: Score Numbers_28
+  - first:
+      213: -5569079299229623883
+    second: Score Numbers_29
+  - first:
+      213: -1830363535187478714
+    second: Score Numbers_30
+  - first:
+      213: 6247975568043089637
+    second: Score Numbers_31
+  - first:
+      213: -8298767423275142731
+    second: Score Numbers_32
+  - first:
+      213: -2689569750323681584
+    second: Score Numbers_33
+  - first:
+      213: -3356073817045985469
+    second: Score Numbers_34
+  - first:
+      213: -7023357762542399547
+    second: Score Numbers_35
+  - first:
+      213: 6548638132415814174
+    second: Score Numbers_36
+  - first:
+      213: 2517675037367149107
+    second: Score Numbers_37
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Score Numbers_0
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 702
+        width: 244
+        height: 304
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ec85e2378f375fa0800000000000000
+      internalID: -5812106944191296286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_1
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 700
+        width: 232
+        height: 301
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15ccc2593b7a0dec0800000000000000
+      internalID: -3544148516996854703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_2
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 696
+        width: 271
+        height: 308
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a917d084d8c77f50800000000000000
+      internalID: 6879187770851924384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_3
+      rect:
+        serializedVersion: 2
+        x: 1027
+        y: 696
+        width: 254
+        height: 309
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 822c0d75076ca8540800000000000000
+      internalID: 5011035721215033896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_4
+      rect:
+        serializedVersion: 2
+        x: 1338
+        y: 698
+        width: 248
+        height: 302
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a010d22e952d50e0800000000000000
+      internalID: -2279624475260481373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_5
+      rect:
+        serializedVersion: 2
+        x: 1571
+        y: 997
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60c1c6ef5f61cd950800000000000000
+      internalID: 6475075610043227142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_6
+      rect:
+        serializedVersion: 2
+        x: 978
+        y: 872
+        width: 13
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8073d6655ee619e0800000000000000
+      internalID: -1650870162819944309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_7
+      rect:
+        serializedVersion: 2
+        x: 1268
+        y: 901
+        width: 13
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41eb5854b510fa4d0800000000000000
+      internalID: -3121274525224419820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_8
+      rect:
+        serializedVersion: 2
+        x: 1578
+        y: 893
+        width: 8
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 858e062de56e55660800000000000000
+      internalID: 7374053259819935832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_9
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 881
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26e1442792962b660800000000000000
+      internalID: 7400092764454788706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_10
+      rect:
+        serializedVersion: 2
+        x: 1268
+        y: 880
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db4269ff105575b70800000000000000
+      internalID: 8887665856710321341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_11
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 887
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce88cf94b81b5e0a0800000000000000
+      internalID: -6852876046174484244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_12
+      rect:
+        serializedVersion: 2
+        x: 1268
+        y: 858
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dda7e6e5a25de5be0800000000000000
+      internalID: -1486516449036043555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_13
+      rect:
+        serializedVersion: 2
+        x: 1579
+        y: 800
+        width: 7
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f12b36992947e980800000000000000
+      internalID: -8509752527930318351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_14
+      rect:
+        serializedVersion: 2
+        x: 1273
+        y: 844
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdc611c17e3516e70800000000000000
+      internalID: 9106652173593308380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_15
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 815
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e36163cc5431fb30800000000000000
+      internalID: 4319291090644591586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_16
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 788
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dd176a18c72e2890800000000000000
+      internalID: -7480998190625907243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_17
+      rect:
+        serializedVersion: 2
+        x: 983
+        y: 790
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8deab22e6a6247e00800000000000000
+      internalID: 1041499912030367448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_18
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 756
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9940ff89709f35950800000000000000
+      internalID: 6436762103469507737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_19
+      rect:
+        serializedVersion: 2
+        x: 1257
+        y: 720
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 288968df4081ce000800000000000000
+      internalID: 66454504216107138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_20
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 700
+        width: 27
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e961e98f66d90bbc0800000000000000
+      internalID: -3769339822525770082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_21
+      rect:
+        serializedVersion: 2
+        x: 985
+        y: 696
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56fd5efa5184c7420800000000000000
+      internalID: 2629055540460117861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_22
+      rect:
+        serializedVersion: 2
+        x: 1372
+        y: 695
+        width: 36
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5004fd9198d1ad70800000000000000
+      internalID: 9052754845923278940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_23
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 348
+        width: 264
+        height: 320
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39ed17a5a65807f60800000000000000
+      internalID: 8030064827432033939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_24
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 347
+        width: 262
+        height: 316
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56ec523d65ee91850800000000000000
+      internalID: 6348367206432493157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_25
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 653
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a011c7e6a273392b0800000000000000
+      internalID: -5579054858000133878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_26
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 343
+        width: 288
+        height: 311
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c16d31bac06d9ab0800000000000000
+      internalID: -4999733587638132283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_27
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 343
+        width: 269
+        height: 309
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4eebc5558276006c0800000000000000
+      internalID: -4179227031271325980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_28
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 621
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c0f0af830d10d5c0800000000000000
+      internalID: -4192819351950135101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_29
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 542
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b9df6332e7a6b2b0800000000000000
+      internalID: -5569079299229623883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_30
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 532
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 647725bff0e3996e0800000000000000
+      internalID: -1830363535187478714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_31
+      rect:
+        serializedVersion: 2
+        x: 1278
+        y: 516
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ee178a0da445b650800000000000000
+      internalID: 6247975568043089637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_32
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 463
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b1f91e4ffad4dc80800000000000000
+      internalID: -8298767423275142731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_33
+      rect:
+        serializedVersion: 2
+        x: 979
+        y: 363
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d62251ef8abcaad0800000000000000
+      internalID: -2689569750323681584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_34
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 33
+        width: 244
+        height: 316
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3471cf605a4dc61d0800000000000000
+      internalID: -3356073817045985469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_35
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 343
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cf8d298355088e90800000000000000
+      internalID: -7023357762542399547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_36
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 209
+        width: 20
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1ad83d6faf61ea50800000000000000
+      internalID: 6548638132415814174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Score Numbers_37
+      rect:
+        serializedVersion: 2
+        x: 469
+        y: 56
+        width: 154
+        height: 155
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33223267b1490f220800000000000000
+      internalID: 2517675037367149107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Score Numbers_0: -5812106944191296286
+      Score Numbers_1: -3544148516996854703
+      Score Numbers_10: 8887665856710321341
+      Score Numbers_11: -6852876046174484244
+      Score Numbers_12: -1486516449036043555
+      Score Numbers_13: -8509752527930318351
+      Score Numbers_14: 9106652173593308380
+      Score Numbers_15: 4319291090644591586
+      Score Numbers_16: -7480998190625907243
+      Score Numbers_17: 1041499912030367448
+      Score Numbers_18: 6436762103469507737
+      Score Numbers_19: 66454504216107138
+      Score Numbers_2: 6879187770851924384
+      Score Numbers_20: -3769339822525770082
+      Score Numbers_21: 2629055540460117861
+      Score Numbers_22: 9052754845923278940
+      Score Numbers_23: 8030064827432033939
+      Score Numbers_24: 6348367206432493157
+      Score Numbers_25: -5579054858000133878
+      Score Numbers_26: -4999733587638132283
+      Score Numbers_27: -4179227031271325980
+      Score Numbers_28: -4192819351950135101
+      Score Numbers_29: -5569079299229623883
+      Score Numbers_3: 5011035721215033896
+      Score Numbers_30: -1830363535187478714
+      Score Numbers_31: 6247975568043089637
+      Score Numbers_32: -8298767423275142731
+      Score Numbers_33: -2689569750323681584
+      Score Numbers_34: -3356073817045985469
+      Score Numbers_35: -7023357762542399547
+      Score Numbers_36: 6548638132415814174
+      Score Numbers_37: 2517675037367149107
+      Score Numbers_4: -2279624475260481373
+      Score Numbers_5: 6475075610043227142
+      Score Numbers_6: -1650870162819944309
+      Score Numbers_7: -3121274525224419820
+      Score Numbers_8: 7374053259819935832
+      Score Numbers_9: 7400092764454788706
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

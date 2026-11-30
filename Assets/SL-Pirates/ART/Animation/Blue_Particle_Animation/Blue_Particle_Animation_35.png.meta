@@ -1,0 +1,663 @@
+fileFormatVersion: 2
+guid: 240b5d9a8380f094791fd6b844ac7380
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 28514631163485459
+    second: Blue_Particle_Animation_35_0
+  - first:
+      213: -902228223397143831
+    second: Blue_Particle_Animation_35_1
+  - first:
+      213: 8182970463897402622
+    second: Blue_Particle_Animation_35_2
+  - first:
+      213: -3277734475655698155
+    second: Blue_Particle_Animation_35_3
+  - first:
+      213: -5059443601432609459
+    second: Blue_Particle_Animation_35_4
+  - first:
+      213: 438826321256324380
+    second: Blue_Particle_Animation_35_5
+  - first:
+      213: 6903411066786577263
+    second: Blue_Particle_Animation_35_6
+  - first:
+      213: 6344533131343449779
+    second: Blue_Particle_Animation_35_7
+  - first:
+      213: 6589073416743265628
+    second: Blue_Particle_Animation_35_8
+  - first:
+      213: 5997486795357581803
+    second: Blue_Particle_Animation_35_9
+  - first:
+      213: 7216644895639130421
+    second: Blue_Particle_Animation_35_10
+  - first:
+      213: 530141052391278505
+    second: Blue_Particle_Animation_35_11
+  - first:
+      213: -2077961010322800129
+    second: Blue_Particle_Animation_35_12
+  - first:
+      213: -352620126672526741
+    second: Blue_Particle_Animation_35_13
+  - first:
+      213: -622242684515226342
+    second: Blue_Particle_Animation_35_14
+  - first:
+      213: 5506444410121135952
+    second: Blue_Particle_Animation_35_15
+  - first:
+      213: 3748126479286554453
+    second: Blue_Particle_Animation_35_16
+  - first:
+      213: 505911894529461588
+    second: Blue_Particle_Animation_35_17
+  - first:
+      213: 3802611377125649050
+    second: Blue_Particle_Animation_35_18
+  - first:
+      213: 5264233439250339962
+    second: Blue_Particle_Animation_35_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Blue_Particle_Animation_35_0
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 33
+        width: 762
+        height: 924
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31d966de7ed456000800000000000000
+      internalID: 28514631163485459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_Particle_Animation_35_1
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 923
+        width: 91
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ead4160634aa73f0800000000000000
+      internalID: -902228223397143831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_Particle_Animation_35_2
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 933
+        width: 49
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efc3e1c1840cf8170800000000000000
+      internalID: 8182970463897402622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_Particle_Animation_35_3
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 750
+        width: 42
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 519ad7e4cd52382d0800000000000000
+      internalID: -3277734475655698155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_Particle_Animation_35_4
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 764
+        width: 56
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4d7c7fb9de39c9b0800000000000000
+      internalID: -5059443601432609459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_Particle_Animation_35_5
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 753
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1d1394d636071600800000000000000
+      internalID: 438826321256324380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_Particle_Animation_35_6
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 702
+        width: 66
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6b70561ac7ddcf50800000000000000
+      internalID: 6903411066786577263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_Particle_Animation_35_7
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 610
+        width: 77
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3be4c67a44f4c0850800000000000000
+      internalID: 6344533131343449779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_Particle_Animation_35_8
+      rect:
+        serializedVersion: 2
+        x: 881
+        y: 562
+        width: 98
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c55a3f3bc57117b50800000000000000
+      internalID: 6589073416743265628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_Particle_Animation_35_9
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 542
+        width: 62
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be1726ed67a5b3350800000000000000
+      internalID: 5997486795357581803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_Particle_Animation_35_10
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 528
+        width: 46
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 531d4b21c4ca62460800000000000000
+      internalID: 7216644895639130421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_Particle_Animation_35_11
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 521
+        width: 62
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a742a47a707b5700800000000000000
+      internalID: 530141052391278505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_Particle_Animation_35_12
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 435
+        width: 58
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff1099a78799923e0800000000000000
+      internalID: -2077961010322800129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_Particle_Animation_35_13
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 465
+        width: 51
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b62e701fcdd3b1bf0800000000000000
+      internalID: -352620126672526741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_Particle_Animation_35_14
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 355
+        width: 52
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1d626143995d57f0800000000000000
+      internalID: -622242684515226342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_Particle_Animation_35_15
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 252
+        width: 156
+        height: 183
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 057a4b04402da6c40800000000000000
+      internalID: 5506444410121135952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_Particle_Animation_35_16
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 354
+        width: 55
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55f4c1bac25040430800000000000000
+      internalID: 3748126479286554453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_Particle_Animation_35_17
+      rect:
+        serializedVersion: 2
+        x: 889
+        y: 159
+        width: 51
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45dc219003c550700800000000000000
+      internalID: 505911894529461588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_Particle_Animation_35_18
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 50
+        width: 57
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9aee6086e695c430800000000000000
+      internalID: 3802611377125649050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blue_Particle_Animation_35_19
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 5
+        width: 42
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a78df310c605e0940800000000000000
+      internalID: 5264233439250339962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Blue_Particle_Animation_35_0: 28514631163485459
+      Blue_Particle_Animation_35_1: -902228223397143831
+      Blue_Particle_Animation_35_10: 7216644895639130421
+      Blue_Particle_Animation_35_11: 530141052391278505
+      Blue_Particle_Animation_35_12: -2077961010322800129
+      Blue_Particle_Animation_35_13: -352620126672526741
+      Blue_Particle_Animation_35_14: -622242684515226342
+      Blue_Particle_Animation_35_15: 5506444410121135952
+      Blue_Particle_Animation_35_16: 3748126479286554453
+      Blue_Particle_Animation_35_17: 505911894529461588
+      Blue_Particle_Animation_35_18: 3802611377125649050
+      Blue_Particle_Animation_35_19: 5264233439250339962
+      Blue_Particle_Animation_35_2: 8182970463897402622
+      Blue_Particle_Animation_35_3: -3277734475655698155
+      Blue_Particle_Animation_35_4: -5059443601432609459
+      Blue_Particle_Animation_35_5: 438826321256324380
+      Blue_Particle_Animation_35_6: 6903411066786577263
+      Blue_Particle_Animation_35_7: 6344533131343449779
+      Blue_Particle_Animation_35_8: 6589073416743265628
+      Blue_Particle_Animation_35_9: 5997486795357581803
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

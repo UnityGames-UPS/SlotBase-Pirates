@@ -1,0 +1,767 @@
+fileFormatVersion: 2
+guid: d4992b9d5d0fbe24c9b0cf559e19d78b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1504842683154899504
+    second: 3 Big Ultra Slot Wheel_0
+  - first:
+      213: 7867362114999487706
+    second: 3 Big Ultra Slot Wheel_1
+  - first:
+      213: -2097485587680209263
+    second: 3 Big Ultra Slot Wheel_2
+  - first:
+      213: -2256261702053926388
+    second: 3 Big Ultra Slot Wheel_3
+  - first:
+      213: 9129782968536733339
+    second: 3 Big Ultra Slot Wheel_4
+  - first:
+      213: 8310719857681155323
+    second: 3 Big Ultra Slot Wheel_5
+  - first:
+      213: -5298319105710314283
+    second: 3 Big Ultra Slot Wheel_6
+  - first:
+      213: 4233407275236900642
+    second: 3 Big Ultra Slot Wheel_7
+  - first:
+      213: -3156558000626737560
+    second: 3 Big Ultra Slot Wheel_8
+  - first:
+      213: 7636348283656099906
+    second: 3 Big Ultra Slot Wheel_9
+  - first:
+      213: 1912635836048498369
+    second: 3 Big Ultra Slot Wheel_10
+  - first:
+      213: 7861596075126351128
+    second: 3 Big Ultra Slot Wheel_11
+  - first:
+      213: -401951021118040929
+    second: 3 Big Ultra Slot Wheel_12
+  - first:
+      213: 3285572223050595048
+    second: 3 Big Ultra Slot Wheel_13
+  - first:
+      213: -795586568219401716
+    second: 3 Big Ultra Slot Wheel_14
+  - first:
+      213: 5550939280136193684
+    second: 3 Big Ultra Slot Wheel_15
+  - first:
+      213: 6139671070360139214
+    second: 3 Big Ultra Slot Wheel_16
+  - first:
+      213: -5269709791880803330
+    second: 3 Big Ultra Slot Wheel_17
+  - first:
+      213: 7277769032819613770
+    second: 3 Big Ultra Slot Wheel_18
+  - first:
+      213: 3651682365289845178
+    second: 3 Big Ultra Slot Wheel_19
+  - first:
+      213: 8971464494292967443
+    second: 3 Big Ultra Slot Wheel_20
+  - first:
+      213: -6550029304481165170
+    second: 3 Big Ultra Slot Wheel_21
+  - first:
+      213: -6051828505896977770
+    second: 3 Big Ultra Slot Wheel_22
+  - first:
+      213: 2110004859957522620
+    second: 3 Big Ultra Slot Wheel_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: 3 Big Ultra Slot Wheel_0
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 0
+        width: 905
+        height: 1011
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ddd4bb7d89bd1be0800000000000000
+      internalID: -1504842683154899504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 3 Big Ultra Slot Wheel_1
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 776
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adc09e7192c7e2d60800000000000000
+      internalID: 7867362114999487706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 3 Big Ultra Slot Wheel_2
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 719
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 196d1d098fb34e2e0800000000000000
+      internalID: -2097485587680209263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 3 Big Ultra Slot Wheel_3
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 715
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0ae1c8afe520b0e0800000000000000
+      internalID: -2256261702053926388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 3 Big Ultra Slot Wheel_4
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 685
+        width: 22
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b961b0cfc3183be70800000000000000
+      internalID: 9129782968536733339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 3 Big Ultra Slot Wheel_5
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 660
+        width: 28
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf4ced0bdab955370800000000000000
+      internalID: 8310719857681155323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 3 Big Ultra Slot Wheel_6
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 696
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dca87558d69876b0800000000000000
+      internalID: -5298319105710314283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 3 Big Ultra Slot Wheel_7
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 686
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22fbc0ebc7510ca30800000000000000
+      internalID: 4233407275236900642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 3 Big Ultra Slot Wheel_8
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 645
+        width: 22
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86ed9bbf837a134d0800000000000000
+      internalID: -3156558000626737560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 3 Big Ultra Slot Wheel_9
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 658
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2485c7c0e42c9f960800000000000000
+      internalID: 7636348283656099906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 3 Big Ultra Slot Wheel_10
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 416
+        width: 8
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ce5a58c82c0b8a10800000000000000
+      internalID: 1912635836048498369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 3 Big Ultra Slot Wheel_11
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 384
+        width: 12
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 815e2815afff91d60800000000000000
+      internalID: 7861596075126351128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 3 Big Ultra Slot Wheel_12
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 157
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9457290dabfb6af0800000000000000
+      internalID: -401951021118040929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 3 Big Ultra Slot Wheel_13
+      rect:
+        serializedVersion: 2
+        x: 941
+        y: 173
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ea32d67782b89d20800000000000000
+      internalID: 3285572223050595048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 3 Big Ultra Slot Wheel_14
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 171
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c02e53d3b3285f4f0800000000000000
+      internalID: -795586568219401716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 3 Big Ultra Slot Wheel_15
+      rect:
+        serializedVersion: 2
+        x: 959
+        y: 129
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 496c74a7dd5e80d40800000000000000
+      internalID: 5550939280136193684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 3 Big Ultra Slot Wheel_16
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 25
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec5fe822f4e743550800000000000000
+      internalID: 6139671070360139214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 3 Big Ultra Slot Wheel_17
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 13
+        width: 75
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efb0c894dda3ed6b0800000000000000
+      internalID: -5269709791880803330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 3 Big Ultra Slot Wheel_18
+      rect:
+        serializedVersion: 2
+        x: 813
+        y: 33
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a402d864064dff460800000000000000
+      internalID: 7277769032819613770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 3 Big Ultra Slot Wheel_19
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 25
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab1d8a783c16da230800000000000000
+      internalID: 3651682365289845178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 3 Big Ultra Slot Wheel_20
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 13
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 310ac59bc6b018c70800000000000000
+      internalID: 8971464494292967443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 3 Big Ultra Slot Wheel_21
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 13
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8050061d0f9915a0800000000000000
+      internalID: -6550029304481165170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 3 Big Ultra Slot Wheel_22
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 19
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69a7d60b906930ca0800000000000000
+      internalID: -6051828505896977770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 3 Big Ultra Slot Wheel_23
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 7
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb0bd18ad3e384d10800000000000000
+      internalID: 2110004859957522620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      3 Big Ultra Slot Wheel_0: -1504842683154899504
+      3 Big Ultra Slot Wheel_1: 7867362114999487706
+      3 Big Ultra Slot Wheel_10: 1912635836048498369
+      3 Big Ultra Slot Wheel_11: 7861596075126351128
+      3 Big Ultra Slot Wheel_12: -401951021118040929
+      3 Big Ultra Slot Wheel_13: 3285572223050595048
+      3 Big Ultra Slot Wheel_14: -795586568219401716
+      3 Big Ultra Slot Wheel_15: 5550939280136193684
+      3 Big Ultra Slot Wheel_16: 6139671070360139214
+      3 Big Ultra Slot Wheel_17: -5269709791880803330
+      3 Big Ultra Slot Wheel_18: 7277769032819613770
+      3 Big Ultra Slot Wheel_19: 3651682365289845178
+      3 Big Ultra Slot Wheel_2: -2097485587680209263
+      3 Big Ultra Slot Wheel_20: 8971464494292967443
+      3 Big Ultra Slot Wheel_21: -6550029304481165170
+      3 Big Ultra Slot Wheel_22: -6051828505896977770
+      3 Big Ultra Slot Wheel_23: 2110004859957522620
+      3 Big Ultra Slot Wheel_3: -2256261702053926388
+      3 Big Ultra Slot Wheel_4: 9129782968536733339
+      3 Big Ultra Slot Wheel_5: 8310719857681155323
+      3 Big Ultra Slot Wheel_6: -5298319105710314283
+      3 Big Ultra Slot Wheel_7: 4233407275236900642
+      3 Big Ultra Slot Wheel_8: -3156558000626737560
+      3 Big Ultra Slot Wheel_9: 7636348283656099906
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

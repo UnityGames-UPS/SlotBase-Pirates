@@ -1,0 +1,715 @@
+fileFormatVersion: 2
+guid: 2eb8d089f4f14fa4dbf0550669022b98
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8286595242293616439
+    second: Congratulations Scatter Wheels Bonus Win_0
+  - first:
+      213: 3128742249233466924
+    second: Congratulations Scatter Wheels Bonus Win_1
+  - first:
+      213: -4589234105676902797
+    second: Congratulations Scatter Wheels Bonus Win_2
+  - first:
+      213: -3294843091727188792
+    second: Congratulations Scatter Wheels Bonus Win_3
+  - first:
+      213: -3738152903006522366
+    second: Congratulations Scatter Wheels Bonus Win_4
+  - first:
+      213: -5803133635430475485
+    second: Congratulations Scatter Wheels Bonus Win_5
+  - first:
+      213: -1894989674854918047
+    second: Congratulations Scatter Wheels Bonus Win_6
+  - first:
+      213: -5978360377668396195
+    second: Congratulations Scatter Wheels Bonus Win_7
+  - first:
+      213: -7191798479706023127
+    second: Congratulations Scatter Wheels Bonus Win_8
+  - first:
+      213: 5470059619853318136
+    second: Congratulations Scatter Wheels Bonus Win_9
+  - first:
+      213: 5273243458963740132
+    second: Congratulations Scatter Wheels Bonus Win_10
+  - first:
+      213: 8686119167930344260
+    second: Congratulations Scatter Wheels Bonus Win_11
+  - first:
+      213: -9040190359073306378
+    second: Congratulations Scatter Wheels Bonus Win_12
+  - first:
+      213: 2781469562302167569
+    second: Congratulations Scatter Wheels Bonus Win_13
+  - first:
+      213: -2874831797280944006
+    second: Congratulations Scatter Wheels Bonus Win_14
+  - first:
+      213: 4336145820709822298
+    second: Congratulations Scatter Wheels Bonus Win_15
+  - first:
+      213: -8678254862923484934
+    second: Congratulations Scatter Wheels Bonus Win_16
+  - first:
+      213: -1766536058693384174
+    second: Congratulations Scatter Wheels Bonus Win_17
+  - first:
+      213: -8095054310959524758
+    second: Congratulations Scatter Wheels Bonus Win_18
+  - first:
+      213: -1981944354050876531
+    second: Congratulations Scatter Wheels Bonus Win_19
+  - first:
+      213: -2379381858501604624
+    second: Congratulations Scatter Wheels Bonus Win_20
+  - first:
+      213: 9177362474362432534
+    second: Congratulations Scatter Wheels Bonus Win_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Congratulations Scatter Wheels Bonus Win_0
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 353
+        width: 126
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c0a5a90889100d80800000000000000
+      internalID: -8286595242293616439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Congratulations Scatter Wheels Bonus Win_1
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 353
+        width: 121
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c264157bf768b6b20800000000000000
+      internalID: 3128742249233466924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Congratulations Scatter Wheels Bonus Win_2
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 356
+        width: 120
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37e450c45e3cf40c0800000000000000
+      internalID: -4589234105676902797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Congratulations Scatter Wheels Bonus Win_3
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 353
+        width: 117
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cc73f63aad5642d0800000000000000
+      internalID: -3294843091727188792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Congratulations Scatter Wheels Bonus Win_4
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 356
+        width: 236
+        height: 164
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20473348db96f1cc0800000000000000
+      internalID: -3738152903006522366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Congratulations Scatter Wheels Bonus Win_5
+      rect:
+        serializedVersion: 2
+        x: 811
+        y: 351
+        width: 226
+        height: 169
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3299b0474b0277fa0800000000000000
+      internalID: -5803133635430475485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Congratulations Scatter Wheels Bonus Win_6
+      rect:
+        serializedVersion: 2
+        x: 1037
+        y: 355
+        width: 208
+        height: 165
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1685d394ee4a3b5e0800000000000000
+      internalID: -1894989674854918047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Congratulations Scatter Wheels Bonus Win_7
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 354
+        width: 164
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5b1ec549e8980da0800000000000000
+      internalID: -5978360377668396195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Congratulations Scatter Wheels Bonus Win_8
+      rect:
+        serializedVersion: 2
+        x: 1388
+        y: 351
+        width: 119
+        height: 171
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92b9de0f269913c90800000000000000
+      internalID: -7191798479706023127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Congratulations Scatter Wheels Bonus Win_9
+      rect:
+        serializedVersion: 2
+        x: 1507
+        y: 354
+        width: 122
+        height: 166
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f7b09d1e3e89eb40800000000000000
+      internalID: 5470059619853318136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Congratulations Scatter Wheels Bonus Win_10
+      rect:
+        serializedVersion: 2
+        x: 1625
+        y: 352
+        width: 118
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e59fa1bcf25e2940800000000000000
+      internalID: 5273243458963740132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Congratulations Scatter Wheels Bonus Win_11
+      rect:
+        serializedVersion: 2
+        x: 1736
+        y: 354
+        width: 67
+        height: 170
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4432339bc5b4b8870800000000000000
+      internalID: 8686119167930344260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Congratulations Scatter Wheels Bonus Win_12
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 182
+        width: 237
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f84681f3caca8280800000000000000
+      internalID: -9040190359073306378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Congratulations Scatter Wheels Bonus Win_13
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 182
+        width: 273
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11af49e74d3c99620800000000000000
+      internalID: 2781469562302167569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Congratulations Scatter Wheels Bonus Win_14
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 184
+        width: 260
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a70521e36bb8a18d0800000000000000
+      internalID: -2874831797280944006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Congratulations Scatter Wheels Bonus Win_15
+      rect:
+        serializedVersion: 2
+        x: 915
+        y: 182
+        width: 188
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5f14b966a51d2c30800000000000000
+      internalID: 4336145820709822298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Congratulations Scatter Wheels Bonus Win_16
+      rect:
+        serializedVersion: 2
+        x: 1121
+        y: 181
+        width: 160
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af0b3297e25a09780800000000000000
+      internalID: -8678254862923484934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Congratulations Scatter Wheels Bonus Win_17
+      rect:
+        serializedVersion: 2
+        x: 1278
+        y: 182
+        width: 81
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21889aa60d00c77e0800000000000000
+      internalID: -1766536058693384174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Congratulations Scatter Wheels Bonus Win_18
+      rect:
+        serializedVersion: 2
+        x: 1358
+        y: 181
+        width: 154
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6453cd5ef698af80800000000000000
+      internalID: -8095054310959524758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Congratulations Scatter Wheels Bonus Win_19
+      rect:
+        serializedVersion: 2
+        x: 1522
+        y: 181
+        width: 126
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8bd43c5c18be74e0800000000000000
+      internalID: -1981944354050876531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Congratulations Scatter Wheels Bonus Win_20
+      rect:
+        serializedVersion: 2
+        x: 1644
+        y: 181
+        width: 42
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fac0036eccbafed0800000000000000
+      internalID: -2379381858501604624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Congratulations Scatter Wheels Bonus Win_21
+      rect:
+        serializedVersion: 2
+        x: 1686
+        y: 181
+        width: 80
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61c6f53fb8a8c5f70800000000000000
+      internalID: 9177362474362432534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Congratulations Scatter Wheels Bonus Win_0: -8286595242293616439
+      Congratulations Scatter Wheels Bonus Win_1: 3128742249233466924
+      Congratulations Scatter Wheels Bonus Win_10: 5273243458963740132
+      Congratulations Scatter Wheels Bonus Win_11: 8686119167930344260
+      Congratulations Scatter Wheels Bonus Win_12: -9040190359073306378
+      Congratulations Scatter Wheels Bonus Win_13: 2781469562302167569
+      Congratulations Scatter Wheels Bonus Win_14: -2874831797280944006
+      Congratulations Scatter Wheels Bonus Win_15: 4336145820709822298
+      Congratulations Scatter Wheels Bonus Win_16: -8678254862923484934
+      Congratulations Scatter Wheels Bonus Win_17: -1766536058693384174
+      Congratulations Scatter Wheels Bonus Win_18: -8095054310959524758
+      Congratulations Scatter Wheels Bonus Win_19: -1981944354050876531
+      Congratulations Scatter Wheels Bonus Win_2: -4589234105676902797
+      Congratulations Scatter Wheels Bonus Win_20: -2379381858501604624
+      Congratulations Scatter Wheels Bonus Win_21: 9177362474362432534
+      Congratulations Scatter Wheels Bonus Win_3: -3294843091727188792
+      Congratulations Scatter Wheels Bonus Win_4: -3738152903006522366
+      Congratulations Scatter Wheels Bonus Win_5: -5803133635430475485
+      Congratulations Scatter Wheels Bonus Win_6: -1894989674854918047
+      Congratulations Scatter Wheels Bonus Win_7: -5978360377668396195
+      Congratulations Scatter Wheels Bonus Win_8: -7191798479706023127
+      Congratulations Scatter Wheels Bonus Win_9: 5470059619853318136
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

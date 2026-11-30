@@ -1,0 +1,741 @@
+fileFormatVersion: 2
+guid: 4a6c5d4436b4b104183057fa4efa6d15
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1566697158469062613
+    second: Press A Button_0
+  - first:
+      213: 4386563957229724889
+    second: Press A Button_1
+  - first:
+      213: 3010102567154014773
+    second: Press A Button_2
+  - first:
+      213: 4158227099858819185
+    second: Press A Button_3
+  - first:
+      213: 4469700991359722153
+    second: Press A Button_4
+  - first:
+      213: -7955896728588041412
+    second: Press A Button_5
+  - first:
+      213: -1824961867630709358
+    second: Press A Button_6
+  - first:
+      213: -8763486906220023953
+    second: Press A Button_7
+  - first:
+      213: 7254463806237370228
+    second: Press A Button_8
+  - first:
+      213: -2849709207072126634
+    second: Press A Button_9
+  - first:
+      213: 5817995265895050589
+    second: Press A Button_10
+  - first:
+      213: -2573645252243237535
+    second: Press A Button_11
+  - first:
+      213: -3729722086354824868
+    second: Press A Button_12
+  - first:
+      213: -8341722560155168376
+    second: Press A Button_13
+  - first:
+      213: 4184430997219113740
+    second: Press A Button_14
+  - first:
+      213: -5171894517927664429
+    second: Press A Button_15
+  - first:
+      213: -7887279923211330732
+    second: Press A Button_16
+  - first:
+      213: -3767564256788656769
+    second: Press A Button_17
+  - first:
+      213: 2004620799499373207
+    second: Press A Button_18
+  - first:
+      213: 7629691037432737753
+    second: Press A Button_19
+  - first:
+      213: -6665180200309360357
+    second: Press A Button_20
+  - first:
+      213: -8860740977273440400
+    second: Press A Button_21
+  - first:
+      213: 1440287495088384769
+    second: Press A Button_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Press A Button_0
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 624
+        width: 80
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2076de2c39f14ae0800000000000000
+      internalID: -1566697158469062613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Press A Button_1
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 624
+        width: 143
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d4a5379da430ec30800000000000000
+      internalID: 4386563957229724889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Press A Button_2
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 623
+        width: 78
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53ad4bc265806c920800000000000000
+      internalID: 3010102567154014773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Press A Button_3
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 623
+        width: 78
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 178dc7e148df4b930800000000000000
+      internalID: 4158227099858819185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Press A Button_4
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 623
+        width: 84
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a22532ce51970e30800000000000000
+      internalID: 4469700991359722153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Press A Button_5
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 625
+        width: 82
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3341d6d31af69190800000000000000
+      internalID: -7955896728588041412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Press A Button_6
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 623
+        width: 80
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 295fc37b9de6ca6e0800000000000000
+      internalID: -1824961867630709358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Press A Button_7
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 623
+        width: 215
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6fe7f8f617d16680800000000000000
+      internalID: -8763486906220023953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Press A Button_8
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 624
+        width: 85
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 477e4be55680da460800000000000000
+      internalID: 7254463806237370228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Press A Button_9
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 454
+        width: 141
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6594e47139cc378d0800000000000000
+      internalID: -2849709207072126634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Press A Button_10
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 457
+        width: 70
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5d24988edbadb050800000000000000
+      internalID: 5817995265895050589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Press A Button_11
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 457
+        width: 67
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 165db226743984cd0800000000000000
+      internalID: -2573645252243237535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Press A Button_12
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 458
+        width: 34
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5154ebf58d5d3cc0800000000000000
+      internalID: -3729722086354824868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Press A Button_13
+      rect:
+        serializedVersion: 2
+        x: 635
+        y: 457
+        width: 75
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 881d613278f3c3c80800000000000000
+      internalID: -8341722560155168376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Press A Button_14
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 285
+        width: 72
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0bf06862d5121a30800000000000000
+      internalID: 4184430997219113740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Press A Button_15
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 284
+        width: 74
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d4a12b765db938b0800000000000000
+      internalID: -5171894517927664429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Press A Button_16
+      rect:
+        serializedVersion: 2
+        x: 350
+        y: 285
+        width: 72
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45b1becc2b0ca8290800000000000000
+      internalID: -7887279923211330732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Press A Button_17
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 284
+        width: 70
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7d47a5154ce6bbc0800000000000000
+      internalID: -3767564256788656769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Press A Button_18
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 284
+        width: 69
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79a05870ff7d1db10800000000000000
+      internalID: 2004620799499373207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Press A Button_19
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 285
+        width: 72
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dfe820239b12e960800000000000000
+      internalID: 7629691037432737753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Press A Button_20
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 285
+        width: 55
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b19f794ebe58083a0800000000000000
+      internalID: -6665180200309360357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Press A Button_21
+      rect:
+        serializedVersion: 2
+        x: 709
+        y: 285
+        width: 57
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0777ed20703580580800000000000000
+      internalID: -8860740977273440400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Press A Button_22
+      rect:
+        serializedVersion: 2
+        x: 765
+        y: 285
+        width: 55
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10b2e2788ddecf310800000000000000
+      internalID: 1440287495088384769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Press A Button_0: -1566697158469062613
+      Press A Button_1: 4386563957229724889
+      Press A Button_10: 5817995265895050589
+      Press A Button_11: -2573645252243237535
+      Press A Button_12: -3729722086354824868
+      Press A Button_13: -8341722560155168376
+      Press A Button_14: 4184430997219113740
+      Press A Button_15: -5171894517927664429
+      Press A Button_16: -7887279923211330732
+      Press A Button_17: -3767564256788656769
+      Press A Button_18: 2004620799499373207
+      Press A Button_19: 7629691037432737753
+      Press A Button_2: 3010102567154014773
+      Press A Button_20: -6665180200309360357
+      Press A Button_21: -8860740977273440400
+      Press A Button_22: 1440287495088384769
+      Press A Button_3: 4158227099858819185
+      Press A Button_4: 4469700991359722153
+      Press A Button_5: -7955896728588041412
+      Press A Button_6: -1824961867630709358
+      Press A Button_7: -8763486906220023953
+      Press A Button_8: 7254463806237370228
+      Press A Button_9: -2849709207072126634
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

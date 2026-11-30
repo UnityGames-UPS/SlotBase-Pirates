@@ -1,0 +1,429 @@
+fileFormatVersion: 2
+guid: 75ed1fc1bd14fd344a4de86eabb0b43e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3149627615179968467
+    second: Ultra Wheel Slot Numbers_1_0
+  - first:
+      213: 1241120310538763336
+    second: Ultra Wheel Slot Numbers_1_1
+  - first:
+      213: -4174372534726240095
+    second: Ultra Wheel Slot Numbers_1_2
+  - first:
+      213: 2669083026859556735
+    second: Ultra Wheel Slot Numbers_1_3
+  - first:
+      213: 9026416497987177022
+    second: Ultra Wheel Slot Numbers_1_4
+  - first:
+      213: -8158166445256041729
+    second: Ultra Wheel Slot Numbers_1_5
+  - first:
+      213: -4013457607649651116
+    second: Ultra Wheel Slot Numbers_1_6
+  - first:
+      213: -7443190455646333873
+    second: Ultra Wheel Slot Numbers_1_7
+  - first:
+      213: 1064294087925804753
+    second: Ultra Wheel Slot Numbers_1_8
+  - first:
+      213: -4942350929669158625
+    second: Ultra Wheel Slot Numbers_1_9
+  - first:
+      213: -6541403640341867234
+    second: Ultra Wheel Slot Numbers_1_10
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Ultra Wheel Slot Numbers_1_0
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 683
+        width: 175
+        height: 264
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3df0099e0a9b5bb20800000000000000
+      internalID: 3149627615179968467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ultra Wheel Slot Numbers_1_1
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 683
+        width: 117
+        height: 258
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84c7f21c858593110800000000000000
+      internalID: 1241120310538763336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ultra Wheel Slot Numbers_1_2
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 680
+        width: 199
+        height: 270
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a8de73eb46a116c0800000000000000
+      internalID: -4174372534726240095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ultra Wheel Slot Numbers_1_3
+      rect:
+        serializedVersion: 2
+        x: 807
+        y: 680
+        width: 171
+        height: 264
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7ffcfb1fdc7a0520800000000000000
+      internalID: 2669083026859556735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ultra Wheel Slot Numbers_1_4
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 381
+        width: 184
+        height: 261
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3a404d1bf5444d70800000000000000
+      internalID: 9026416497987177022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ultra Wheel Slot Numbers_1_5
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 381
+        width: 174
+        height: 261
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffa900487de58ce80800000000000000
+      internalID: -8158166445256041729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ultra Wheel Slot Numbers_1_6
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 381
+        width: 178
+        height: 265
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45614fee1955d48c0800000000000000
+      internalID: -4013457607649651116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ultra Wheel Slot Numbers_1_7
+      rect:
+        serializedVersion: 2
+        x: 803
+        y: 383
+        width: 180
+        height: 257
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f445f9f57b974b890800000000000000
+      internalID: -7443190455646333873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ultra Wheel Slot Numbers_1_8
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 64
+        width: 184
+        height: 265
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dead5785d125ce00800000000000000
+      internalID: 1064294087925804753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ultra Wheel Slot Numbers_1_9
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 64
+        width: 182
+        height: 265
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f198fb1e30e396bb0800000000000000
+      internalID: -4942350929669158625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Ultra Wheel Slot Numbers_1_10
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 85
+        width: 73
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e15d9f40c044835a0800000000000000
+      internalID: -6541403640341867234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Ultra Wheel Slot Numbers_1_0: 3149627615179968467
+      Ultra Wheel Slot Numbers_1_1: 1241120310538763336
+      Ultra Wheel Slot Numbers_1_10: -6541403640341867234
+      Ultra Wheel Slot Numbers_1_2: -4174372534726240095
+      Ultra Wheel Slot Numbers_1_3: 2669083026859556735
+      Ultra Wheel Slot Numbers_1_4: 9026416497987177022
+      Ultra Wheel Slot Numbers_1_5: -8158166445256041729
+      Ultra Wheel Slot Numbers_1_6: -4013457607649651116
+      Ultra Wheel Slot Numbers_1_7: -7443190455646333873
+      Ultra Wheel Slot Numbers_1_8: 1064294087925804753
+      Ultra Wheel Slot Numbers_1_9: -4942350929669158625
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
