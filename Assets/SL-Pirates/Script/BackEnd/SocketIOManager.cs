@@ -347,7 +347,7 @@ public class SocketIOManager : MonoBehaviour
 
   private void OnResultReceived(string jsonData)
   {
-    if (!jsonData.Contains("\"id\":\"ResultData\""))
+    if (!jsonData.Contains("\"id\":\"ResultData\"") && !jsonData.Contains("\"matrix\""))
     {
       return;
     }
@@ -603,13 +603,13 @@ public class SocketIOManager : MonoBehaviour
   {
     Debug.Log($"[SocketIO] Spin request: betIndex={betIndex}, isFreeSpin={isFreeSpin}");
 
+    // TODO PIRATES: confirm spin payload with backend (spins field / free spins)
     var request = new SpinRequest
     {
       type = "SPIN",
       payload = new SpinPayload
       {
-        betIndex = betIndex,
-        isFreeSpin = isFreeSpin
+        betIndex = betIndex
       }
     };
 

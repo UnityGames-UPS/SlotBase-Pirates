@@ -251,7 +251,6 @@ public class SpinRequest
 public class SpinPayload
 {
     public int betIndex;
-    public bool isFreeSpin;
 }
 
 [Serializable]
