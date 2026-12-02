@@ -773,8 +773,8 @@ public class GameManager : MonoBehaviour
 
     internal double GetTotalPay()
     {
-        double divisor = (gameConfig != null && gameConfig.creditDivisor > 0) ? gameConfig.creditDivisor : 25;
-        return currentBetAmount * divisor;
+        double lines = (gameConfig != null && gameConfig.paylineCount > 0) ? gameConfig.paylineCount : 30;
+        return currentBetAmount * lines;
     }
 
     internal bool CanAffordBet()
@@ -796,7 +796,7 @@ public class GameManager : MonoBehaviour
     {
         if (matrix == null) return false;
 
-        int scatterId = gameConfig != null ? gameConfig.scatterSymbolId : 12;
+        int scatterId = gameConfig != null ? gameConfig.scatterSymbolId : PiratesSymbols.ScatterWheel;
 
         foreach (var col in matrix)
         {

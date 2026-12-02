@@ -314,12 +314,12 @@ public class SlotView : MonoBehaviour
 
         for (int i = 0; i < visibleStartIndex; i++)
         {
-            reel.images[i].sprite = GetSymbolSprite(Random.Range(0, 10));
+            reel.images[i].sprite = GetSymbolSprite(Random.Range(0, 9));
         }
 
         for (int i = visibleStartIndex + rowCount; i < reel.images.Count; i++)
         {
-            reel.images[i].sprite = GetSymbolSprite(Random.Range(0, 10));
+            reel.images[i].sprite = GetSymbolSprite(Random.Range(0, 9));
         }
 
         if (isInitial && reelTransforms[columnIndex] != null)
@@ -477,7 +477,7 @@ public class SlotView : MonoBehaviour
             reel.images[i].sprite = reel.images[i - 1].sprite;
         }
 
-        reel.images[0].sprite = GetSymbolSprite(Random.Range(0, 10));
+        reel.images[0].sprite = GetSymbolSprite(Random.Range(0, 9));
     }
 
     #endregion
@@ -579,7 +579,7 @@ public class SlotView : MonoBehaviour
         if (currentDisplayMatrix != null && columnIndex < currentDisplayMatrix.Count)
         {
             bool hasWild = false;
-            int wildId = gameManager?.gameConfig != null ? gameManager.gameConfig.wildSymbolId : 10;
+            int wildId = gameManager?.gameConfig != null ? gameManager.gameConfig.wildSymbolId : PiratesSymbols.Wild;
             foreach (int sym in currentDisplayMatrix[columnIndex])
             {
                 if (sym == wildId) hasWild = true;
@@ -667,7 +667,7 @@ public class SlotView : MonoBehaviour
         for (int row = 0; row < currentDisplayMatrix[col].Count; row++)
         {
             int symId = currentDisplayMatrix[col][row];
-            int wildId = gameManager?.gameConfig != null ? gameManager.gameConfig.wildSymbolId : 10;
+            int wildId = gameManager?.gameConfig != null ? gameManager.gameConfig.wildSymbolId : PiratesSymbols.Wild;
             bool isWild = (symId == wildId);
             
             if (isWild)

@@ -311,8 +311,8 @@ public class SocketIOManager : MonoBehaviour
 
     try
     {
-      var initData = JsonConvert.DeserializeObject<InitData>(jsonData);
-      var gameConfig = InitDataConverter.ConvertToGameConfig(initData);
+      var initData = JsonConvert.DeserializeObject<PiratesInitData>(jsonData);
+      var gameConfig = InitDataConverter.ConvertPiratesInit(initData);
       var playerData = InitDataConverter.ConvertToPlayerData(initData.player);
       var initialMatrix = GenerateRandomMatrix(gameConfig.rowCount);
 
@@ -695,7 +695,7 @@ public class SocketIOManager : MonoBehaviour
       var column = new List<int>();
       for (int row = 0; row < rowCount; row++)
       {
-        column.Add(UnityEngine.Random.Range(0, 10));
+        column.Add(UnityEngine.Random.Range(0, 9));
       }
       matrix.Add(column);
     }

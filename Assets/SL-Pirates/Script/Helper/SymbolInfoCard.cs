@@ -139,16 +139,17 @@ public class SymbolInfoCard : MonoBehaviour
 
         string symbolNameLower = symbolInfo != null ? (symbolInfo.name ?? "").ToLower() : "";
 
-        // Check if special symbol: Wild (ID 10), USpin (ID 11), MoneyBag (ID 12)
-        bool isWild = (symbolId == 10) || (symbolInfo != null && symbolInfo.isWild) || symbolNameLower.Contains("wild");
-        bool isUSpin = (symbolId == 11) || symbolNameLower.Contains("uspin");
-        bool isMoneyBag = (symbolId == 12) || symbolNameLower.Contains("moneybag") || symbolNameLower.Contains("money bag");
+        // Check if special symbol: Wild (ID 9), TempleRiches (ID 10), ScatterWheel (ID 11), UltraWheel (ID 12)
+        bool isWild = (symbolId == PiratesSymbols.Wild) || (symbolInfo != null && symbolInfo.isWild) || symbolNameLower.Contains("wild");
+        bool isTempleRiches = (symbolId == PiratesSymbols.TempleRiches) || symbolNameLower.Contains("templerich");
+        bool isUSpin = (symbolId == PiratesSymbols.ScatterWheel) || symbolNameLower.Contains("uspin") || symbolNameLower.Contains("scatter");
+        bool isMoneyBag = (symbolId == PiratesSymbols.UltraWheel) || symbolNameLower.Contains("moneybag") || symbolNameLower.Contains("money bag") || symbolNameLower.Contains("ultrawheel");
 
-        if (isWild || isUSpin || isMoneyBag)
+        if (isWild || isTempleRiches || isUSpin || isMoneyBag)
         {
             // SPECIAL SYMBOL: Text alignment CENTER
             infoText.alignment = TextAlignmentOptions.Center;
-            infoText.enableWordWrapping = true;
+            infoText.textWrappingMode = TextWrappingModes.Normal;
 if (isUSpin)
 {
     infoText.text = "3 or more Scatter Wheel symbols in any position trigger the Scatter Wheel feature.";
@@ -157,7 +158,7 @@ else if (isMoneyBag)
 {
     infoText.text = "3 Ultra Wheel symbols on reels 2, 3 and 4 trigger the Ultra Wheel Bonus.";
 }
-else if (isWild)
+else if (isWild || isTempleRiches)
 {
     infoText.text = "Substitutes for all symbols except Scatter Wheel, Temple Riches and Ultra Wheel. Becomes a 2X–5X multiplier when part of a win.";
 }
@@ -166,36 +167,17 @@ else if (isWild)
         {
             // NORMAL SYMBOL: Text alignment FLUSH
             infoText.alignment = TextAlignmentOptions.Flush;
-            infoText.enableWordWrapping = false;
-
-            double betFactor = 1.0;
-            if (gameManager != null)
-            {
-                if (gameManager.currentBetAmount > 0)
-                {
-                    betFactor = gameManager.currentBetAmount;
-                }
-                else if (gameManager.gameConfig != null && gameManager.gameConfig.availableBets != null &&
-                         gameManager.gameConfig.availableBets.Count > gameManager.currentBetIndex &&
-                         gameManager.currentBetIndex >= 0)
-                {
-                    betFactor = gameManager.gameConfig.availableBets[gameManager.currentBetIndex];
-                }
-                else
-                {
-                    betFactor = gameManager.currentBetIndex + 1;
-                }
-            }
+            infoText.textWrappingMode = TextWrappingModes.NoWrap;
 
             if (symbolInfo != null && symbolInfo.multipliers != null && symbolInfo.multipliers.Count > 0)
             {
                 List<string> lines = new List<string>();
                 int currentMatch = 5;
 
-                for (int m = 0; m < symbolInfo.multipliers.Count; m++)
+                for (int m = 0; m < symbolInfo.multipliers.Count && currentMatch >= 3; m++)
                 {
-                    double payout = symbolInfo.multipliers[m] * betFactor;
-                    lines.Add($"<color=#FFC700>X{currentMatch}</color>   {payout.ToString("0.###")}");
+                    double payout = symbolInfo.multipliers[m];
+                    lines.Add($"<color=#FFC700>{currentMatch}x</color>  {payout.ToString("0.###")}");
                     currentMatch--;
                 }
 

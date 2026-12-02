@@ -776,9 +776,10 @@ public class UIManager : MonoBehaviour
         if (gameManager.gameConfig == null) return;
 
         double totalPay = gameManager.GetTotalPay();
+        string formatted = totalPay.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
 
-        if (betAmountText) betAmountText.text = FormatAmount(totalPay);
-        if (betAmountTextPortrait) betAmountTextPortrait.text = "TOTAL PAY : " + FormatAmount(totalPay);
+        if (betAmountText) betAmountText.text = formatted;
+        if (betAmountTextPortrait) betAmountTextPortrait.text = "TOTAL PAY : " + formatted;
 
         UpdateBetButtonStates();
         UpdateGameRulesDynamicTexts();
@@ -1308,6 +1309,11 @@ public class UIManager : MonoBehaviour
     private string FormatJackpotValue(string val)
     {
         if (string.IsNullOrEmpty(val)) return "$0.00";
+        string cleaned = val.TrimStart('$').Replace(",", "");
+        if (double.TryParse(cleaned, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out double num))
+        {
+            return "$" + num.ToString("N2", System.Globalization.CultureInfo.InvariantCulture);
+        }
         return val.StartsWith("$") ? val : "$" + val;
     }
 

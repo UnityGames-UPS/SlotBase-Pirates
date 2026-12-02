@@ -427,29 +427,49 @@ public class JackpotOpenPayload
 
 #region Game Configuration (Client Side Converted)
 
+public static class PiratesSymbols
+{
+    public const int Anchor = 0;
+    public const int Cannon = 1;
+    public const int Hat = 2;
+    public const int Pirate = 3;
+    public const int Bomb = 4;
+    public const int A = 5;
+    public const int K = 6;
+    public const int Q = 7;
+    public const int J = 8;
+    public const int Wild = 9;
+    public const int TempleRiches = 10;
+    public const int ScatterWheel = 11;
+    public const int UltraWheel = 12;
+}
+
 [Serializable]
 public class GameConfig
 {
     public int reelCount = 5;
     public int rowCount = 3;
     public int symbolCount = 13;
-    public int paylineCount = 243;
+    public int paylineCount = 30;
     public List<List<int>> paylines;
     public List<double> availableBets;
     public List<SymbolInfo> symbols;
 
-    // Wild configuration
-    public int wildSymbolId = 10;      // Base wild (10)
+    // Wild & Special Symbol configuration
+    public int wildSymbolId = PiratesSymbols.Wild;
+    public int scatterSymbolId = PiratesSymbols.ScatterWheel;
+    public int templeRichesSymbolId = PiratesSymbols.TempleRiches;
+    public int ultraWheelSymbolId = PiratesSymbols.UltraWheel;
 
-    // Scatter configuration
-    public int scatterSymbolId = 11;   // USpin is ID 11
-
-    public int betMultiplier = 1;      // CNY is cash-bet based, multiplier default is 1
-    public double creditDivisor = 25;  // Credit divisor sent in initData
+    public int betMultiplier = 1;
+    public double creditDivisor = 30;  // TODO PIRATES: remove creditDivisor after 4.5
     public int maxWinMultiplier = 10000;
     public int minWinMultiplier = 10;
     public int initialFreeSpins = 12;
     public ExtraSpinsData extraSpinsData; // Keep to avoid compilation error in UI
+
+    // Pirates features
+    public PiratesFeatures piratesFeatures;
 
     // uSpin
     public List<USpinSegment> uSpinSegments;
@@ -625,6 +645,48 @@ public enum WinPopupType
 /// </summary>
 public static class InitDataConverter
 {
+    internal static GameConfig ConvertPiratesInit(PiratesInitData serverData)
+    {
+        int totalLines = (serverData.gameData != null && serverData.gameData.totalLines > 0)
+            ? serverData.gameData.totalLines
+            : 30;
+
+        var config = new GameConfig
+        {
+            reelCount = 5,
+            rowCount = 3,
+            symbolCount = serverData.uiData?.paylines?.symbols != null ? serverData.uiData.paylines.symbols.Count : 13,
+            paylineCount = totalLines,
+            paylines = serverData.gameData?.lines,
+            availableBets = serverData.gameData?.bets,
+            creditDivisor = totalLines, // TODO PIRATES: remove creditDivisor after 4.5
+            betMultiplier = 1,
+            wildSymbolId = PiratesSymbols.Wild,
+            scatterSymbolId = PiratesSymbols.ScatterWheel,
+            templeRichesSymbolId = PiratesSymbols.TempleRiches,
+            ultraWheelSymbolId = PiratesSymbols.UltraWheel,
+            piratesFeatures = serverData.features,
+            symbols = new List<SymbolInfo>()
+        };
+
+        if (serverData.uiData?.paylines?.symbols != null)
+        {
+            foreach (var s in serverData.uiData.paylines.symbols)
+            {
+                config.symbols.Add(new SymbolInfo
+                {
+                    id = s.id,
+                    name = s.name,
+                    multipliers = new List<double> { s.payout5x, s.payout4x, s.payout3x },
+                    isWild = s.id == PiratesSymbols.Wild,
+                    isScatter = s.id == PiratesSymbols.ScatterWheel
+                });
+            }
+        }
+
+        return config;
+    }
+
     internal static GameConfig ConvertToGameConfig(InitData serverData)
     {
         var config = new GameConfig
@@ -708,7 +770,7 @@ public static class InitDataConverter
     internal static SpinResult ConvertServerResponseToSpinResult(ServerSpinResponse serverResponse, double currentBalance, double betAmount, GameConfig gameConfig)
     {
         double winAmountVal = serverResponse.payload.winAmount > 0 ? serverResponse.payload.winAmount : serverResponse.payload.totalWin;
-        double totalPay = (gameConfig != null && gameConfig.creditDivisor > 0) ? betAmount * gameConfig.creditDivisor : betAmount * 25;
+        double totalPay = (gameConfig != null && gameConfig.paylineCount > 0) ? betAmount * gameConfig.paylineCount : betAmount * 30;
         double newBalance = serverResponse.player?.balance ?? CalculateNewBalance(currentBalance, totalPay, winAmountVal);
 
         int spinsRemaining = 0;
