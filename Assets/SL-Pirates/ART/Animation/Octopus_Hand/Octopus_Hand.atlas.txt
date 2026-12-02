@@ -1,0 +1,9 @@
+Octopus_Hand.png
+size:484,397
+filter:Linear,Linear
+pma:true
+O_Hand
+bounds:271,58,211,337
+offsets:52,17,307,375
+Shadow
+bounds:2,2,267,393

@@ -1,0 +1,9 @@
+Octopus_&_Bone.png
+size:690,352
+filter:Linear,Linear
+pma:true
+Bone
+bounds:406,10,282,340
+Shadow
+bounds:2,2,348,402
+rotate:90
