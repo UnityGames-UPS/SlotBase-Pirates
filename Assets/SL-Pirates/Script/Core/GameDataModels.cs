@@ -237,6 +237,162 @@ public class ServerFreeGamesResult
 }
 
 // ============================================================================
+// Pirates Server Communication Models
+// ============================================================================
+
+[Serializable]
+public class PiratesInitData
+{
+    public string id = "initData";
+    public ServerGameData gameData;
+    public PiratesFeatures features;
+    public PiratesUIData uiData;
+    public ServerPlayer player;
+    public JackpotData jackpotData;
+}
+
+[Serializable]
+public class PiratesFeatures
+{
+    public int totalLines;
+    public TempleRichesFeature templeRiches;
+    public WildMultiplierFeature wildMultiplier;
+    public ScatterWheelFeature scatterWheel;
+    public UltraWheelFeature ultraWheel;
+    public NonMatchingPiratesPayFeature nonMatchingPiratesPay;
+}
+
+[Serializable]
+public class TempleRichesFeature
+{
+    public bool enabled;
+    public int multiplier;
+    public List<int> excludedSymbols;
+}
+
+[Serializable]
+public class WildMultiplierFeature
+{
+    public bool enabled;
+    public List<int> multipliers;
+    public int maxCumulative;
+}
+
+[Serializable]
+public class ScatterWheelFeature
+{
+    public bool enabled;
+    public int minTriggerCount;
+    public int wheelCount;
+    public List<ScatterWheelDef> wheels;
+}
+
+[Serializable]
+public class ScatterWheelDef
+{
+    public int wheelId;
+    public List<int> awards;
+}
+
+[Serializable]
+public class UltraWheelFeature
+{
+    public bool enabled;
+    public int minTriggerCount;
+    public List<int> triggerReels;
+    public List<int> wheel1Awards;
+    public List<int> wheel2Awards;
+    public List<int> wheel3Awards;
+}
+
+[Serializable]
+public class NonMatchingPiratesPayFeature
+{
+    public bool enabled;
+    public List<int> symbolIds;
+    public int payout5x;
+    public int payout4x;
+    public int payout3x;
+}
+
+[Serializable]
+public class PiratesUIData
+{
+    public PiratesPaylineData paylines;
+}
+
+[Serializable]
+public class PiratesPaylineData
+{
+    public List<PiratesSymbolInfo> symbols;
+}
+
+[Serializable]
+public class PiratesSymbolInfo
+{
+    public int id;
+    public string name;
+    public string group;
+    public int payout5x;
+    public int payout4x;
+    public int payout3x;
+    public string description;
+}
+
+[Serializable]
+public class PiratesSpinResponse
+{
+    public bool success;
+    public List<List<string>> matrix;
+    public PiratesPayload payload;
+}
+
+[Serializable]
+public class PiratesPayload
+{
+    public double betAmountPerLine;
+    public double totalBetAmount;
+    public double winAmount;
+    public double linesWinAmount;
+    public double grandTotalWin;
+    public double netReturnRatio;
+    public int activeLines;
+    public List<PiratesLineWin> lineWins;
+    public object scatterWheel; // TODO PIRATES: real shape comes from backend sample
+    public object ultraWheel;   // TODO PIRATES: real shape comes from backend sample
+}
+
+[Serializable]
+public class PiratesLineWin
+{
+    public int lineIndex;
+    public List<PositionWrap> positions;
+    public double payout;
+    public double basePayout;
+    public int winningSymbolId;
+    public string symbolName;
+    public int matchCount;
+    public int wildMultiplier;
+    public int templeRichesMultiplier;
+    public int wildsUsed;
+    public List<WildDetail> wildDetails;
+}
+
+[Serializable]
+public class PositionWrap
+{
+    public List<int> position;
+}
+
+[Serializable]
+public class WildDetail
+{
+    public int col;
+    public int row;
+    public int multiplier;
+}
+
+// ============================================================================
 // Client-Side Spin Request
 // ============================================================================
 
