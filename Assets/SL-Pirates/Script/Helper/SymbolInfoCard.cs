@@ -151,15 +151,15 @@ public class SymbolInfoCard : MonoBehaviour
             infoText.enableWordWrapping = true;
 if (isUSpin)
 {
-    infoText.text = "3 U-Spin symbols trigger the Wheel Bonus feature.";
+    infoText.text = "3 or more Scatter Wheel symbols in any position trigger the Scatter Wheel feature.";
 }
 else if (isMoneyBag)
 {
-    infoText.text = "3 Money Bag symbols trigger the Money Bag Collect feature.";
+    infoText.text = "3 Ultra Wheel symbols on reels 2, 3 and 4 trigger the Ultra Wheel Bonus.";
 }
 else if (isWild)
 {
-    infoText.text = "Substitutes for all symbols except U-Spin and Money Bag.";
+    infoText.text = "Substitutes for all symbols except Scatter Wheel, Temple Riches and Ultra Wheel. Becomes a 2X–5X multiplier when part of a win.";
 }
         }
         else
