@@ -246,7 +246,7 @@ public class AudioManager : MonoBehaviour
         PlayUISound(clipAutoplayPanelOpen != null ? clipAutoplayPanelOpen : clipPopupOpenClose);
     }
 
-    // 10. Bonus Wheel & MoneyBag Feature Open Sound (loop until feature enabled)
+    // 10. Bonus Feature Open Sound (loop until feature enabled)
     internal void PlayFeatureOpenLoop()
     {
         if (clipFeatureOpenLoop == null) return;

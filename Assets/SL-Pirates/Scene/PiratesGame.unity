@@ -46945,7 +46945,7 @@ MonoBehaviour:
   winAmountTextPortrait: {fileID: 549640304}
   winTextObjectPortrait: {fileID: 1045263582}
   goodLuckObjectPortrait: {fileID: 88634191}
-  mainWheel: {fileID: 2009160870}
+  mainWheel: {fileID: 0}
   wheelScreen: {fileID: 726493338}
   wheelSpinButton: {fileID: 2030790027}
   wheelSpinButton2: {fileID: 246012008}
@@ -46958,7 +46958,6 @@ MonoBehaviour:
   wheelSpinButtonPortrait: {fileID: 925257479}
   wheelSpinButtonPortrait2: {fileID: 883457956}
   wheelTitleTransformPortrait: {fileID: 881004714}
-  moneyBagController: {fileID: 1777620211}
   universalWinPopup: {fileID: 2134208242}
   universalWinPopupRect: {fileID: 1762514895}
   uwpCongratulationsTitle: {fileID: 1530662805}
@@ -61669,7 +61668,7 @@ MonoBehaviour:
   uiManager: {fileID: 885496184}
   popupManager: {fileID: 1363796882}
   slotView: {fileID: 1483144622}
-  wheelController: {fileID: 2009160870}
+  wheelController: {fileID: 0}
   normalSpinDuration: 2.5
   turboSpinDuration: 1.5
   quickSpinCycleDuration: 0.5
@@ -91082,7 +91081,6 @@ GameObject:
   - component: {fileID: 1777620208}
   - component: {fileID: 1777620210}
   - component: {fileID: 1777620209}
-  - component: {fileID: 1777620211}
   m_Layer: 5
   m_Name: MoneyBagBG
   m_TagString: Untagged
@@ -91157,42 +91155,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1777620207}
   m_CullTransparentMesh: 1
---- !u!114 &1777620211
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1777620207}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b53a6ff2fd16c4f45802418c0bbc22cf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MoneyBagController
-  moneyBagButtons:
-  - {fileID: 1156364431}
-  - {fileID: 1136015782}
-  - {fileID: 1775621554}
-  rewardTexts:
-  - {fileID: 1814884244}
-  - {fileID: 1905119541}
-  - {fileID: 534082950}
-  coinPiles:
-  - {fileID: 1922656530}
-  - {fileID: 1401985853}
-  - {fileID: 338666589}
-  coinFountainAnimObjects:
-  - {fileID: 64572212}
-  - {fileID: 1224277852}
-  - {fileID: 412886951}
-  titleObjects:
-  - {fileID: 1955887956}
-  - {fileID: 1050108}
-  congratulationObject: {fileID: 844076901}
-  popDuration: 0.5
-  textMoveDuration: 1
-  fountainAnimDuration: 1
-  winTextTargetPos: {x: 0, y: -200, z: 0}
 --- !u!1 &1778259296
 GameObject:
   m_ObjectHideFlags: 0
@@ -104279,7 +104241,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2009160869}
-  - component: {fileID: 2009160870}
   m_Layer: 5
   m_Name: WheelObj
   m_TagString: Untagged
@@ -104309,178 +104270,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 1600, y: 1080}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &2009160870
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2009160868}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 12a5404247d5a4ca49dcc69bfe6ec380, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WheelSpinController
-  wheelRect: {fileID: 221680336}
-  arrowRect: {fileID: 60646934}
-  segments:
-  - type: 0
-    featureName: 
-    valueText: {fileID: 1542271472}
-    assignedValue: 0
-    serverIndex: 0
-  - type: 0
-    featureName: 
-    valueText: {fileID: 1451428038}
-    assignedValue: 0
-    serverIndex: 0
-  - type: 0
-    featureName: 
-    valueText: {fileID: 601708099}
-    assignedValue: 0
-    serverIndex: 0
-  - type: 0
-    featureName: 
-    valueText: {fileID: 490876597}
-    assignedValue: 0
-    serverIndex: 0
-  - type: 0
-    featureName: 
-    valueText: {fileID: 1724988929}
-    assignedValue: 0
-    serverIndex: 0
-  - type: 0
-    featureName: 
-    valueText: {fileID: 1835211041}
-    assignedValue: 0
-    serverIndex: 0
-  - type: 0
-    featureName: 
-    valueText: {fileID: 888232450}
-    assignedValue: 0
-    serverIndex: 0
-  - type: 0
-    featureName: 
-    valueText: {fileID: 1142419443}
-    assignedValue: 0
-    serverIndex: 0
-  - type: 0
-    featureName: 
-    valueText: {fileID: 1958731982}
-    assignedValue: 0
-    serverIndex: 0
-  - type: 0
-    featureName: 
-    valueText: {fileID: 587167377}
-    assignedValue: 0
-    serverIndex: 0
-  - type: 0
-    featureName: 
-    valueText: {fileID: 399305562}
-    assignedValue: 0
-    serverIndex: 0
-  - type: 0
-    featureName: 
-    valueText: {fileID: 412422565}
-    assignedValue: 0
-    serverIndex: 0
-  - type: 0
-    featureName: 
-    valueText: {fileID: 1622590490}
-    assignedValue: 0
-    serverIndex: 0
-  - type: 0
-    featureName: 
-    valueText: {fileID: 1812668857}
-    assignedValue: 0
-    serverIndex: 0
-  - type: 0
-    featureName: 
-    valueText: {fileID: 1806475080}
-    assignedValue: 0
-    serverIndex: 0
-  - type: 0
-    featureName: 
-    valueText: {fileID: 797637169}
-    assignedValue: 0
-    serverIndex: 0
-  - type: 0
-    featureName: 
-    valueText: {fileID: 1538974073}
-    assignedValue: 0
-    serverIndex: 0
-  - type: 0
-    featureName: 
-    valueText: {fileID: 1660726169}
-    assignedValue: 0
-    serverIndex: 0
-  - type: 0
-    featureName: 
-    valueText: {fileID: 1928778396}
-    assignedValue: 0
-    serverIndex: 0
-  - type: 0
-    featureName: 
-    valueText: {fileID: 1747164397}
-    assignedValue: 0
-    serverIndex: 0
-  - type: 0
-    featureName: 
-    valueText: {fileID: 632527256}
-    assignedValue: 0
-    serverIndex: 0
-  - type: 0
-    featureName: 
-    valueText: {fileID: 141757744}
-    assignedValue: 0
-    serverIndex: 0
-  - type: 0
-    featureName: 
-    valueText: {fileID: 1550374123}
-    assignedValue: 0
-    serverIndex: 0
-  - type: 0
-    featureName: 
-    valueText: {fileID: 578679817}
-    assignedValue: 0
-    serverIndex: 0
-  - type: 0
-    featureName: 
-    valueText: {fileID: 1898682592}
-    assignedValue: 0
-    serverIndex: 0
-  - type: 0
-    featureName: 
-    valueText: {fileID: 2045093209}
-    assignedValue: 0
-    serverIndex: 0
-  - type: 0
-    featureName: 
-    valueText: {fileID: 2140155776}
-    assignedValue: 0
-    serverIndex: 0
-  - type: 0
-    featureName: 
-    valueText: {fileID: 981286685}
-    assignedValue: 0
-    serverIndex: 0
-  - type: 0
-    featureName: 
-    valueText: {fileID: 253816019}
-    assignedValue: 0
-    serverIndex: 0
-  - type: 0
-    featureName: 
-    valueText: {fileID: 906370735}
-    assignedValue: 0
-    serverIndex: 0
-  startOffsetAngle: 84
-  textRadius: 337.5
-  faceOutward: 1
-  spinDuration: 5
-  extraSpins: 4
-  spinEase: 9
-  alignmentOffset: 0
 --- !u!1 &2010221338
 GameObject:
   m_ObjectHideFlags: 0

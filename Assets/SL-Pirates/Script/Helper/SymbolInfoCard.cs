@@ -143,9 +143,9 @@ public class SymbolInfoCard : MonoBehaviour
         bool isWild = (symbolId == PiratesSymbols.Wild) || (symbolInfo != null && symbolInfo.isWild) || symbolNameLower.Contains("wild");
         bool isTempleRiches = (symbolId == PiratesSymbols.TempleRiches) || symbolNameLower.Contains("templerich");
         bool isUSpin = (symbolId == PiratesSymbols.ScatterWheel) || symbolNameLower.Contains("uspin") || symbolNameLower.Contains("scatter");
-        bool isMoneyBag = (symbolId == PiratesSymbols.UltraWheel) || symbolNameLower.Contains("moneybag") || symbolNameLower.Contains("money bag") || symbolNameLower.Contains("ultrawheel");
+        bool isUltraWheel = (symbolId == PiratesSymbols.UltraWheel) || symbolNameLower.Contains("ultrawheel");
 
-        if (isWild || isTempleRiches || isUSpin || isMoneyBag)
+        if (isWild || isTempleRiches || isUSpin || isUltraWheel)
         {
             // SPECIAL SYMBOL: Text alignment CENTER
             infoText.alignment = TextAlignmentOptions.Center;
@@ -154,7 +154,7 @@ if (isUSpin)
 {
     infoText.text = "3 or more Scatter Wheel symbols in any position trigger the Scatter Wheel feature.";
 }
-else if (isMoneyBag)
+else if (isUltraWheel)
 {
     infoText.text = "3 Ultra Wheel symbols on reels 2, 3 and 4 trigger the Ultra Wheel Bonus.";
 }

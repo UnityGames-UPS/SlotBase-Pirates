@@ -356,24 +356,41 @@ public class SocketIOManager : MonoBehaviour
 
     try
     {
-      var serverResponse = JsonConvert.DeserializeObject<ServerSpinResponse>(jsonData);
-
-      if (!serverResponse.success)
-      {
-        Debug.LogError("[SocketIO] Spin failed");
-        return;
-      }
-
       double currentBalance = gameManager.playerData.balance;
       double betAmount = gameManager.currentBetAmount;
       GameConfig gameConfig = gameManager.gameConfig;
+      SpinResult result;
 
-      SpinResult result = InitDataConverter.ConvertServerResponseToSpinResult(
-          serverResponse,
-          currentBalance,
-          betAmount,
-          gameConfig
-      );
+      if (!jsonData.Contains("\"id\":\"ResultData\""))
+      {
+        var piratesResponse = JsonConvert.DeserializeObject<PiratesSpinResponse>(jsonData);
+        if (piratesResponse == null || !piratesResponse.success)
+        {
+          Debug.LogError("[SocketIO] Spin failed");
+          return;
+        }
+        result = InitDataConverter.ConvertPiratesResult(
+            piratesResponse,
+            currentBalance,
+            betAmount,
+            gameConfig
+        );
+      }
+      else
+      {
+        var serverResponse = JsonConvert.DeserializeObject<ServerSpinResponse>(jsonData);
+        if (!serverResponse.success)
+        {
+          Debug.LogError("[SocketIO] Spin failed");
+          return;
+        }
+        result = InitDataConverter.ConvertServerResponseToSpinResult(
+            serverResponse,
+            currentBalance,
+            betAmount,
+            gameConfig
+        );
+      }
 
       result.playerData.currentBetIndex = gameManager.currentBetIndex;
 
