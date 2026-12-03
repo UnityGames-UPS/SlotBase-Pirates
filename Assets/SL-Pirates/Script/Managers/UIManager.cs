@@ -23,7 +23,6 @@ public class UIManager : MonoBehaviour
 
     [Header("Loading & Intro")]
     [SerializeField] private GameObject gameScreen;
-    [SerializeField] private GameObject gameLogoObject;
 
 
 
@@ -68,11 +67,40 @@ public class UIManager : MonoBehaviour
     private float uwpScatterTitleRestY = 380f;
     private bool uwpScatterTitleRestCached = false;
 
+    [Header("Universal Win Popup - Ultra Variant")]
+    [SerializeField] private GameObject uwpUltraRoot;
+    [SerializeField] private CanvasGroup uwpUltraCanvasGroup;
+    [SerializeField] private RectTransform uwpUltraTitleRect;
+    [SerializeField] private ImageAnimation uwpUltraFrameAnim;
+    [SerializeField] private SpriteNumberText uwpUltraAmountText;
+    private float uwpUltraTitleRestY = 380f;
+    private bool uwpUltraTitleRestCached = false;
+    private bool uwpRequireTakeOnly = false;
+
+    [Header("Universal Win Popup - Press A Button Variant")]
+    [SerializeField] private GameObject uwpPressRoot;
+    [SerializeField] private CanvasGroup uwpPressCanvasGroup;
+    [SerializeField] private RectTransform uwpPressImageRect;
+    [SerializeField] private ImageAnimation uwpPressFrameAnim;
+    private Tween uwpPressPulseTween;
+
     [Header("Spin Button")]
     [SerializeField] private Button spinButton;
     [SerializeField] private Button stopButton;
     [SerializeField] private TMP_Text spinOverlayText;
     [SerializeField] private Sprite blankButtonSprite;
+    [Header("Spin Button State Sprites")]
+    [SerializeField] private Sprite spinPressedSprite;
+    [SerializeField] private Sprite spinDisabledSprite;
+    [SerializeField] private Sprite stopNormalSprite;
+    [SerializeField] private Sprite stopPressedSprite;
+    [SerializeField] private Sprite stopDisabledSprite;
+    [SerializeField] private Sprite startNormalSprite;
+    [SerializeField] private Sprite startPressedSprite;
+    [SerializeField] private Sprite startDisabledSprite;
+    [SerializeField] private Sprite takeNormalSprite;
+    [SerializeField] private Sprite takePressedSprite;
+    [SerializeField] private Sprite takeDisabledSprite;
     [Header("Spin Button - Portrait")]
     [SerializeField] private Button spinButtonPortrait;
     [SerializeField] private Button stopButtonPortrait;
@@ -562,15 +590,18 @@ public class UIManager : MonoBehaviour
         UpdateBalanceDisplay();
         if (result != null)
         {
-            UpdateWinDisplay(result.winAmount);
+            UpdateWinDisplay(System.Math.Max(0, result.winAmount - result.GetTotalFeatureDeferredWins()));
         }
     }
 
-    internal void OnSpinCompleted(SpinResult result = null)
+    internal void OnSpinCompleted(SpinResult result = null, bool includeDeferredFeatures = true)
     {
         if (result != null)
         {
-            UpdateWinDisplay(result.winAmount);
+            double winToShow = includeDeferredFeatures
+                ? result.winAmount
+                : System.Math.Max(0, result.winAmount - result.GetTotalFeatureDeferredWins());
+            UpdateWinDisplay(winToShow);
         }
         UpdateBalanceDisplay();
 
@@ -683,56 +714,53 @@ public class UIManager : MonoBehaviour
         SetButtonActive(autoSpinStopButton, autoSpinStopButtonPortrait, false);
         SetButtonActive(spinButton, spinButtonPortrait, true);
 
-        bool showSpinGraphic = (state == SpinButtonState.Spin);
-        if (spinButton != null && spinButton.image != null)
-        {
-            spinButton.image.enabled = true;
-            spinButton.image.sprite = showSpinGraphic
-                ? spinButtonDefaultSprite
-                : (blankButtonSprite != null ? blankButtonSprite : spinButtonDefaultSprite);
-        }
-        if (spinButtonPortrait != null && spinButtonPortrait.image != null)
-        {
-            spinButtonPortrait.image.enabled = true;
-            spinButtonPortrait.image.sprite = showSpinGraphic
-                ? spinButtonPortraitDefaultSprite
-                : (blankButtonSprite != null ? blankButtonSprite : spinButtonPortraitDefaultSprite);
-        }
-
-        string overlayStr = "";
+        Sprite normal = spinButtonDefaultSprite;
+        Sprite pressed = spinPressedSprite;
+        Sprite disabled = spinDisabledSprite;
         switch (state)
         {
             case SpinButtonState.Stop:
-                if (gameManager != null && gameManager.isAutoPlaying)
-                {
-                    string countStr = (gameManager.autoPlayTotalRounds == -1 || gameManager.autoPlayRemainingRounds < 0)
-                        ? "∞"
-                        : gameManager.autoPlayRemainingRounds.ToString();
-                    overlayStr = $"STOP\n{countStr}";
-                }
-                else
-                {
-                    overlayStr = "STOP";
-                }
+                if (stopNormalSprite != null) normal = stopNormalSprite;
+                pressed = stopPressedSprite != null ? stopPressedSprite : normal;
+                disabled = stopDisabledSprite != null ? stopDisabledSprite : normal;
                 break;
             case SpinButtonState.Start:
-                overlayStr = "START";
+                if (startNormalSprite != null) normal = startNormalSprite;
+                pressed = startPressedSprite != null ? startPressedSprite : normal;
+                disabled = startDisabledSprite != null ? startDisabledSprite : normal;
                 break;
             case SpinButtonState.Take:
-                overlayStr = "TAKE";
+                if (takeNormalSprite != null) normal = takeNormalSprite;
+                pressed = takePressedSprite != null ? takePressedSprite : normal;
+                disabled = takeDisabledSprite != null ? takeDisabledSprite : normal;
                 break;
         }
 
-        if (spinOverlayText != null)
+        ApplySpinButtonSprites(spinButton, normal != null ? normal : spinButtonDefaultSprite, pressed, disabled);
+        ApplySpinButtonSprites(spinButtonPortrait, normal != null ? normal : spinButtonPortraitDefaultSprite, pressed, disabled);
+
+        if (spinOverlayText != null) spinOverlayText.gameObject.SetActive(false);
+        if (spinOverlayTextPortrait != null) spinOverlayTextPortrait.gameObject.SetActive(false);
+
+        bool showAutoCount = (state == SpinButtonState.Stop && gameManager != null && gameManager.isAutoPlaying);
+        if (autoSpinRemainingText != null) autoSpinRemainingText.gameObject.SetActive(showAutoCount);
+        if (autoSpinRemainingTextPortrait != null) autoSpinRemainingTextPortrait.gameObject.SetActive(showAutoCount);
+        if (showAutoCount) UpdateAutoPlayCount();
+    }
+
+    private void ApplySpinButtonSprites(Button btn, Sprite normal, Sprite pressed, Sprite disabled)
+    {
+        if (btn == null) return;
+        if (btn.image != null)
         {
-            spinOverlayText.gameObject.SetActive(!showSpinGraphic);
-            if (!showSpinGraphic) spinOverlayText.text = overlayStr;
+            btn.image.enabled = true;
+            if (normal != null) btn.image.sprite = normal;
         }
-        if (spinOverlayTextPortrait != null)
-        {
-            spinOverlayTextPortrait.gameObject.SetActive(!showSpinGraphic);
-            if (!showSpinGraphic) spinOverlayTextPortrait.text = overlayStr;
-        }
+        SpriteState ss = btn.spriteState;
+        if (normal != null) ss.highlightedSprite = normal;
+        if (pressed != null) ss.pressedSprite = pressed;
+        if (disabled != null) ss.disabledSprite = disabled;
+        btn.spriteState = ss;
     }
 
     internal void SetSpinButtonInteractable(bool interactable)
@@ -878,10 +906,6 @@ public class UIManager : MonoBehaviour
         }
 
         SetTMPText(autoSpinRemainingText, autoSpinRemainingTextPortrait, displayStr);
-        if (currentSpinButtonState == SpinButtonState.Stop && gameManager != null && gameManager.isAutoPlaying)
-        {
-            SetTMPText(spinOverlayText, spinOverlayTextPortrait, $"STOP\n{displayStr}");
-        }
     }
 
     #endregion
@@ -1230,7 +1254,7 @@ public class UIManager : MonoBehaviour
         SetTMPText(balanceText, balanceTextPortrait, "BALANCE : " + FormatAmount(gameManager.playerData.balance));
     }
 
-    private void UpdateWinDisplay(double amount)
+    internal void UpdateWinDisplay(double amount)
     {
         currentWinDisplayValue = amount;
         if (winAmountText) winAmountText.text = FormatAmount(amount);
@@ -1468,13 +1492,15 @@ public class UIManager : MonoBehaviour
             }
         }
 
+        if (uwpUltraRoot != null) uwpUltraRoot.SetActive(false);
+        if (uwpPressRoot != null) uwpPressRoot.SetActive(false);
         if (uwpScatterRoot != null) uwpScatterRoot.SetActive(true);
         if (uwpScatterBackdrop != null)
         {
             uwpScatterBackdrop.DOKill();
             uwpScatterBackdrop.gameObject.SetActive(true);
             uwpScatterBackdrop.color = new Color(0f, 0f, 0f, 0f);
-            uwpScatterBackdrop.DOFade(0.6f, 0.25f);
+            uwpScatterBackdrop.DOFade(0.35f, 0.25f);
         }
         if (uwpScatterCanvasGroup != null)
         {
@@ -1540,6 +1566,198 @@ public class UIManager : MonoBehaviour
         uwpAutoCloseCoroutine = StartCoroutine(AutoCloseUniversalWinPopup(delay));
     }
 
+    internal void ShowUltraPressButtonPopup()
+    {
+        if (universalWinPopup == null) return;
+
+        isSpecialWinActive = true;
+        uwpRequireTakeOnly = true;
+        universalWinPopupCallback = null;
+
+        if (uwpWinTween != null) { uwpWinTween.Kill(); uwpWinTween = null; }
+        if (uwpAutoCloseCoroutine != null) { StopCoroutine(uwpAutoCloseCoroutine); uwpAutoCloseCoroutine = null; }
+        uwpPressPulseTween?.Kill();
+        uwpPressPulseTween = null;
+
+        if (uwpOldCnyObjects != null)
+        {
+            foreach (var go in uwpOldCnyObjects)
+            {
+                if (go != null) go.SetActive(false);
+            }
+        }
+        if (uwpScatterRoot != null) uwpScatterRoot.SetActive(false);
+        if (uwpUltraRoot != null) uwpUltraRoot.SetActive(false);
+        if (uwpPressRoot != null) uwpPressRoot.SetActive(true);
+
+        if (uwpScatterBackdrop != null)
+        {
+            uwpScatterBackdrop.DOKill();
+            uwpScatterBackdrop.gameObject.SetActive(true);
+            uwpScatterBackdrop.color = new Color(0f, 0f, 0f, 0f);
+            uwpScatterBackdrop.DOFade(0.35f, 0.25f);
+        }
+        if (uwpPressCanvasGroup != null)
+        {
+            uwpPressCanvasGroup.DOKill();
+            uwpPressCanvasGroup.alpha = 0f;
+            uwpPressCanvasGroup.DOFade(1f, 0.25f);
+        }
+        if (uwpPressImageRect != null)
+        {
+            uwpPressImageRect.DOKill();
+            uwpPressImageRect.localScale = Vector3.one;
+            uwpPressPulseTween = uwpPressImageRect
+                .DOScale(1.05f, 0.4f)
+                .SetEase(Ease.InOutSine)
+                .SetLoops(-1, LoopType.Yoyo);
+        }
+        if (uwpPressFrameAnim != null && uwpScatterFrameSprites != null && uwpScatterFrameSprites.Count > 0)
+        {
+            uwpPressFrameAnim.textureArray = uwpScatterFrameSprites;
+            uwpPressFrameAnim.doLoopAnimation = true;
+            uwpPressFrameAnim.StartAnimation();
+        }
+
+        SetSpinButtonState(SpinButtonState.Start);
+        SetButtonInteractable(spinButton, spinButtonPortrait, true);
+        SetButtonActive(uwpTakeButton, uwpTakeButtonPortrait, false);
+
+        universalWinPopup.SetActive(true);
+        if (universalWinPopupRect)
+        {
+            universalWinPopupRect.DOKill();
+            universalWinPopupRect.localScale = Vector3.one * 0.6f;
+            Sequence openSeq = DOTween.Sequence();
+            openSeq.Append(universalWinPopupRect.DOScale(1.05f, 0.25f).SetEase(Ease.OutBack));
+            openSeq.Append(universalWinPopupRect.DOScale(1.0f, 0.10f).SetEase(Ease.InOutSine));
+        }
+    }
+
+    internal void CloseUltraPressButtonPopup()
+    {
+        uwpPressPulseTween?.Kill();
+        uwpPressPulseTween = null;
+        if (uwpPressFrameAnim != null) uwpPressFrameAnim.StopAnimation();
+        if (uwpPressRoot != null) uwpPressRoot.SetActive(false);
+        if (uwpScatterBackdrop != null)
+        {
+            uwpScatterBackdrop.DOKill();
+            uwpScatterBackdrop.gameObject.SetActive(false);
+        }
+        uwpRequireTakeOnly = false;
+        isSpecialWinActive = false;
+        if (universalWinPopup != null) universalWinPopup.SetActive(false);
+    }
+
+    internal void ShowUltraTotalWinPopup(double totalAward, System.Action onTakePressed = null)
+    {
+        if (universalWinPopup == null)
+        {
+            onTakePressed?.Invoke();
+            return;
+        }
+
+        AudioManager.Instance?.PlayWinObjectBg();
+        isSpecialWinActive = true;
+        uwpRequireTakeOnly = true;
+        universalWinPopupCallback = onTakePressed;
+
+        if (uwpWinTween != null)
+        {
+            uwpWinTween.Kill();
+            uwpWinTween = null;
+        }
+        if (uwpAutoCloseCoroutine != null)
+        {
+            StopCoroutine(uwpAutoCloseCoroutine);
+            uwpAutoCloseCoroutine = null;
+        }
+
+        if (uwpOldCnyObjects != null)
+        {
+            foreach (var go in uwpOldCnyObjects)
+            {
+                if (go != null) go.SetActive(false);
+            }
+        }
+        if (uwpScatterRoot != null) uwpScatterRoot.SetActive(false);
+        if (uwpPressRoot != null) uwpPressRoot.SetActive(false);
+        if (uwpUltraRoot != null) uwpUltraRoot.SetActive(true);
+
+        if (uwpScatterBackdrop != null)
+        {
+            uwpScatterBackdrop.DOKill();
+            uwpScatterBackdrop.gameObject.SetActive(true);
+            uwpScatterBackdrop.color = new Color(0f, 0f, 0f, 0f);
+            uwpScatterBackdrop.DOFade(0.35f, 0.25f);
+        }
+        if (uwpUltraCanvasGroup != null)
+        {
+            uwpUltraCanvasGroup.DOKill();
+            uwpUltraCanvasGroup.alpha = 0f;
+            uwpUltraCanvasGroup.DOFade(1f, 0.25f);
+        }
+        if (uwpUltraTitleRect != null)
+        {
+            if (!uwpUltraTitleRestCached)
+            {
+                uwpUltraTitleRestY = uwpUltraTitleRect.anchoredPosition.y;
+                uwpUltraTitleRestCached = true;
+            }
+            uwpUltraTitleRect.DOKill();
+            Vector2 p = uwpUltraTitleRect.anchoredPosition;
+            p.y = uwpUltraTitleRestY + 40f;
+            uwpUltraTitleRect.anchoredPosition = p;
+            uwpUltraTitleRect.DOAnchorPosY(uwpUltraTitleRestY, 0.3f).SetDelay(0.1f).SetEase(Ease.OutCubic);
+        }
+        if (uwpUltraFrameAnim != null && uwpScatterFrameSprites != null && uwpScatterFrameSprites.Count > 0)
+        {
+            uwpUltraFrameAnim.textureArray = uwpScatterFrameSprites;
+            uwpUltraFrameAnim.doLoopAnimation = true;
+            uwpUltraFrameAnim.StartAnimation();
+        }
+
+        SetSpinButtonState(SpinButtonState.Take);
+        SetButtonInteractable(spinButton, spinButtonPortrait, true);
+        SetButtonActive(uwpTakeButton, uwpTakeButtonPortrait, false);
+
+        universalWinPopup.SetActive(true);
+        if (universalWinPopupRect)
+        {
+            universalWinPopupRect.DOKill();
+            universalWinPopupRect.localScale = Vector3.one * 0.6f;
+            Sequence openSeq = DOTween.Sequence();
+            openSeq.Append(universalWinPopupRect.DOScale(1.05f, 0.25f).SetEase(Ease.OutBack));
+            openSeq.Append(universalWinPopupRect.DOScale(1.0f, 0.10f).SetEase(Ease.InOutSine));
+        }
+
+        if (uwpUltraAmountText != null)
+        {
+            uwpUltraAmountText.transform.DOKill();
+            uwpUltraAmountText.transform.localScale = Vector3.one;
+            uwpUltraAmountText.SetValue(0);
+            uwpWinTween = DOVirtual.Float(0f, (float)totalAward, 1.5f, (val) =>
+            {
+                if (uwpUltraAmountText != null) uwpUltraAmountText.SetValue(val);
+            }).OnComplete(() =>
+            {
+                if (uwpUltraAmountText != null)
+                {
+                    uwpUltraAmountText.SetValue(totalAward);
+                    uwpUltraAmountText.transform.DOPunchScale(Vector3.one * 0.15f, 0.25f, 5, 0.5f);
+                }
+                uwpWinTween = null;
+            });
+        }
+    }
+
+    internal void OnScatterBackdropClicked()
+    {
+        if (uwpRequireTakeOnly) return;
+        OnUniversalWinTakeButtonClicked();
+    }
+
     private int GetDecimalPlaces(double amount)
     {
         double rounded = System.Math.Round(amount, 4);
@@ -1600,6 +1818,12 @@ public class UIManager : MonoBehaviour
                 uwpScatterCanvasGroup.DOFade(0f, 0.2f);
             }
 
+            if (uwpUltraCanvasGroup != null)
+            {
+                uwpUltraCanvasGroup.DOKill();
+                uwpUltraCanvasGroup.DOFade(0f, 0.2f);
+            }
+
             Sequence closeSeq = DOTween.Sequence();
             closeSeq.Append(universalWinPopupRect.DOScale(0.8f, 0.2f).SetEase(Ease.InQuad));
             closeSeq.OnComplete(() =>
@@ -1607,8 +1831,16 @@ public class UIManager : MonoBehaviour
                 universalWinPopupRect.localScale = Vector3.one;
                 if (uwpScatterBackdrop != null) uwpScatterBackdrop.gameObject.SetActive(false);
                 if (uwpScatterCanvasGroup != null) uwpScatterCanvasGroup.alpha = 1f;
+                if (uwpUltraCanvasGroup != null) uwpUltraCanvasGroup.alpha = 1f;
                 if (uwpScatterFrameAnim != null) uwpScatterFrameAnim.StopAnimation();
+                if (uwpUltraFrameAnim != null) uwpUltraFrameAnim.StopAnimation();
+                uwpPressPulseTween?.Kill();
+                uwpPressPulseTween = null;
+                if (uwpPressFrameAnim != null) uwpPressFrameAnim.StopAnimation();
                 if (uwpScatterRoot != null) uwpScatterRoot.SetActive(false);
+                if (uwpUltraRoot != null) uwpUltraRoot.SetActive(false);
+                if (uwpPressRoot != null) uwpPressRoot.SetActive(false);
+                uwpRequireTakeOnly = false;
                 if (uwpOldCnyObjects != null)
                 {
                     foreach (var go in uwpOldCnyObjects)

@@ -2,11 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 using DG.Tweening;
 
 public class ScatterBonusController : MonoBehaviour
 {
     [Header("References")]
+    [SerializeField] private GameManager gameManager;
     [SerializeField] private SlotView slotView;
     [SerializeField] private UIManager uiManager;
 
@@ -22,6 +24,7 @@ public class ScatterBonusController : MonoBehaviour
         public GameObject wheel;
         public RectTransform plate;
         public SpriteNumberText numberText;
+        public TextMeshProUGUI[] segLabels;
     }
 
     private CellWheelRefs[,] cellWheels;
@@ -111,6 +114,7 @@ public class ScatterBonusController : MonoBehaviour
             {
                 cell.disc.gameObject.SetActive(true);
                 cell.disc.localRotation = Quaternion.identity;
+                PopulateDiscSegments(cell, spin.wheelIndex);
             }
             if (cell.wheel != null) cell.wheel.SetActive(false);
             if (cell.plate != null)
@@ -122,42 +126,18 @@ public class ScatterBonusController : MonoBehaviour
             float startDelay = i * wheelStaggerDelay;
             if (cell.disc != null)
             {
-                double awardVal = spin.awardValue;
+                int stopIdx = Mathf.Clamp(spin.stopIndex, 0, 7);
+                float targetZ = -1800f + stopIdx * 45f;
                 float mainSpinDur = Mathf.Max(0.4f, wheelSpinDuration - 0.35f);
                 Sequence spinSeq = DOTween.Sequence();
                 spinSeq.SetDelay(startDelay);
                 spinSeq.AppendCallback(() => AudioManager.Instance?.PlayWheelSegmentTick());
                 spinSeq.Append(cell.disc.DORotate(new Vector3(0f, 0f, -180f), 0.2f, RotateMode.FastBeyond360).SetEase(Ease.InQuad));
-                spinSeq.Append(cell.disc.DORotate(new Vector3(0f, 0f, -1808f), mainSpinDur, RotateMode.FastBeyond360).SetEase(Ease.OutCubic));
-                spinSeq.Append(cell.disc.DORotate(new Vector3(0f, 0f, -1800f), 0.15f, RotateMode.FastBeyond360).SetEase(Ease.InOutSine));
+                spinSeq.Append(cell.disc.DORotate(new Vector3(0f, 0f, targetZ - 8f), mainSpinDur, RotateMode.FastBeyond360).SetEase(Ease.OutCubic));
+                spinSeq.Append(cell.disc.DORotate(new Vector3(0f, 0f, targetZ), 0.15f, RotateMode.FastBeyond360).SetEase(Ease.InOutSine));
                 spinSeq.OnComplete(() =>
                 {
                     AudioManager.Instance?.PlayReelStop();
-                    if (cell.disc != null) cell.disc.gameObject.SetActive(false);
-                    if (cell.wheel != null) cell.wheel.SetActive(true);
-                    if (cell.plate != null)
-                    {
-                        cell.plate.gameObject.SetActive(true);
-                        cell.plate.localScale = Vector3.zero;
-
-                        Sequence platePop = DOTween.Sequence();
-                        platePop.Append(cell.plate.DOScale(1.15f, 0.12f).SetEase(Ease.OutQuad));
-                        platePop.Append(cell.plate.DOScale(1.0f, 0.08f).SetEase(Ease.InOutSine));
-                        activeTweens.Add(platePop);
-
-                        if (cell.numberText != null)
-                        {
-                            cell.numberText.SetValue(0);
-                            Tween numTween = DOVirtual.Float(0f, (float)awardVal, 0.4f, val =>
-                            {
-                                if (cell.numberText != null) cell.numberText.SetValue(val);
-                            }).OnComplete(() =>
-                            {
-                                if (cell.numberText != null) cell.numberText.SetValue(awardVal);
-                            });
-                            activeTweens.Add(numTween);
-                        }
-                    }
                     stoppedCount++;
                 });
                 activeTweens.Add(spinSeq);
@@ -259,6 +239,84 @@ public class ScatterBonusController : MonoBehaviour
                     refs.numberText = refs.plate.GetComponentInChildren<SpriteNumberText>(true);
                 }
                 cellWheels[c, r] = refs;
+            }
+        }
+    }
+
+    private void PopulateDiscSegments(CellWheelRefs cell, int wheelIndex)
+    {
+        if (cell == null || cell.disc == null) return;
+        if (gameManager == null) gameManager = FindFirstObjectByType<GameManager>();
+
+        float discSize = Mathf.Min(cell.disc.rect.width, cell.disc.rect.height);
+        if (discSize < 10f) discSize = 210f;
+        float radius = discSize * 0.34f;
+
+        if (cell.segLabels == null || cell.segLabels.Length != 8)
+        {
+            cell.segLabels = new TextMeshProUGUI[8];
+            for (int s = 0; s < 8; s++)
+            {
+                string segName = "Seg_" + s;
+                Transform existing = cell.disc.Find(segName);
+                GameObject go = existing != null ? existing.gameObject : new GameObject(segName, typeof(RectTransform));
+                if (existing == null)
+                {
+                    go.transform.SetParent(cell.disc, false);
+                }
+                var rt = go.GetComponent<RectTransform>();
+                rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+                rt.pivot = new Vector2(0.5f, 0.5f);
+                rt.sizeDelta = new Vector2(72f, 34f);
+
+                var tmp = go.GetComponent<TextMeshProUGUI>();
+                if (tmp == null) tmp = go.AddComponent<TextMeshProUGUI>();
+                if (tmp.font == null) tmp.font = TMP_Settings.defaultFontAsset;
+                tmp.alignment = TextAlignmentOptions.Center;
+                tmp.fontSize = 24f;
+                tmp.fontStyle = FontStyles.Bold;
+                tmp.color = Color.white;
+                if (tmp.font != null)
+                {
+                    tmp.outlineWidth = 0.28f;
+                    tmp.outlineColor = new Color32(0, 0, 0, 255);
+                }
+                tmp.raycastTarget = false;
+                tmp.enableWordWrapping = false;
+                cell.segLabels[s] = tmp;
+            }
+        }
+
+        List<int> awards = null;
+        var swFeature = gameManager?.gameConfig?.piratesFeatures?.scatterWheel;
+        if (swFeature != null && swFeature.wheels != null && swFeature.wheels.Count > 0)
+        {
+            int idx = Mathf.Clamp(wheelIndex, 0, swFeature.wheels.Count - 1);
+            awards = swFeature.wheels[idx]?.awards;
+        }
+
+        double betPerLine = (gameManager != null && gameManager.currentBetAmount > 0)
+            ? gameManager.currentBetAmount
+            : 0.01;
+
+        for (int s = 0; s < 8; s++)
+        {
+            var tmp = cell.segLabels[s];
+            if (tmp == null) continue;
+            float cwDeg = s * 45f;
+            float rad = cwDeg * Mathf.Deg2Rad;
+            var rt = tmp.rectTransform;
+            rt.anchoredPosition = new Vector2(Mathf.Sin(rad) * radius, Mathf.Cos(rad) * radius);
+            rt.localEulerAngles = new Vector3(0f, 0f, -cwDeg);
+
+            if (awards != null && s < awards.Count)
+            {
+                double val = awards[s] * betPerLine;
+                tmp.text = val.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+            }
+            else
+            {
+                tmp.text = "";
             }
         }
     }

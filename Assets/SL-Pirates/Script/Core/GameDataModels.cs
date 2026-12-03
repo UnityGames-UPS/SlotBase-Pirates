@@ -395,7 +395,16 @@ public class SpinResult
 
     public double GetTotalFeatureDeferredWins()
     {
-        return 0;
+        double deferred = 0;
+        if (scatterBonus != null && scatterBonus.isTriggered)
+        {
+            deferred += scatterBonus.totalAward;
+        }
+        if (ultraWheel != null && ultraWheel.isTriggered)
+        {
+            deferred += ultraWheel.totalAward;
+        }
+        return deferred;
     }
 }
 

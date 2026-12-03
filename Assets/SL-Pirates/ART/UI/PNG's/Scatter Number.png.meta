@@ -35,6 +35,39 @@ TextureImporter:
   - first:
       213: -4509991003056390678
     second: Scatter Number_10
+  - first:
+      213: -5027509340213622084
+    second: 0
+  - first:
+      213: -2374222918679686493
+    second: 1
+  - first:
+      213: -761933863725385812
+    second: 2
+  - first:
+      213: -5906598218874874896
+    second: 3
+  - first:
+      213: -1816755548282093316
+    second: 4
+  - first:
+      213: 2008176328888099268
+    second: 5
+  - first:
+      213: 6967745887157389618
+    second: 6
+  - first:
+      213: 6501298950303736333
+    second: 7
+  - first:
+      213: -3181606171480048652
+    second: 8
+  - first:
+      213: -7010260848350730462
+    second: 9
+  - first:
+      213: 6311199445447666015
+    second: dot
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -156,7 +189,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Scatter Number_0
+      name: 0
       rect:
         serializedVersion: 2
         x: 101
@@ -171,14 +204,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2f4264ec2db690b20800000000000000
-      internalID: 3101128371569304818
+      spriteID: cbacb9754e2ba3ab0800000000000000
+      internalID: -5027509340213622084
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scatter Number_1
+      name: 1
       rect:
         serializedVersion: 2
         x: 428
@@ -193,14 +226,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a9f3edf9297d1da60800000000000000
-      internalID: 7697170262900227994
+      spriteID: 3a2918aa5d01d0fd0800000000000000
+      internalID: -2374222918679686493
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scatter Number_2
+      name: 2
       rect:
         serializedVersion: 2
         x: 726
@@ -215,14 +248,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 25a84690decca43d0800000000000000
-      internalID: -3221537264993269166
+      spriteID: ca7be4610311d65f0800000000000000
+      internalID: -761933863725385812
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scatter Number_3
+      name: 3
       rect:
         serializedVersion: 2
         x: 1055
@@ -237,14 +270,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 97be70002d5559670800000000000000
-      internalID: 8544830228437396345
+      spriteID: 0f31205e63c870ea0800000000000000
+      internalID: -5906598218874874896
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scatter Number_4
+      name: 4
       rect:
         serializedVersion: 2
         x: 1379
@@ -259,14 +292,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4b5ff03bb6ea39fa0800000000000000
-      internalID: -5795096517906795084
+      spriteID: cf00de4547699c6e0800000000000000
+      internalID: -1816755548282093316
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scatter Number_5
+      name: 5
       rect:
         serializedVersion: 2
         x: 102
@@ -281,14 +314,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f79dd39e4b72b5830800000000000000
-      internalID: 4060883146965375359
+      spriteID: 4c129b93bb97edb10800000000000000
+      internalID: 2008176328888099268
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scatter Number_6
+      name: 6
       rect:
         serializedVersion: 2
         x: 418
@@ -303,14 +336,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: e83399f0e7862dc40800000000000000
-      internalID: 5535601782628627342
+      spriteID: 2398439b7f762b060800000000000000
+      internalID: 6967745887157389618
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scatter Number_7
+      name: 7
       rect:
         serializedVersion: 2
         x: 733
@@ -325,14 +358,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a0fa2a2718c1ec050800000000000000
-      internalID: 5822622710536253194
+      spriteID: d02697f23f0493a50800000000000000
+      internalID: 6501298950303736333
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scatter Number_8
+      name: 8
       rect:
         serializedVersion: 2
         x: 1050
@@ -347,14 +380,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 77408ecfc79068250800000000000000
-      internalID: 5946450790412977271
+      spriteID: 4fbbdbd3b0aa8d3d0800000000000000
+      internalID: -3181606171480048652
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scatter Number_9
+      name: 9
       rect:
         serializedVersion: 2
         x: 1379
@@ -369,14 +402,14 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7e5092118d7c30770800000000000000
-      internalID: 8575917846258320871
+      spriteID: 227e93f76ec86be90800000000000000
+      internalID: -7010260848350730462
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scatter Number_10
+      name: dot
       rect:
         serializedVersion: 2
         x: 1698
@@ -391,8 +424,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: aedbd92e31b4961c0800000000000000
-      internalID: -4509991003056390678
+      spriteID: f59ec8c1572e59750800000000000000
+      internalID: 6311199445447666015
       vertices: []
       indices: 
       edges: []
@@ -411,6 +444,16 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      0: -5027509340213622084
+      1: -2374222918679686493
+      2: -761933863725385812
+      3: -5906598218874874896
+      4: -1816755548282093316
+      5: 2008176328888099268
+      6: 6967745887157389618
+      7: 6501298950303736333
+      8: -3181606171480048652
+      9: -7010260848350730462
       Scatter Number_0: 3101128371569304818
       Scatter Number_1: 7697170262900227994
       Scatter Number_10: -4509991003056390678
@@ -422,6 +465,7 @@ TextureImporter:
       Scatter Number_7: 5822622710536253194
       Scatter Number_8: 5946450790412977271
       Scatter Number_9: 8575917846258320871
+      dot: 6311199445447666015
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

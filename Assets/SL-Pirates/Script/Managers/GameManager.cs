@@ -266,7 +266,7 @@ public class GameManager : MonoBehaviour
         {
             uiManager.OnSpinStopping(lastResult);
             uiManager.EnableControlsAfterWinAnimation();
-            uiManager.OnSpinCompleted(lastResult);
+            uiManager.OnSpinCompleted(lastResult, includeDeferredFeatures: false);
             currentState = GameState.Idle;
             slotView.ShowWinLineAnimation(lastResult.winLines, OnWinAnimationComplete);
         }
