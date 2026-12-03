@@ -156,243 +156,243 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Scatter Wheel Numbers_0
+      name: 0
       rect:
         serializedVersion: 2
-        x: 62
-        y: 317
-        width: 117
-        height: 169
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 27d631e8c966d1500800000000000000
-      internalID: 368563567098817906
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Scatter Wheel Numbers_1
-      rect:
-        serializedVersion: 2
-        x: 259
+        x: 63
         y: 328
-        width: 76
-        height: 158
+        width: 115
+        height: 157
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: e5a61fb4e9c11da60800000000000000
-      internalID: 7696964704357411422
+      spriteID: eed11a95cc2926a43b08bafcc2d4bb5d
+      internalID: 406132353
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scatter Wheel Numbers_2
+      name: 1
       rect:
         serializedVersion: 2
-        x: 438
+        x: 260
         y: 329
-        width: 113
-        height: 157
+        width: 74
+        height: 156
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 83ed16cd815436170800000000000000
-      internalID: 8170450122059144760
+      spriteID: d03cd35a6f5a38748ad35fa327031fac
+      internalID: -2145204019
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scatter Wheel Numbers_3
-      rect:
-        serializedVersion: 2
-        x: 651
-        y: 322
-        width: 107
-        height: 159
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4ec157c81f9184680800000000000000
-      internalID: -8770731749069742876
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Scatter Wheel Numbers_4
-      rect:
-        serializedVersion: 2
-        x: 832
-        y: 322
-        width: 118
-        height: 158
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b553384ce32486a20800000000000000
-      internalID: 3055765184523220315
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Scatter Wheel Numbers_5
-      rect:
-        serializedVersion: 2
-        x: 64
-        y: 100
-        width: 113
-        height: 160
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c3066c18b28c89180800000000000000
-      internalID: -9108310157170417604
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Scatter Wheel Numbers_6
-      rect:
-        serializedVersion: 2
-        x: 259
-        y: 100
-        width: 121
-        height: 157
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2b76866b5b7930670800000000000000
-      internalID: 8503807328110798770
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Scatter Wheel Numbers_7
+      name: 2
       rect:
         serializedVersion: 2
         x: 439
-        y: 100
-        width: 112
-        height: 153
+        y: 330
+        width: 111
+        height: 155
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 08d70f38e57083350800000000000000
-      internalID: 5996551006365711744
+      spriteID: 5accac3b76f6ead4abd05bf115ea381d
+      internalID: -421480523
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scatter Wheel Numbers_8
+      name: 3
       rect:
         serializedVersion: 2
-        x: 559
-        y: 101
-        width: 60
-        height: 62
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7438e8218ae0d7570800000000000000
-      internalID: 8465938989555024711
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Scatter Wheel Numbers_9
-      rect:
-        serializedVersion: 2
-        x: 645
-        y: 101
-        width: 119
+        x: 652
+        y: 323
+        width: 105
         height: 157
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 94a77073d5b835d40800000000000000
-      internalID: 5571950396458891849
+      spriteID: 3bee2cdc14d75c744a86719773589b58
+      internalID: 1838255877
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Scatter Wheel Numbers_10
+      name: 4
       rect:
         serializedVersion: 2
-        x: 827
-        y: 98
-        width: 123
-        height: 159
+        x: 833
+        y: 323
+        width: 116
+        height: 156
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 922579065d5eafed0800000000000000
-      internalID: -2379336748500561367
+      spriteID: d9446cd2a843b134284b43c7afed3bf2
+      internalID: -214287317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 101
+        width: 111
+        height: 158
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71cd8bbaaad489749921db5746d44868
+      internalID: 117922144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 6
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 101
+        width: 119
+        height: 155
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d615505dab080f44aac8d6ec962c812
+      internalID: -1013072608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 7
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 101
+        width: 110
+        height: 151
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 265dce03978bda246a54f9dffc5c023f
+      internalID: 536415170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dot
+      rect:
+        serializedVersion: 2
+        x: 560
+        y: 102
+        width: 58
+        height: 60
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99bff4c3e1c98a7438eee5e8bb994b32
+      internalID: -1863290537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 8
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 102
+        width: 117
+        height: 155
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9394fbfe7169ba147a4b7d333113d4dd
+      internalID: -1618798310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 9
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 99
+        width: 121
+        height: 157
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75993197c5a4b87499c4094fee578377
+      internalID: -916461884
       vertices: []
       indices: 
       edges: []
@@ -401,7 +401,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 89ed179515e85534f9ce5c89d3545117
     internalID: 0
     vertices: []
     indices: 
@@ -411,6 +411,16 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      0: 406132353
+      1: -2145204019
+      2: -421480523
+      3: 1838255877
+      4: -214287317
+      5: 117922144
+      6: -1013072608
+      7: 536415170
+      8: -1618798310
+      9: -916461884
       Scatter Wheel Numbers_0: 368563567098817906
       Scatter Wheel Numbers_1: 7696964704357411422
       Scatter Wheel Numbers_10: -2379336748500561367
@@ -422,6 +432,7 @@ TextureImporter:
       Scatter Wheel Numbers_7: 5996551006365711744
       Scatter Wheel Numbers_8: 8465938989555024711
       Scatter Wheel Numbers_9: 5571950396458891849
+      dot: -1863290537
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

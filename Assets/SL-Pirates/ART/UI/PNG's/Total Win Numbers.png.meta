@@ -156,243 +156,243 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Total Win Numbers_0
+      name: 0
       rect:
         serializedVersion: 2
-        x: 69
-        y: 555
-        width: 119
-        height: 175
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 73d2ab127bfdf9f90800000000000000
-      internalID: -6944586122744156873
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Total Win Numbers_1
-      rect:
-        serializedVersion: 2
-        x: 269
-        y: 554
-        width: 92
-        height: 176
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 213a7bf0bdefd5940800000000000000
-      internalID: 5286661754417816338
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Total Win Numbers_2
-      rect:
-        serializedVersion: 2
-        x: 453
-        y: 555
-        width: 118
-        height: 174
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6002e28439c26c760800000000000000
-      internalID: 7477713242378084358
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Total Win Numbers_3
-      rect:
-        serializedVersion: 2
-        x: 642
-        y: 555
+        x: 70
+        y: 556
         width: 117
-        height: 175
+        height: 173
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 2232175d951a95530800000000000000
-      internalID: 3844281164142551842
+      spriteID: a1c58b7de332c5b48a540ec7ca8745b9
+      internalID: -460772504
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Total Win Numbers_4
+      name: 1
       rect:
         serializedVersion: 2
-        x: 821
+        x: 270
         y: 555
-        width: 129
-        height: 175
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9c3aadc7b34ee5790800000000000000
-      internalID: -7539337782022724663
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Total Win Numbers_5
-      rect:
-        serializedVersion: 2
-        x: 68
-        y: 309
-        width: 121
+        width: 90
         height: 174
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fde47c73fa62741f0800000000000000
-      internalID: -1060836653225521441
+      spriteID: 78c6172c834368e43ad6c40d33e5a143
+      internalID: 215593191
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Total Win Numbers_6
+      name: 2
       rect:
         serializedVersion: 2
-        x: 255
-        y: 309
-        width: 120
-        height: 176
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9825250c636ee8930800000000000000
-      internalID: 4147505429684048521
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Total Win Numbers_7
-      rect:
-        serializedVersion: 2
-        x: 455
-        y: 310
+        x: 454
+        y: 556
         width: 116
         height: 172
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8df72aa2a2a05eae0800000000000000
-      internalID: -1520798122947477544
+      spriteID: 27f63fa6087cdd14198d6b52ecb45272
+      internalID: 685776249
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Total Win Numbers_8
+      name: 3
       rect:
         serializedVersion: 2
-        x: 642
-        y: 309
+        x: 643
+        y: 556
+        width: 115
+        height: 173
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 562f55446cc96be4ba4eeb8d72cc8544
+      internalID: -1844214281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 4
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 556
+        width: 127
+        height: 173
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1f8fac772e53dc40ad33da906dbd0bb
+      internalID: -1943549245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 5
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 311
+        width: 119
+        height: 171
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6f7e7d0fe882dd4bb6f4da6fee30aff
+      internalID: 261538821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 6
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 310
         width: 118
-        height: 174
+        height: 173
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c0bd2dfb817d41c10800000000000000
-      internalID: 2023478633893649164
+      spriteID: 4531a0a7c5028a848bc6bbea0c182a7e
+      internalID: -1267641024
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Total Win Numbers_9
+      name: 7
       rect:
         serializedVersion: 2
-        x: 68
-        y: 79
-        width: 120
-        height: 176
+        x: 456
+        y: 312
+        width: 114
+        height: 169
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8b727381474483a60800000000000000
-      internalID: 7653942832129320888
+      spriteID: 16d09755a10ae2146aded7f16d0fb3b0
+      internalID: -1676492001
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Total Win Numbers_10
+      name: 8
       rect:
         serializedVersion: 2
-        x: 287
-        y: 103
-        width: 56
-        height: 65
+        x: 643
+        y: 311
+        width: 116
+        height: 171
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: fe7acc6ec1ca6f0e0800000000000000
-      internalID: -2236410924811638801
+      spriteID: c2ce5130d5a431e479a5dc7e652eaf83
+      internalID: -229752860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 9
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 80
+        width: 118
+        height: 173
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db886d5208a8d0649a3e988b15f02301
+      internalID: 1779733421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dot
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 105
+        width: 54
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a444c4cb15a5e824e877a353f1c38a8e
+      internalID: -982331462
       vertices: []
       indices: 
       edges: []
@@ -401,7 +401,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 10eeab0fe13eede448ae526f7f745c05
     internalID: 0
     vertices: []
     indices: 
@@ -411,6 +411,16 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      0: -460772504
+      1: 215593191
+      2: 685776249
+      3: -1844214281
+      4: -1943549245
+      5: 261538821
+      6: -1267641024
+      7: -1676492001
+      8: -229752860
+      9: 1779733421
       Total Win Numbers_0: -6944586122744156873
       Total Win Numbers_1: 5286661754417816338
       Total Win Numbers_10: -2236410924811638801
@@ -422,6 +432,7 @@ TextureImporter:
       Total Win Numbers_7: -1520798122947477544
       Total Win Numbers_8: 2023478633893649164
       Total Win Numbers_9: 7653942832129320888
+      dot: -982331462
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

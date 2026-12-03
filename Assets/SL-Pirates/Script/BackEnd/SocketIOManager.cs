@@ -345,6 +345,13 @@ public class SocketIOManager : MonoBehaviour
     }
   }
 
+#if UNITY_EDITOR
+  internal void DebugInjectResult(string jsonData)
+  {
+    OnResultReceived(jsonData);
+  }
+#endif
+
   private void OnResultReceived(string jsonData)
   {
     if (!jsonData.Contains("\"id\":\"ResultData\"") && !jsonData.Contains("\"matrix\""))

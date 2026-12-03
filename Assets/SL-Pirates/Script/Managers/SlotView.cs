@@ -52,6 +52,12 @@ public class SlotView : MonoBehaviour
     [SerializeField] private Sprite wildBadge5x;
     private Image[,] wildBadgeImages;
 
+    [Header("Reel Teaser (Big Waterfall)")]
+    [SerializeField] private List<Sprite> waterfallSprites;
+    [SerializeField] private float teaserExtraDelay = 1.2f;
+    private ImageAnimation[] reelWaterfalls;
+    private bool quickStopRequested;
+
     [Header("Reel Containers")]
     [SerializeField] private Transform[] reelTransforms;
 
@@ -163,6 +169,7 @@ public class SlotView : MonoBehaviour
             }
         }
 
+        StopAllWaterfalls();
         DisableColumns(winBoxColumns);
         DisableColumns(winAnimationColumns);
         HidePhase1TotalWinText();
@@ -417,6 +424,7 @@ public class SlotView : MonoBehaviour
         if (symbolInfoCard != null) symbolInfoCard.HideCard();
 
         isSpinning = true;
+        quickStopRequested = false;
         KillAllTweens();
         RestoreAllSymbolColors();
         HideAllWildBadges();
@@ -569,24 +577,61 @@ public class SlotView : MonoBehaviour
 
         float stagger = isQuickStop ? quickStopStagger : reelStopStagger;
 
-        for (int col = 0; col < 5; col++)
-        {
-            float delay = col * stagger;
-            StartCoroutine(StopSingleReel(col, resultMatrix[col], delay, isQuickStop));
-        }
-
-        float longestStopTime;
         if (isQuickStop)
         {
-            longestStopTime = (4 * stagger) + quickStopDuration;
+            quickStopRequested = true;
+            StopAllWaterfalls();
+            for (int col = 0; col < 5; col++)
+            {
+                float delay = col * stagger;
+                StartCoroutine(StopSingleReel(col, resultMatrix[col], delay, true));
+            }
+            yield return new WaitForSeconds((4 * stagger) + quickStopDuration);
         }
         else
         {
-            longestStopTime = (4 * stagger) + stopOvershootDuration + stopSettleDuration;
+            int scatterCount = 0;
+            int ultraCount = 0;
+            for (int col = 0; col < 5; col++)
+            {
+                if (col > 0 && !quickStopRequested)
+                {
+                    bool scatterTeaser = (scatterCount >= 2);
+                    bool ultraTeaser = (ultraCount >= 2 && col == 3);
+                    float wait = stagger;
+                    if (scatterTeaser || ultraTeaser)
+                    {
+                        PlayWaterfall(col);
+                        wait += teaserExtraDelay;
+                    }
+
+                    float elapsed = 0f;
+                    while (elapsed < wait && !quickStopRequested)
+                    {
+                        elapsed += Time.deltaTime;
+                        yield return null;
+                    }
+
+                    StopWaterfall(col);
+                }
+
+                StartCoroutine(StopSingleReel(col, resultMatrix[col], 0f, quickStopRequested));
+
+                if (col < resultMatrix.Count && resultMatrix[col] != null)
+                {
+                    foreach (int sym in resultMatrix[col])
+                    {
+                        if (sym == PiratesSymbols.ScatterWheel) scatterCount++;
+                        else if (sym == PiratesSymbols.UltraWheel) ultraCount++;
+                    }
+                }
+            }
+
+            float settleWait = quickStopRequested ? quickStopDuration : (stopOvershootDuration + stopSettleDuration);
+            yield return new WaitForSeconds(settleWait);
         }
 
-        yield return new WaitForSeconds(longestStopTime);
-
+        StopAllWaterfalls();
         isSpinning = false;
 
         onComplete?.Invoke();
@@ -679,6 +724,8 @@ public class SlotView : MonoBehaviour
 
     internal void QuickStop(List<List<int>> resultMatrix, System.Action onComplete = null)
     {
+        quickStopRequested = true;
+        StopAllWaterfalls();
         if (!isSpinning)
         {
             currentDisplayMatrix = resultMatrix;
@@ -1370,12 +1417,101 @@ public class SlotView : MonoBehaviour
             }
         }
 
+        StopAllWaterfalls();
         DisableColumns(winBoxColumns);
         HideAllWinLineTexts();
         HidePhase1TotalWinText();
 
         // Restore all symbol image colors, scales, and opacities
         RestoreAllSymbolColors(killTweens: true);
+    }
+
+    internal Transform GetCellOverlayParent(int col, int row)
+    {
+        if (winAnimationColumns == null || col < 0 || col >= winAnimationColumns.Length) return null;
+        var rows = winAnimationColumns[col]?.rows;
+        if (rows == null || row < 0 || row >= rows.Length) return null;
+        return rows[row] != null ? rows[row].transform.parent : null;
+    }
+
+    internal void SetCellSymbolHidden(int col, int row, bool hidden)
+    {
+        if (reelImagesList == null || col < 0 || col >= reelImagesList.Count) return;
+        var reel = reelImagesList[col];
+        int imageIndex = 2 + row;
+        if (reel.images == null || imageIndex >= reel.images.Count) return;
+        Image symbolImage = reel.images[imageIndex];
+        if (symbolImage != null)
+        {
+            symbolImage.DOKill();
+            Color c = symbolImage.color;
+            symbolImage.color = new Color(c.r, c.g, c.b, hidden ? 0f : 1f);
+        }
+
+        var animGO = WinBox(winAnimationColumns, col, row);
+        if (animGO != null && hidden && animGO.activeSelf)
+        {
+            var ia = animGO.GetComponent<ImageAnimation>();
+            ia?.StopAnimation();
+            animGO.SetActive(false);
+        }
+    }
+
+    internal void DimOnlyCells(IEnumerable<int> nonDimmedFlatPositions)
+    {
+        DimNonWinningSymbols(nonDimmedFlatPositions);
+    }
+
+    private void EnsureReelWaterfalls()
+    {
+        if (reelWaterfalls != null) return;
+        reelWaterfalls = new ImageAnimation[5];
+        if (reelTransforms == null) return;
+
+        for (int col = 0; col < 5 && col < reelTransforms.Length; col++)
+        {
+            if (reelTransforms[col] == null) continue;
+            var wf = reelTransforms[col].Find("ReelWaterfall");
+            if (wf == null && reelTransforms[col].parent != null)
+            {
+                wf = reelTransforms[col].parent.Find($"ReelWaterfall_{col}");
+            }
+            if (wf != null)
+            {
+                reelWaterfalls[col] = wf.GetComponent<ImageAnimation>();
+            }
+        }
+    }
+
+    private void PlayWaterfall(int col)
+    {
+        EnsureReelWaterfalls();
+        if (reelWaterfalls == null || col < 0 || col >= reelWaterfalls.Length) return;
+        var ia = reelWaterfalls[col];
+        if (ia == null || waterfallSprites == null || waterfallSprites.Count == 0) return;
+
+        ia.textureArray = waterfallSprites;
+        ia.doLoopAnimation = true;
+        ia.gameObject.SetActive(true);
+        ia.StartAnimation();
+    }
+
+    private void StopWaterfall(int col)
+    {
+        if (reelWaterfalls == null || col < 0 || col >= reelWaterfalls.Length) return;
+        var ia = reelWaterfalls[col];
+        if (ia == null) return;
+        ia.StopAnimation();
+        if (ia.gameObject.activeSelf) ia.gameObject.SetActive(false);
+    }
+
+    private void StopAllWaterfalls()
+    {
+        if (reelWaterfalls == null) return;
+        for (int c = 0; c < reelWaterfalls.Length; c++)
+        {
+            StopWaterfall(c);
+        }
     }
 
     private void EnsureWildBadgeImages()
@@ -1583,7 +1719,7 @@ public class SlotView : MonoBehaviour
         }
     }
 
-    private void RestoreAllSymbolColors(bool killTweens = false)
+    internal void RestoreAllSymbolColors(bool killTweens = false)
     {
         if (reelImagesList != null)
         {

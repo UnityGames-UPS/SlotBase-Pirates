@@ -9,6 +9,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] internal UIManager uiManager;
     [SerializeField] private PopupManager popupManager;
     [SerializeField] private SlotView slotView;
+    [SerializeField] private ScatterBonusController scatterBonusController;
 
     [Header("Spin Settings")]
     [SerializeField] private float normalSpinDuration = 3.5f;
@@ -34,6 +35,9 @@ public class GameManager : MonoBehaviour
 
     private Coroutine spinCoroutine;
     private bool stopRequested;
+#if UNITY_EDITOR
+    private double? debugPreserveBalance;
+#endif
 
     #region Initialization
 
@@ -275,6 +279,15 @@ public class GameManager : MonoBehaviour
 
     private void OnWinAnimationComplete()
     {
+        if (lastResult != null && lastResult.scatterBonus != null && lastResult.scatterBonus.isTriggered && scatterBonusController != null)
+        {
+            StartCoroutine(scatterBonusController.PlayScatterBonus(lastResult.scatterBonus, () =>
+            {
+                StartCoroutine(ProcessSpecialFeaturesAfterWin());
+            }));
+            return;
+        }
+
         StartCoroutine(ProcessSpecialFeaturesAfterWin());
     }
 
@@ -338,6 +351,15 @@ public class GameManager : MonoBehaviour
         playerData = lastResult.playerData;
 
         uiManager.OnSpinCompleted(lastResult);
+
+#if UNITY_EDITOR
+        if (debugPreserveBalance.HasValue)
+        {
+            playerData.balance = debugPreserveBalance.Value;
+            debugPreserveBalance = null;
+            uiManager.UpdateBalanceDisplay();
+        }
+#endif
 
         lastResult = null;
 
@@ -494,4 +516,104 @@ public class GameManager : MonoBehaviour
     }
 
     #endregion
+
+#if UNITY_EDITOR
+    private void RunDebugSpinResult(string resultJson)
+    {
+        if (!Application.isPlaying || socketManager == null || slotView == null) return;
+        if (currentState != GameState.Idle) return;
+
+        if (playerData == null) playerData = new PlayerData { balance = 1000.0 };
+        debugPreserveBalance = playerData.balance;
+
+        lastResult = null;
+        currentState = GameState.Spinning;
+        stopRequested = false;
+
+        uiManager.OnSpinStarted();
+        slotView.StartSpin();
+
+        if (spinCoroutine != null) StopCoroutine(spinCoroutine);
+        spinCoroutine = StartCoroutine(SpinRoutine());
+
+        socketManager.DebugInjectResult(resultJson);
+    }
+
+    [ContextMenu("Debug: Scatter Bonus")]
+    private void DebugScatterBonus()
+    {
+        string json = @"{
+          ""success"": true,
+          ""matrix"": [
+            [""11"",""0"",""5"",""6"",""7""],
+            [""0"",""8"",""11"",""5"",""6""],
+            [""4"",""7"",""8"",""5"",""11""]
+          ],
+          ""payload"": {
+            ""betAmountPerLine"": 0.01,
+            ""totalBetAmount"": 0.3,
+            ""winAmount"": 3.60,
+            ""linesWinAmount"": 0.30,
+            ""lineWins"": [
+              {
+                ""lineIndex"": 0,
+                ""positions"": [{""position"":[1,0]},{""position"":[1,1]},{""position"":[1,2]},{""position"":[1,3]},{""position"":[1,4]}],
+                ""payout"": 0.30,
+                ""basePayout"": 0.30,
+                ""winningSymbolId"": 0,
+                ""symbolName"": ""Anchor"",
+                ""matchCount"": 3,
+                ""wildMultiplier"": 1,
+                ""templeRichesMultiplier"": 1,
+                ""wildsUsed"": 0,
+                ""wildDetails"": []
+              }
+            ],
+            ""scatterBonus"": {
+              ""isTriggered"": true,
+              ""triggerPositions"": [
+                {""row"": 0, ""col"": 0},
+                {""row"": 1, ""col"": 2},
+                {""row"": 2, ""col"": 4}
+              ],
+              ""wheelSpins"": [
+                {""wheelIndex"": 0, ""stopIndex"": 2, ""awardValue"": 0.30},
+                {""wheelIndex"": 1, ""stopIndex"": 4, ""awardValue"": 1.50},
+                {""wheelIndex"": 2, ""stopIndex"": 7, ""awardValue"": 1.50}
+              ],
+              ""totalAward"": 3.30
+            },
+            ""grandTotalWin"": 3.60,
+            ""netReturnRatio"": 12.0,
+            ""activeLines"": 30
+          }
+        }";
+        RunDebugSpinResult(json);
+    }
+
+    [ContextMenu("Debug: Two Scatter Teaser")]
+    private void DebugTwoScatterTeaser()
+    {
+        string json = @"{
+          ""success"": true,
+          ""matrix"": [
+            [""11"",""5"",""6"",""7"",""8""],
+            [""4"",""6"",""11"",""8"",""5""],
+            [""7"",""8"",""5"",""6"",""7""]
+          ],
+          ""payload"": {
+            ""betAmountPerLine"": 0.01,
+            ""totalBetAmount"": 0.3,
+            ""winAmount"": 0.0,
+            ""linesWinAmount"": 0.0,
+            ""lineWins"": [],
+            ""scatterBonus"": null,
+            ""grandTotalWin"": 0.0,
+            ""netReturnRatio"": 0.0,
+            ""activeLines"": 30
+          }
+        }";
+        RunDebugSpinResult(json);
+    }
+#endif
 }

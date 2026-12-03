@@ -56,6 +56,12 @@ public class UIManager : MonoBehaviour
     [SerializeField] private Button uwpTakeButton;
     [Header("Universal Win Popup - Portrait")]
     [SerializeField] private Button uwpTakeButtonPortrait;
+    [Header("Universal Win Popup - Scatter Variant")]
+    [SerializeField] private GameObject uwpScatterRoot;
+    [SerializeField] private ImageAnimation uwpScatterFrameAnim;
+    [SerializeField] private SpriteNumberText uwpScatterAmountText;
+    [SerializeField] private List<Sprite> uwpScatterFrameSprites = new List<Sprite>();
+    [SerializeField] private GameObject[] uwpOldCnyObjects;
 
     [Header("Spin Button")]
     [SerializeField] private Button spinButton;
@@ -603,6 +609,12 @@ public class UIManager : MonoBehaviour
 
     public void OnSpinButtonPressed()
     {
+        if (isSpecialWinActive)
+        {
+            OnUniversalWinTakeButtonClicked();
+            return;
+        }
+
         if (currentSpinButtonState == SpinButtonState.Stop)
         {
             OnStopButtonPressed();
@@ -1410,7 +1422,72 @@ public class UIManager : MonoBehaviour
         }
 
         if (uwpAutoCloseCoroutine != null) StopCoroutine(uwpAutoCloseCoroutine);
-        uwpAutoCloseCoroutine = StartCoroutine(AutoCloseUniversalWinPopup());
+        uwpAutoCloseCoroutine = StartCoroutine(AutoCloseUniversalWinPopup(uwpAutoCloseDelay));
+    }
+
+    internal void ShowScatterCongratulationsPopup(double totalAward, System.Action onTakePressed = null)
+    {
+        if (universalWinPopup == null)
+        {
+            onTakePressed?.Invoke();
+            return;
+        }
+
+        AudioManager.Instance?.PlayWinObjectBg();
+        isSpecialWinActive = true;
+        universalWinPopupCallback = onTakePressed;
+
+        if (uwpWinTween != null)
+        {
+            uwpWinTween.Kill();
+            uwpWinTween = null;
+        }
+
+        if (uwpOldCnyObjects != null)
+        {
+            foreach (var go in uwpOldCnyObjects)
+            {
+                if (go != null) go.SetActive(false);
+            }
+        }
+
+        if (uwpScatterRoot != null) uwpScatterRoot.SetActive(true);
+        if (uwpScatterFrameAnim != null && uwpScatterFrameSprites != null && uwpScatterFrameSprites.Count > 0)
+        {
+            uwpScatterFrameAnim.textureArray = uwpScatterFrameSprites;
+            uwpScatterFrameAnim.doLoopAnimation = true;
+            uwpScatterFrameAnim.StartAnimation();
+        }
+
+        SetSpinButtonState(SpinButtonState.Take);
+        SetButtonInteractable(spinButton, spinButtonPortrait, true);
+        SetButtonActive(uwpTakeButton, uwpTakeButtonPortrait, false);
+
+        universalWinPopup.SetActive(true);
+        if (universalWinPopupRect)
+        {
+            universalWinPopupRect.localScale = Vector3.zero;
+            Sequence openSeq = DOTween.Sequence();
+            openSeq.Append(universalWinPopupRect.DOScale(1.2f, 0.5f).SetEase(Ease.OutCubic));
+            openSeq.Append(universalWinPopupRect.DOScale(1f, 0.3f).SetEase(Ease.InOutSine));
+        }
+
+        if (uwpScatterAmountText != null)
+        {
+            uwpScatterAmountText.SetValue(0);
+            uwpWinTween = DOVirtual.Float(0f, (float)totalAward, 1.5f, (val) =>
+            {
+                if (uwpScatterAmountText != null) uwpScatterAmountText.SetValue(val);
+            }).OnComplete(() =>
+            {
+                if (uwpScatterAmountText != null) uwpScatterAmountText.SetValue(totalAward);
+                uwpWinTween = null;
+            });
+        }
+
+        float delay = (gameManager != null && gameManager.isAutoPlaying) ? 2.0f : 4.0f;
+        if (uwpAutoCloseCoroutine != null) StopCoroutine(uwpAutoCloseCoroutine);
+        uwpAutoCloseCoroutine = StartCoroutine(AutoCloseUniversalWinPopup(delay));
     }
 
     private int GetDecimalPlaces(double amount)
@@ -1422,9 +1499,9 @@ public class UIManager : MonoBehaviour
         return str.Length - dotIndex - 1;
     }
 
-    private IEnumerator AutoCloseUniversalWinPopup()
+    private IEnumerator AutoCloseUniversalWinPopup(float delay)
     {
-        yield return new WaitForSeconds(uwpAutoCloseDelay);
+        yield return new WaitForSeconds(delay);
         uwpAutoCloseCoroutine = null;
         CloseUniversalWinPopup();
     }
@@ -1467,6 +1544,15 @@ public class UIManager : MonoBehaviour
             closeSeq.OnComplete(() =>
             {
                 universalWinPopupRect.localScale = Vector3.one;
+                if (uwpScatterFrameAnim != null) uwpScatterFrameAnim.StopAnimation();
+                if (uwpScatterRoot != null) uwpScatterRoot.SetActive(false);
+                if (uwpOldCnyObjects != null)
+                {
+                    foreach (var go in uwpOldCnyObjects)
+                    {
+                        if (go != null) go.SetActive(true);
+                    }
+                }
                 universalWinPopup.SetActive(false);
 
                 SetButtonActive(uwpTakeButton, uwpTakeButtonPortrait, false);
@@ -1478,6 +1564,15 @@ public class UIManager : MonoBehaviour
         }
         else
         {
+            if (uwpScatterFrameAnim != null) uwpScatterFrameAnim.StopAnimation();
+            if (uwpScatterRoot != null) uwpScatterRoot.SetActive(false);
+            if (uwpOldCnyObjects != null)
+            {
+                foreach (var go in uwpOldCnyObjects)
+                {
+                    if (go != null) go.SetActive(true);
+                }
+            }
             universalWinPopup.SetActive(false);
             SetButtonActive(uwpTakeButton, uwpTakeButtonPortrait, false);
             isSpecialWinActive = false;
