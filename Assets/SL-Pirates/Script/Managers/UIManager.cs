@@ -220,6 +220,7 @@ public class UIManager : MonoBehaviour
     private bool isSpecialWinActive = false;
     public bool IsSpecialWinActive => isSpecialWinActive;
     public System.Action OnSpecialWinComplete;
+    public System.Action OnUltraStartPressed;
 
     // Universal Win Popup state
     private System.Action universalWinPopupCallback;
@@ -620,6 +621,12 @@ public class UIManager : MonoBehaviour
             return;
         }
 
+        if (currentSpinButtonState == SpinButtonState.Start)
+        {
+            OnUltraStartPressed?.Invoke();
+            return;
+        }
+
         if (currentSpinButtonState == SpinButtonState.Stop)
         {
             OnStopButtonPressed();
@@ -726,6 +733,11 @@ public class UIManager : MonoBehaviour
             spinOverlayTextPortrait.gameObject.SetActive(!showSpinGraphic);
             if (!showSpinGraphic) spinOverlayTextPortrait.text = overlayStr;
         }
+    }
+
+    internal void SetSpinButtonInteractable(bool interactable)
+    {
+        SetButtonInteractable(spinButton, spinButtonPortrait, interactable);
     }
 
     internal void SetSpinStopButtonStates(bool isSpinningState, bool isInteractable)

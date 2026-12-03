@@ -192,6 +192,48 @@ public class ScatterWheelSpin
     public double awardValue;
 }
 
+// TODO PIRATES: replace with real backend shape
+[Serializable]
+public class UltraWheelResult
+{
+    public bool isTriggered;
+    public List<ServerPosition> triggerPositions;
+    public List<List<int>> bonusReels; // [col][row], 5x3: 0 = empty, 1/2/3 = wheel icon type
+    public List<UltraWheelSpin> wheelSpins;
+    public double totalAward;
+}
+
+[Serializable]
+public class UltraWheelSpin
+{
+    public int wheelId; // 1-3
+    public int stopIndex;
+    public double awardValue;
+}
+
+public static class UltraResultParser
+{
+    // TODO PIRATES: replace with real backend shape
+    public static UltraWheelResult Parse(object payloadUltraWheel)
+    {
+        if (payloadUltraWheel == null) return null;
+        try
+        {
+            string rawJson = payloadUltraWheel is Newtonsoft.Json.Linq.JToken jt
+                ? jt.ToString(Newtonsoft.Json.Formatting.None)
+                : Newtonsoft.Json.JsonConvert.SerializeObject(payloadUltraWheel);
+            var parsed = Newtonsoft.Json.JsonConvert.DeserializeObject<UltraWheelResult>(rawJson);
+            if (parsed == null || !parsed.isTriggered) return null;
+            return parsed;
+        }
+        catch (Exception e)
+        {
+            UnityEngine.Debug.LogWarning($"[UltraResultParser] Failed to parse ultraWheel: {e.Message}");
+            return null;
+        }
+    }
+}
+
 [Serializable]
 public class PiratesLineWin
 {
@@ -349,6 +391,7 @@ public class SpinResult
     // Pirates feature data
     public List<WildDetail> wildDetails;
     public ScatterBonusResult scatterBonus;
+    public UltraWheelResult ultraWheel;
 
     public double GetTotalFeatureDeferredWins()
     {
@@ -542,6 +585,7 @@ public static class InitDataConverter
             winLines = winLines,
             wildDetails = allWilds,
             scatterBonus = payload.scatterBonus,
+            ultraWheel = UltraResultParser.Parse(payload.ultraWheel),
             playerData = new PlayerData
             {
                 balance = newBalance,

@@ -10,6 +10,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private PopupManager popupManager;
     [SerializeField] private SlotView slotView;
     [SerializeField] private ScatterBonusController scatterBonusController;
+    [SerializeField] private UltraBonusController ultraBonusController;
 
     [Header("Spin Settings")]
     [SerializeField] private float normalSpinDuration = 3.5f;
@@ -279,9 +280,32 @@ public class GameManager : MonoBehaviour
 
     private void OnWinAnimationComplete()
     {
-        if (lastResult != null && lastResult.scatterBonus != null && lastResult.scatterBonus.isTriggered && scatterBonusController != null)
+        bool hasScatter = lastResult != null && lastResult.scatterBonus != null && lastResult.scatterBonus.isTriggered && scatterBonusController != null;
+        bool hasUltra = lastResult != null && lastResult.ultraWheel != null && lastResult.ultraWheel.isTriggered && ultraBonusController != null;
+
+        if (hasScatter && hasUltra)
+        {
+            var ultraData = lastResult.ultraWheel;
+            StartCoroutine(scatterBonusController.PlayScatterBonus(lastResult.scatterBonus, () =>
+            {
+                StartCoroutine(ultraBonusController.PlayUltraBonus(ultraData, () =>
+                {
+                    StartCoroutine(ProcessSpecialFeaturesAfterWin());
+                }));
+            }));
+            return;
+        }
+        if (hasScatter)
         {
             StartCoroutine(scatterBonusController.PlayScatterBonus(lastResult.scatterBonus, () =>
+            {
+                StartCoroutine(ProcessSpecialFeaturesAfterWin());
+            }));
+            return;
+        }
+        if (hasUltra)
+        {
+            StartCoroutine(ultraBonusController.PlayUltraBonus(lastResult.ultraWheel, () =>
             {
                 StartCoroutine(ProcessSpecialFeaturesAfterWin());
             }));
@@ -610,6 +634,53 @@ public class GameManager : MonoBehaviour
             ""scatterBonus"": null,
             ""grandTotalWin"": 0.0,
             ""netReturnRatio"": 0.0,
+            ""activeLines"": 30
+          }
+        }";
+        RunDebugSpinResult(json);
+    }
+
+    [ContextMenu("Debug: Ultra Bonus")]
+    private void DebugUltraBonus()
+    {
+        string json = @"{
+          ""success"": true,
+          ""matrix"": [
+            [""0"",""12"",""12"",""12"",""5""],
+            [""4"",""6"",""7"",""8"",""1""],
+            [""2"",""3"",""5"",""6"",""7""]
+          ],
+          ""payload"": {
+            ""betAmountPerLine"": 0.01,
+            ""totalBetAmount"": 0.3,
+            ""winAmount"": 5.16,
+            ""linesWinAmount"": 0.0,
+            ""lineWins"": [],
+            ""scatterBonus"": null,
+            ""ultraWheel"": {
+              ""isTriggered"": true,
+              ""triggerPositions"": [
+                {""row"": 0, ""col"": 1},
+                {""row"": 0, ""col"": 2},
+                {""row"": 0, ""col"": 3}
+              ],
+              ""bonusReels"": [
+                [0, 1, 0],
+                [2, 0, 2],
+                [0, 3, 0],
+                [1, 0, 0],
+                [0, 0, 2]
+              ],
+              ""wheelSpins"": [
+                {""wheelId"": 1, ""stopIndex"": 3, ""awardValue"": 3.00},
+                {""wheelId"": 2, ""stopIndex"": 5, ""awardValue"": 1.17},
+                {""wheelId"": 2, ""stopIndex"": 0, ""awardValue"": 0.27},
+                {""wheelId"": 3, ""stopIndex"": 7, ""awardValue"": 0.72}
+              ],
+              ""totalAward"": 5.16
+            },
+            ""grandTotalWin"": 5.16,
+            ""netReturnRatio"": 17.2,
             ""activeLines"": 30
           }
         }";
