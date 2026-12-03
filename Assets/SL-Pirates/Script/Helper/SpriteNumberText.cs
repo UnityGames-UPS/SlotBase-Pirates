@@ -16,6 +16,7 @@ public class SpriteNumberText : MonoBehaviour
     [Header("Layout")]
     [SerializeField] private float digitHeight = 40f;
     [SerializeField] private float spacing = -2f;
+    [SerializeField] private bool addDropShadow = false;
 
     private readonly List<Image> pooledImages = new List<Image>();
     private HorizontalLayoutGroup layoutGroup;
@@ -31,12 +32,35 @@ public class SpriteNumberText : MonoBehaviour
         {
             digitSprites = digits;
         }
-        dotSprite = dot;
+        if (dot != null)
+        {
+            dotSprite = dot;
+        }
         if (height > 0f)
         {
             digitHeight = height;
         }
         EnsureLayoutGroup();
+    }
+
+    public void SetDropShadow(bool enabled)
+    {
+        addDropShadow = enabled;
+        foreach (var img in pooledImages)
+        {
+            if (img == null) continue;
+            var sh = img.GetComponent<Shadow>();
+            if (enabled && sh == null)
+            {
+                sh = img.gameObject.AddComponent<Shadow>();
+                sh.effectColor = new Color(0f, 0f, 0f, 0.65f);
+                sh.effectDistance = new Vector2(4f, -4f);
+            }
+            else if (sh != null)
+            {
+                sh.enabled = enabled;
+            }
+        }
     }
 
     public void SetValue(double value)
@@ -112,6 +136,12 @@ public class SpriteNumberText : MonoBehaviour
             var img = go.GetComponent<Image>();
             img.raycastTarget = false;
             img.preserveAspect = true;
+            if (addDropShadow)
+            {
+                var sh = go.AddComponent<Shadow>();
+                sh.effectColor = new Color(0f, 0f, 0f, 0.65f);
+                sh.effectDistance = new Vector2(4f, -4f);
+            }
             pooledImages.Add(img);
         }
         return pooledImages[index];

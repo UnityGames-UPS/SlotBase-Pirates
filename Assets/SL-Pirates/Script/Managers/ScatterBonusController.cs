@@ -71,7 +71,10 @@ public class ScatterBonusController : MonoBehaviour
             slotView.DimOnlyCells(scatterFlatPositions);
         }
 
-        // 2. Show ScatterWheel with Disc only on each scatter cell, and spin them staggered by 0.3s
+        // 2. Show ScatterWheel with Disc only on each scatter cell, appear scale 0->1.1->1.0 (0.25s, staggered 0.1s),
+        // then spin Disc (0.2s ease-in -> ease-out + overshoot settle)
+        AudioManager.Instance?.PlayWheelAppear();
+
         int stoppedCount = 0;
         for (int i = 0; i < pairCount; i++)
         {
@@ -96,6 +99,14 @@ public class ScatterBonusController : MonoBehaviour
             }
 
             cell.root.SetActive(true);
+            cell.root.transform.localScale = Vector3.zero;
+            float appearDelay = i * 0.1f;
+            Sequence appearSeq = DOTween.Sequence();
+            appearSeq.SetDelay(appearDelay);
+            appearSeq.Append(cell.root.transform.DOScale(1.1f, 0.15f).SetEase(Ease.OutQuad));
+            appearSeq.Append(cell.root.transform.DOScale(1.0f, 0.10f).SetEase(Ease.InOutSine));
+            activeTweens.Add(appearSeq);
+
             if (cell.disc != null)
             {
                 cell.disc.gameObject.SetActive(true);
@@ -112,25 +123,44 @@ public class ScatterBonusController : MonoBehaviour
             if (cell.disc != null)
             {
                 double awardVal = spin.awardValue;
-                Tween spinTween = cell.disc
-                    .DORotate(new Vector3(0f, 0f, -1800f), wheelSpinDuration, RotateMode.FastBeyond360)
-                    .SetDelay(startDelay)
-                    .SetEase(Ease.OutCubic)
-                    .OnComplete(() =>
+                float mainSpinDur = Mathf.Max(0.4f, wheelSpinDuration - 0.35f);
+                Sequence spinSeq = DOTween.Sequence();
+                spinSeq.SetDelay(startDelay);
+                spinSeq.AppendCallback(() => AudioManager.Instance?.PlayWheelSegmentTick());
+                spinSeq.Append(cell.disc.DORotate(new Vector3(0f, 0f, -180f), 0.2f, RotateMode.FastBeyond360).SetEase(Ease.InQuad));
+                spinSeq.Append(cell.disc.DORotate(new Vector3(0f, 0f, -1808f), mainSpinDur, RotateMode.FastBeyond360).SetEase(Ease.OutCubic));
+                spinSeq.Append(cell.disc.DORotate(new Vector3(0f, 0f, -1800f), 0.15f, RotateMode.FastBeyond360).SetEase(Ease.InOutSine));
+                spinSeq.OnComplete(() =>
+                {
+                    AudioManager.Instance?.PlayReelStop();
+                    if (cell.disc != null) cell.disc.gameObject.SetActive(false);
+                    if (cell.wheel != null) cell.wheel.SetActive(true);
+                    if (cell.plate != null)
                     {
-                        if (cell.disc != null) cell.disc.gameObject.SetActive(false);
-                        if (cell.wheel != null) cell.wheel.SetActive(true);
-                        if (cell.plate != null)
+                        cell.plate.gameObject.SetActive(true);
+                        cell.plate.localScale = Vector3.zero;
+
+                        Sequence platePop = DOTween.Sequence();
+                        platePop.Append(cell.plate.DOScale(1.15f, 0.12f).SetEase(Ease.OutQuad));
+                        platePop.Append(cell.plate.DOScale(1.0f, 0.08f).SetEase(Ease.InOutSine));
+                        activeTweens.Add(platePop);
+
+                        if (cell.numberText != null)
                         {
-                            cell.plate.gameObject.SetActive(true);
-                            cell.plate.localScale = Vector3.one;
-                            if (cell.numberText != null) cell.numberText.SetValue(awardVal);
-                            Tween punch = cell.plate.DOPunchScale(Vector3.one * 0.15f, 0.3f, 5, 0.5f);
-                            activeTweens.Add(punch);
+                            cell.numberText.SetValue(0);
+                            Tween numTween = DOVirtual.Float(0f, (float)awardVal, 0.4f, val =>
+                            {
+                                if (cell.numberText != null) cell.numberText.SetValue(val);
+                            }).OnComplete(() =>
+                            {
+                                if (cell.numberText != null) cell.numberText.SetValue(awardVal);
+                            });
+                            activeTweens.Add(numTween);
                         }
-                        stoppedCount++;
-                    });
-                activeTweens.Add(spinTween);
+                    }
+                    stoppedCount++;
+                });
+                activeTweens.Add(spinSeq);
             }
             else
             {

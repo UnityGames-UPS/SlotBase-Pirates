@@ -246,6 +246,11 @@ public class AudioManager : MonoBehaviour
     }
 
     // 10. Bonus Feature Open Sound (loop until feature enabled)
+    internal void PlayWheelAppear()
+    {
+        PlayUISound(clipFeatureOpenLoop);
+    }
+
     internal void PlayFeatureOpenLoop()
     {
         if (clipFeatureOpenLoop == null) return;
