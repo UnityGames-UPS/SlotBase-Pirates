@@ -361,36 +361,18 @@ public class SocketIOManager : MonoBehaviour
       GameConfig gameConfig = gameManager.gameConfig;
       SpinResult result;
 
-      if (!jsonData.Contains("\"id\":\"ResultData\""))
+      var piratesResponse = JsonConvert.DeserializeObject<PiratesSpinResponse>(jsonData);
+      if (piratesResponse == null || !piratesResponse.success)
       {
-        var piratesResponse = JsonConvert.DeserializeObject<PiratesSpinResponse>(jsonData);
-        if (piratesResponse == null || !piratesResponse.success)
-        {
-          Debug.LogError("[SocketIO] Spin failed");
-          return;
-        }
-        result = InitDataConverter.ConvertPiratesResult(
-            piratesResponse,
-            currentBalance,
-            betAmount,
-            gameConfig
-        );
+        Debug.LogError("[SocketIO] Spin failed");
+        return;
       }
-      else
-      {
-        var serverResponse = JsonConvert.DeserializeObject<ServerSpinResponse>(jsonData);
-        if (!serverResponse.success)
-        {
-          Debug.LogError("[SocketIO] Spin failed");
-          return;
-        }
-        result = InitDataConverter.ConvertServerResponseToSpinResult(
-            serverResponse,
-            currentBalance,
-            betAmount,
-            gameConfig
-        );
-      }
+      result = InitDataConverter.ConvertPiratesResult(
+          piratesResponse,
+          currentBalance,
+          betAmount,
+          gameConfig
+      );
 
       result.playerData.currentBetIndex = gameManager.currentBetIndex;
 
@@ -616,9 +598,9 @@ public class SocketIOManager : MonoBehaviour
 
   #region Spin Request
 
-  internal void SendSpinRequest(int betIndex, bool isFreeSpin)
+  internal void SendSpinRequest(int betIndex)
   {
-    Debug.Log($"[SocketIO] Spin request: betIndex={betIndex}, isFreeSpin={isFreeSpin}");
+    Debug.Log($"[SocketIO] Spin request: betIndex={betIndex}");
 
     // TODO PIRATES: confirm spin payload with backend (spins field / free spins)
     var request = new SpinRequest

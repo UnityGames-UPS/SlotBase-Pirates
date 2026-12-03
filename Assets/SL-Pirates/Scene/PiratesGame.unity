@@ -28697,7 +28697,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -16, y: -16}
+  m_SizeDelta: {x: -56, y: -32}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &527724893
 MonoBehaviour:
@@ -28750,9 +28750,9 @@ MonoBehaviour:
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 24
-  m_fontSizeMax: 40
-  m_fontStyle: 0
+  m_fontSizeMin: 30
+  m_fontSizeMax: 60
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -38592,7 +38592,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -16, y: -16}
+  m_SizeDelta: {x: -66, y: -38}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &734742122
 MonoBehaviour:
@@ -38645,9 +38645,9 @@ MonoBehaviour:
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 24
-  m_fontSizeMax: 40
-  m_fontStyle: 0
+  m_fontSizeMin: 30
+  m_fontSizeMax: 60
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -45918,20 +45918,10 @@ MonoBehaviour:
   winAmountTextPortrait: {fileID: 549640304}
   winTextObjectPortrait: {fileID: 1045263582}
   goodLuckObjectPortrait: {fileID: 88634191}
-  wheelSpinButton: {fileID: 2030790027}
-  wheelSpinButton2: {fileID: 246012008}
-  wheelTitleTransform: {fileID: 470394480}
-  wheelTitleObjects: []
-  transitionBackFilm: {fileID: 1462445609}
-  wheelRotationDuration: 8
-  wheelSpinButtonPortrait: {fileID: 925257479}
-  wheelSpinButtonPortrait2: {fileID: 883457956}
-  wheelTitleTransformPortrait: {fileID: 881004714}
   universalWinPopup: {fileID: 2134208242}
   universalWinPopupRect: {fileID: 1762514895}
   uwpCongratulationsTitle: {fileID: 1530662805}
   uwpYouWonSubtitle: {fileID: 1404793015}
-  uwpBigWinTitle: {fileID: 1370834178}
   uwpWinAmountText: {fileID: 1901981585}
   uwpTakeButton: {fileID: 1729874833}
   uwpTakeButtonPortrait: {fileID: 877728123}
@@ -60365,7 +60355,6 @@ MonoBehaviour:
   normalSpinDuration: 2.5
   turboSpinDuration: 1.5
   quickSpinCycleDuration: 0.5
-  bigWinMultiplierThreshold: 5
 --- !u!4 &1206269884
 Transform:
   m_ObjectHideFlags: 0
@@ -73707,7 +73696,7 @@ MonoBehaviour:
   minSpinCyclesBeforeStop: 3
   winAnimationDuration: 3
   winSymbolLoopDuration: 1.5
-  winSymbolLoopCount: 3
+  winSymbolLoopCount: 2
   winLineBoxToAnimationDelay: 0.05
   phase1TotalWinText: {fileID: 2103801738}
   winBoxColumns:

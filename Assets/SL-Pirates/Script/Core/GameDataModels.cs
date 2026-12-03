@@ -6,21 +6,9 @@ using Newtonsoft.Json;
 #region Server Communication Models
 
 [Serializable]
-public class InitData
-{
-    public string id = "initData";
-    public ServerGameData gameData;
-    public ServerFeatures features;
-    public ServerUIData uiData;
-    public ServerPlayer player;
-    public JackpotData jackpotData;
-}
-
-[Serializable]
 public class JackpotData
 {
     public JackpotValues values;//jackpotfeature
-
 }
 
 [Serializable]
@@ -49,92 +37,9 @@ public class ServerGameData
 }
 
 [Serializable]
-public class ServerFeatures
-{
-    public int betMultiplier;
-    public int maxWinMultiplier;
-    public int minWinMultiplier;
-}
-
-[Serializable]
-public class ServerUIData
-{
-    public PaylineData paylines;
-}
-
-[Serializable]
-public class PaylineData
-{
-    public List<ServerSymbolInfo> symbols;
-}
-
-[Serializable]
-public class ServerSymbolInfo
-{
-    public int id;
-    public string name;
-    public List<double> multiplier; // Keep for fallback compatibility
-    public List<double> payout;
-    public string description;
-    public int minMatch;
-}
-
-
-[Serializable]
 public class ServerPlayer
 {
     public double balance;
-}
-
-// ============================================================================
-// FIXED: Server Response Models - Must match actual server JSON structure
-// ============================================================================
-
-[Serializable]
-public class ServerSpinResponse
-{
-    public string id = "ResultData";
-    public bool success;
-    public List<List<string>> matrix; // Root level matrix sent by server
-    public ServerPlayerBalance player;
-    public ServerPayload payload;
-}
-
-[Serializable]
-public class ServerPlayerBalance
-{
-    public double? balance; // Nullable because server sends null
-}
-
-[Serializable]
-public class ServerPayload
-{
-    public List<List<string>> reels;        // Keep for fallback compatibility
-    public double totalWin;                  // Keep for fallback compatibility
-    public int scatterCount;
-    public bool scatterTriggered;
-    public bool isRoundOver;                 // True when free spin round is over
-    public double totalRoundWin;             // Total round win (at payload level when isRoundOver)
-
-    // CNY fields
-    public double winAmount;
-    public double grandTotalWin;
-    public double netReturnRatio;
-    public List<ServerWaysWin> waysWins;
-}
-
-[Serializable]
-public class ServerWaysWin
-{
-    public int symbolId;
-    public int matchCount;
-    public int waysCount;
-    public List<ServerPosition> matchedPositions;
-    public double basePayout;
-    public double appliedMultiplier;
-    public double winInCredits;
-    public double winInCash;
-    public string winType;
 }
 
 [Serializable]
@@ -511,8 +416,7 @@ public enum SpinSpeed
 
 public enum WinPopupType
 {
-    RegularWin,         // Normal credit win (multiplier < 500x)
-    BigWin              // Big win (multiplier >= 500x)
+    RegularWin          // Normal credit win
 }
 
 #endregion
@@ -566,63 +470,6 @@ public static class InitDataConverter
         return config;
     }
 
-    internal static GameConfig ConvertToGameConfig(InitData serverData)
-    {
-        var config = new GameConfig
-        {
-            reelCount = 5,
-            rowCount = (serverData.gameData.totalLines == 243) ? 3 : (serverData.gameData.totalLines == 1024 ? 4 : 3),
-            symbolCount = serverData.uiData.paylines.symbols.Count,
-            paylineCount = serverData.gameData.totalLines,
-            paylines = serverData.gameData.lines,
-            availableBets = serverData.gameData.bets,
-            creditDivisor = (serverData.gameData != null && serverData.gameData.creditDivisor > 0) ? serverData.gameData.creditDivisor : 25,
-            symbols = new List<SymbolInfo>()
-        };
-
-        foreach (var serverSymbol in serverData.uiData.paylines.symbols)
-        {
-            var symbolInfo = new SymbolInfo
-            {
-                id = serverSymbol.id,
-                name = serverSymbol.name,
-                multipliers = new List<double>(),
-                isWild = serverSymbol.name.ToLower().Contains("wild"),
-                isScatter = serverSymbol.name.ToLower().Contains("scatter") || 
-                            serverSymbol.name.ToLower().Contains("uspin"),
-                minMatch = serverSymbol.minMatch
-            };
-
-            // Store raw payout values for info page
-            if (serverSymbol.payout != null)
-            {
-                for (int i = serverSymbol.payout.Count - 1; i >= 0; i--)
-                {
-                    symbolInfo.multipliers.Add(serverSymbol.payout[i]);
-                }
-            }
-            config.symbols.Add(symbolInfo);
-
-            if (symbolInfo.isWild)
-            {
-                config.wildSymbolId = symbolInfo.id;
-            }
-            if (symbolInfo.isScatter && symbolInfo.name.ToLower().Contains("uspin"))
-            {
-                config.scatterSymbolId = symbolInfo.id;
-            }
-        }
-
-        if (serverData.features != null)
-        {
-            config.betMultiplier = serverData.features.betMultiplier > 0 ? serverData.features.betMultiplier : 1;
-            config.maxWinMultiplier = serverData.features.maxWinMultiplier;
-            config.minWinMultiplier = serverData.features.minWinMultiplier;
-        }
-
-        return config;
-    }
-
     internal static PlayerData ConvertToPlayerData(ServerPlayer serverPlayer, int defaultBetIndex = 0)
     {
         return new PlayerData
@@ -630,48 +477,6 @@ public static class InitDataConverter
             balance = serverPlayer.balance,
             currentBetIndex = defaultBetIndex
         };
-    }
-
-    /// <summary>
-    /// Converts server response to client SpinResult
-    /// </summary>
-    internal static SpinResult ConvertServerResponseToSpinResult(ServerSpinResponse serverResponse, double currentBalance, double betAmount, GameConfig gameConfig)
-    {
-        double winAmountVal = serverResponse.payload.winAmount > 0 ? serverResponse.payload.winAmount : serverResponse.payload.totalWin;
-        double totalPay = (gameConfig != null && gameConfig.paylineCount > 0) ? betAmount * gameConfig.paylineCount : betAmount * 30;
-        double newBalance = serverResponse.player?.balance ?? CalculateNewBalance(currentBalance, totalPay, winAmountVal);
-
-        double grandTotalWinVal = serverResponse.payload.grandTotalWin > 0 
-            ? serverResponse.payload.grandTotalWin 
-            : winAmountVal;
-
-        var result = new SpinResult
-        {
-            resultMatrix = ConvertReelsToMatrix(serverResponse.payload.reels, serverResponse.matrix, serverResponse.payload.waysWins, gameConfig),
-            winAmount = winAmountVal,
-            grandTotalWin = grandTotalWinVal,
-            winLines = ConvertWinningLines(serverResponse.payload.waysWins, gameConfig),
-
-            playerData = new PlayerData
-            {
-                balance = newBalance,
-                currentBetIndex = 0
-            },
-
-            scatterData = serverResponse.payload.scatterTriggered
-                ? new ScatterData
-                {
-                    isTriggered = true,
-                    scatterCount = serverResponse.payload.scatterCount,
-                    winAmount = 0
-                }
-                : null,
-
-            overlayScatterData = null,
-            stickyWilds = null
-        };
-
-        return result;
     }
 
     internal static SpinResult ConvertPiratesResult(PiratesSpinResponse serverResponse, double currentBalance, double betAmount, GameConfig gameConfig)
@@ -731,7 +536,7 @@ public static class InitDataConverter
 
         return new SpinResult
         {
-            resultMatrix = ConvertReelsToMatrix(null, serverResponse.matrix, null, gameConfig),
+            resultMatrix = ConvertReelsToMatrix(serverResponse.matrix, gameConfig),
             winAmount = winAmountVal,
             grandTotalWin = grandTotalWinVal,
             winLines = winLines,
@@ -745,9 +550,9 @@ public static class InitDataConverter
         };
     }
 
-    private static List<List<int>> ConvertReelsToMatrix(List<List<string>> serverReels, List<List<string>> serverMatrix, List<ServerWaysWin> waysWins, GameConfig gameConfig)
+    private static List<List<int>> ConvertReelsToMatrix(List<List<string>> serverMatrix, GameConfig gameConfig)
     {
-        var sourceReels = serverMatrix ?? serverReels;
+        var sourceReels = serverMatrix;
         int rowCount = gameConfig != null ? gameConfig.rowCount : 3;
 
         if (sourceReels == null || sourceReels.Count == 0)
@@ -802,36 +607,6 @@ public static class InitDataConverter
             matrix.Add(column);
         }
         return matrix;
-    }
-
-    private static List<WinLine> ConvertWinningLines(List<ServerWaysWin> serverWaysWins, GameConfig gameConfig)
-    {
-        var winLines = new List<WinLine>();
-        if (serverWaysWins == null) return winLines;
-
-        int index = 0;
-        foreach (var waysWin in serverWaysWins)
-        {
-            var flatPositions = new List<int>();
-            if (waysWin.matchedPositions != null)
-            {
-                foreach (var pos in waysWin.matchedPositions)
-                {
-                    int flatIndex = pos.row * 5 + pos.col;
-                    flatPositions.Add(flatIndex);
-                }
-            }
-
-            winLines.Add(new WinLine
-            {
-                lineId = index++,
-                symbolId = waysWin.symbolId,
-                positions = flatPositions,
-                winAmount = waysWin.winInCash
-            });
-        }
-
-        return winLines;
     }
 
     private static double CalculateNewBalance(double currentBalance, double totalPay, double winAmount)

@@ -15,10 +15,6 @@ public class GameManager : MonoBehaviour
     [SerializeField] private float turboSpinDuration = 2.0f;
     [SerializeField] private float quickSpinCycleDuration = 0.8f;
 
-    [Header("Win Settings")]
-    [SerializeField] private double bigWinMultiplierThreshold = 500.0;
-    public double BigWinMultiplierThreshold => bigWinMultiplierThreshold;
-
     internal GameConfig gameConfig;
     internal PlayerData playerData;
     internal SpinResult lastResult;
@@ -38,7 +34,6 @@ public class GameManager : MonoBehaviour
 
     private Coroutine spinCoroutine;
     private bool stopRequested;
-    private bool waitingForSpecialWin;
 
     #region Initialization
 
@@ -193,7 +188,7 @@ public class GameManager : MonoBehaviour
             slotView.StartSpin();
         }
 
-        socketManager.SendSpinRequest(currentBetIndex, false);
+        socketManager.SendSpinRequest(currentBetIndex);
 
         if (spinCoroutine != null)
             StopCoroutine(spinCoroutine);
@@ -264,25 +259,11 @@ public class GameManager : MonoBehaviour
 
         if (lastResult != null && lastResult.winAmount > 0 && lastResult.winLines != null && lastResult.winLines.Count > 0)
         {
-            double totalPay = GetTotalPay();
-            double multiplier = totalPay > 0 ? (lastResult.winAmount / totalPay) : 0;
-
-            if (multiplier >= bigWinMultiplierThreshold)
-            {
-                uiManager.DisableControlsDuringWinAnimation();
-                currentState = GameState.Idle;
-                slotView.ShowWinLineAnimation(lastResult.winLines, OnWinAnimationComplete);
-                StartCoroutine(TriggerWinPopupWithDelay(1.5f, lastResult));
-            }
-            else
-            {
-                // For normal wins, trigger UI update immediately and enable controls
-                uiManager.OnSpinStopping(lastResult);
-                uiManager.EnableControlsAfterWinAnimation();
-                uiManager.OnSpinCompleted(lastResult);
-                currentState = GameState.Idle;
-                slotView.ShowWinLineAnimation(lastResult.winLines, OnWinAnimationComplete);
-            }
+            uiManager.OnSpinStopping(lastResult);
+            uiManager.EnableControlsAfterWinAnimation();
+            uiManager.OnSpinCompleted(lastResult);
+            currentState = GameState.Idle;
+            slotView.ShowWinLineAnimation(lastResult.winLines, OnWinAnimationComplete);
         }
         else
         {
@@ -292,54 +273,14 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    private IEnumerator TriggerWinPopupWithDelay(float delay, SpinResult result)
-    {
-        double totalPay = GetTotalPay();
-        double multiplier = totalPay > 0 ? (result.winAmount / totalPay) : 0;
-        if (multiplier < bigWinMultiplierThreshold)
-        {
-            waitingForSpecialWin = false;
-            yield break;
-        }
-
-        waitingForSpecialWin = true;
-
-        yield return new WaitForSeconds(delay);
-
-        if (lastResult == result && multiplier >= bigWinMultiplierThreshold)
-        {
-            uiManager.TriggerBigWinPopup(result, () =>
-            {
-                waitingForSpecialWin = false;
-            });
-        }
-        else
-        {
-            waitingForSpecialWin = false;
-        }
-    }
-
     private void OnWinAnimationComplete()
     {
-        if (lastResult != null)
-        {
-            double totalPay = GetTotalPay();
-            double multiplier = totalPay > 0 ? (lastResult.winAmount / totalPay) : 0;
-
-            // Only update UI here if it wasn't already updated in OnReelsStoppedComplete (multiplier < bigWinMultiplierThreshold)
-            if (multiplier >= bigWinMultiplierThreshold)
-            {
-                uiManager.OnSpinStopping(lastResult);
-            }
-        }
-
         StartCoroutine(ProcessSpecialFeaturesAfterWin());
     }
 
     private IEnumerator ProcessSpecialFeaturesAfterWin()
     {
-        // Wait for special win popup to finish before starting special features
-        while (waitingForSpecialWin || uiManager.IsSpecialWinActive)
+        while (uiManager.IsSpecialWinActive)
         {
             yield return null;
         }
@@ -359,8 +300,7 @@ public class GameManager : MonoBehaviour
         float delayTime = currentSpinSpeed == SpinSpeed.QuickSpin ? 0.3f : 0.5f;
         yield return new WaitForSeconds(delayTime);
 
-        // Wait for special win popup using the flag and active state
-        while (waitingForSpecialWin || uiManager.IsSpecialWinActive)
+        while (uiManager.IsSpecialWinActive)
         {
             yield return null;
         }

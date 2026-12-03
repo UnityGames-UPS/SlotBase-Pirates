@@ -88,7 +88,7 @@ public class SlotView : MonoBehaviour
     [Header("Win Animation Settings")]
     [SerializeField] private float winAnimationDuration = 3.0f; // Total duration each win symbol animation plays
     [SerializeField] private float winSymbolLoopDuration = 1.5f;
-    [SerializeField] private int winSymbolLoopCount = 3;
+    [SerializeField] private int winSymbolLoopCount = 2;
     [Tooltip("Delay between enabling winBox overlay and starting the ImageAnimation - for sync timing")]
     [SerializeField] private float winLineBoxToAnimationDelay = 0.05f;
 
@@ -882,46 +882,42 @@ public class SlotView : MonoBehaviour
         // Invoke onComplete immediately after Phase 1 so game logic (Autoplay / Win complete) can proceed
         onComplete?.Invoke();
 
-        // Skip Phase 2 if in Autoplay
-        bool skipPhase2 = (gameManager != null && gameManager.isAutoPlaying);
+        // Skip Phase 2 if in Autoplay or only 1 win line
+        bool skipPhase2 = (gameManager != null && gameManager.isAutoPlaying) || winLines.Count <= 1;
         if (skipPhase2)
         {
             yield break;
         }
 
         // ==========================================
-        // PHASE 2: Individual Win Line presentation loop
+        // PHASE 2: Individual Win Line presentation (once per line)
         // ==========================================
-        while (true)
+        foreach (var winLine in winLines)
         {
-            foreach (var winLine in winLines)
-            {
-                if (winLine.positions == null || winLine.positions.Count == 0) continue;
+            if (winLine.positions == null || winLine.positions.Count == 0) continue;
 
-                KillWinTweens(false);
-                HideAllWinLineTexts();
+            KillWinTweens(false);
+            HideAllWinLineTexts();
 
-                // Show WinLineText on 1st icon of the active win line only if there are multiple win lines
-                if (winLines.Count > 1)
-                {
-                    int firstFlatIndex = winLine.positions[0];
-                    int firstRow = firstFlatIndex / 5;
-                    int firstCol = firstFlatIndex % 5;
-                    ShowWinLineTextOnIcon(firstCol, firstRow, winLine.winAmount, winLine.templeRichesMultiplier);
-                }
+            int firstFlatIndex = winLine.positions[0];
+            int firstRow = firstFlatIndex / 5;
+            int firstCol = firstFlatIndex % 5;
+            ShowWinLineTextOnIcon(firstCol, firstRow, winLine.winAmount, winLine.templeRichesMultiplier);
 
-                // Animate win line symbols and wait for their ImageAnimation loops to complete
-                yield return StartCoroutine(AnimateWinPositions(winLine.positions));
-            }
+            yield return StartCoroutine(AnimateWinPositions(winLine.positions, 1));
         }
+
+        KillWinTweens();
     }
 
-    private IEnumerator AnimateWinPositions(IEnumerable<int> flatPositions)
+    private IEnumerator AnimateWinPositions(IEnumerable<int> flatPositions, int loopCountOverride = -1)
     {
         if (flatPositions == null) yield break;
 
         int rowLimit = (gameManager != null && gameManager.gameConfig != null) ? gameManager.gameConfig.rowCount : 3;
-        int loopCountTarget = (gameManager != null && gameManager.isAutoPlaying) ? 1 : winSymbolLoopCount;
+        int loopCountTarget = loopCountOverride > 0
+            ? loopCountOverride
+            : ((gameManager != null && gameManager.isAutoPlaying) ? 1 : winSymbolLoopCount);
 
         DimNonWinningSymbols(flatPositions);
 
