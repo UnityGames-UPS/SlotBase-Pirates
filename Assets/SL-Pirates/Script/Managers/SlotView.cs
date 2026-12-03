@@ -45,6 +45,13 @@ public class SlotView : MonoBehaviour
     [SerializeField] private SkeletonDataAsset[] spineWinAssets = new SkeletonDataAsset[13];
     private SkeletonGraphic[,] spineWinGraphics;
 
+    [Header("Wild Multiplier Badges")]
+    [SerializeField] private Sprite wildBadge2x;
+    [SerializeField] private Sprite wildBadge3x;
+    [SerializeField] private Sprite wildBadge4x;
+    [SerializeField] private Sprite wildBadge5x;
+    private Image[,] wildBadgeImages;
+
     [Header("Reel Containers")]
     [SerializeField] private Transform[] reelTransforms;
 
@@ -412,6 +419,7 @@ public class SlotView : MonoBehaviour
         isSpinning = true;
         KillAllTweens();
         RestoreAllSymbolColors();
+        HideAllWildBadges();
 
         DisableAllOverlays();
 
@@ -821,6 +829,8 @@ public class SlotView : MonoBehaviour
             return;
         }
 
+        ShowWildBadges(gameManager != null && gameManager.lastResult != null ? gameManager.lastResult.wildDetails : null);
+
         KillWinTweens();
         winAnimationCoroutine = StartCoroutine(PlayTwoPhaseWinLines(winLines, onComplete));
     }
@@ -897,7 +907,7 @@ public class SlotView : MonoBehaviour
                     int firstFlatIndex = winLine.positions[0];
                     int firstRow = firstFlatIndex / 5;
                     int firstCol = firstFlatIndex % 5;
-                    ShowWinLineTextOnIcon(firstCol, firstRow, winLine.winAmount);
+                    ShowWinLineTextOnIcon(firstCol, firstRow, winLine.winAmount, winLine.templeRichesMultiplier);
                 }
 
                 // Animate win line symbols and wait for their ImageAnimation loops to complete
@@ -940,6 +950,14 @@ public class SlotView : MonoBehaviour
 
             if (col >= currentDisplayMatrix.Count || row >= currentDisplayMatrix[col].Count) continue;
             int symbolId = currentDisplayMatrix[col][row];
+
+            EnsureWildBadgeImages();
+            if (wildBadgeImages != null && wildBadgeImages[col, row] != null && wildBadgeImages[col, row].gameObject.activeSelf)
+            {
+                PlayFallbackWinAnim(wildBadgeImages[col, row]);
+                continue;
+            }
+
             List<Sprite> animSprites = (symbolId >= 0 && symbolId < animationSpriteArrays.Length)
                 ? animationSpriteArrays[symbolId]
                 : null;
@@ -1031,7 +1049,7 @@ public class SlotView : MonoBehaviour
         }
     }
 
-    private void ShowWinLineTextOnIcon(int col, int row, double winAmount)
+    private void ShowWinLineTextOnIcon(int col, int row, double winAmount, int templeRichesMultiplier = 1)
     {
         if (col < 0 || col >= reelImagesList.Count) return;
         var reel = reelImagesList[col];
@@ -1048,7 +1066,8 @@ public class SlotView : MonoBehaviour
             var tmpText = textTransform.GetComponent<TMPro.TMP_Text>();
             if (tmpText != null)
             {
-                tmpText.text = winAmount.ToString("0.###");
+                string amountStr = winAmount.ToString("0.###");
+                tmpText.text = templeRichesMultiplier > 1 ? $"{amountStr} x{templeRichesMultiplier}" : amountStr;
             }
             AnimateTextScaleAppear(textTransform);
         }
@@ -1363,6 +1382,82 @@ public class SlotView : MonoBehaviour
         RestoreAllSymbolColors(killTweens: true);
     }
 
+    private void EnsureWildBadgeImages()
+    {
+        if (wildBadgeImages != null) return;
+        wildBadgeImages = new Image[5, 3];
+        if (winAnimationColumns == null) return;
+
+        for (int col = 0; col < 5 && col < winAnimationColumns.Length; col++)
+        {
+            var colRows = winAnimationColumns[col]?.rows;
+            if (colRows == null) continue;
+            for (int row = 0; row < 3 && row < colRows.Length; row++)
+            {
+                var animGO = colRows[row];
+                if (animGO == null || animGO.transform.parent == null) continue;
+                var badgeTransform = animGO.transform.parent.Find("WildBadge");
+                if (badgeTransform != null)
+                {
+                    wildBadgeImages[col, row] = badgeTransform.GetComponent<Image>();
+                }
+            }
+        }
+    }
+
+    internal void ShowWildBadges(List<WildDetail> wildDetails)
+    {
+        HideAllWildBadges();
+        if (wildDetails == null || wildDetails.Count == 0) return;
+
+        EnsureWildBadgeImages();
+        if (wildBadgeImages == null) return;
+
+        foreach (var wd in wildDetails)
+        {
+            if (wd == null) continue;
+            if (wd.col < 0 || wd.col >= 5 || wd.row < 0 || wd.row >= 3) continue;
+
+            if (currentDisplayMatrix != null && wd.col < currentDisplayMatrix.Count && wd.row < currentDisplayMatrix[wd.col].Count)
+            {
+                if (currentDisplayMatrix[wd.col][wd.row] != 9) continue;
+            }
+
+            Sprite badgeSprite = wd.multiplier switch
+            {
+                2 => wildBadge2x,
+                3 => wildBadge3x,
+                4 => wildBadge4x,
+                5 => wildBadge5x,
+                _ => null
+            };
+            if (badgeSprite == null) continue;
+
+            Image badge = wildBadgeImages[wd.col, wd.row];
+            if (badge == null) continue;
+            badge.sprite = badgeSprite;
+            badge.gameObject.SetActive(true);
+        }
+    }
+
+    internal void HideAllWildBadges()
+    {
+        EnsureWildBadgeImages();
+        if (wildBadgeImages == null) return;
+
+        for (int c = 0; c < 5; c++)
+        {
+            for (int r = 0; r < 3; r++)
+            {
+                var badge = wildBadgeImages[c, r];
+                if (badge != null && badge.gameObject.activeSelf)
+                {
+                    badge.gameObject.SetActive(false);
+                }
+            }
+        }
+    }
+
     private void EnsureSpineWinGraphics()
     {
         if (spineWinGraphics != null) return;
@@ -1466,6 +1561,7 @@ public class SlotView : MonoBehaviour
             }
         }
 
+        EnsureWildBadgeImages();
         Color dimColor = new Color(0.45f, 0.45f, 0.45f, 1f);
         for (int col = 0; col < 5 && col < reelImagesList.Count; col++)
         {
@@ -1482,26 +1578,50 @@ public class SlotView : MonoBehaviour
 
                 bool isWinning = winningCells.Contains(row * 5 + col);
                 symbolImage.color = isWinning ? Color.white : dimColor;
+
+                if (wildBadgeImages != null && wildBadgeImages[col, row] != null && wildBadgeImages[col, row].gameObject.activeSelf)
+                {
+                    wildBadgeImages[col, row].color = isWinning ? Color.white : dimColor;
+                }
             }
         }
     }
 
     private void RestoreAllSymbolColors(bool killTweens = false)
     {
-        if (reelImagesList == null) return;
-
-        foreach (var reel in reelImagesList)
+        if (reelImagesList != null)
         {
-            if (reel.images == null) continue;
-            foreach (var image in reel.images)
+            foreach (var reel in reelImagesList)
             {
-                if (image == null) continue;
-                if (killTweens)
+                if (reel.images == null) continue;
+                foreach (var image in reel.images)
                 {
-                    image.DOKill();
-                    image.transform.localScale = Vector3.one;
+                    if (image == null) continue;
+                    if (killTweens)
+                    {
+                        image.DOKill();
+                        image.transform.localScale = Vector3.one;
+                    }
+                    image.color = Color.white;
                 }
-                image.color = Color.white;
+            }
+        }
+
+        if (wildBadgeImages != null)
+        {
+            for (int c = 0; c < 5; c++)
+            {
+                for (int r = 0; r < 3; r++)
+                {
+                    var badge = wildBadgeImages[c, r];
+                    if (badge == null) continue;
+                    if (killTweens)
+                    {
+                        badge.DOKill();
+                        badge.transform.localScale = Vector3.one;
+                    }
+                    badge.color = Color.white;
+                }
             }
         }
     }

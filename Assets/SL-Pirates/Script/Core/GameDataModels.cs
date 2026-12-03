@@ -458,6 +458,7 @@ public class WinLine
     public int symbolId;
     public List<int> positions;  // Flat list: [row * 5 + col]
     public double winAmount;
+    public int templeRichesMultiplier;
 }
 
 [Serializable]
@@ -711,7 +712,8 @@ public static class InitDataConverter
                     lineId = lw.lineIndex,
                     symbolId = lw.GetWinningSymbolId(),
                     positions = flatPositions,
-                    winAmount = lw.payout
+                    winAmount = lw.payout,
+                    templeRichesMultiplier = lw.templeRichesMultiplier
                 });
 
                 if (lw.wildDetails != null)
