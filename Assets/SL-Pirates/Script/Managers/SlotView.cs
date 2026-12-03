@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using DG.Tweening;
+using Spine.Unity;
 
 public class SlotView : MonoBehaviour
 {
@@ -39,6 +40,10 @@ public class SlotView : MonoBehaviour
 
     // Internal array of animation sprite lists
     private List<Sprite>[] animationSpriteArrays;
+
+    [Header("Spine Win Animations")]
+    [SerializeField] private SkeletonDataAsset[] spineWinAssets = new SkeletonDataAsset[13];
+    private SkeletonGraphic[,] spineWinGraphics;
 
     [Header("Reel Containers")]
     [SerializeField] private Transform[] reelTransforms;
@@ -129,6 +134,28 @@ public class SlotView : MonoBehaviour
 
     private void DisableAllOverlays()
     {
+        // Stop all Spine win animations and disable SpineWin GameObjects
+        EnsureSpineWinGraphics();
+        if (spineWinGraphics != null)
+        {
+            for (int c = 0; c < 5; c++)
+            {
+                for (int r = 0; r < 3; r++)
+                {
+                    var sg = spineWinGraphics[c, r];
+                    if (sg != null)
+                    {
+                        sg.AnimationState?.ClearTracks();
+                        sg.Skeleton?.SetToSetupPose();
+                        if (sg.gameObject.activeSelf)
+                        {
+                            sg.gameObject.SetActive(false);
+                        }
+                    }
+                }
+            }
+        }
+
         DisableColumns(winBoxColumns);
         DisableColumns(winAnimationColumns);
         HidePhase1TotalWinText();
@@ -919,7 +946,14 @@ public class SlotView : MonoBehaviour
 
             if (animSprites == null || animSprites.Count == 0)
             {
-                PlayFallbackWinAnim(symbolImage);
+                if (spineWinAssets != null && symbolId >= 0 && symbolId < spineWinAssets.Length && spineWinAssets[symbolId] != null)
+                {
+                    PlaySpineWinAnim(col, row, symbolId, symbolImage);
+                }
+                else
+                {
+                    PlayFallbackWinAnim(symbolImage);
+                }
                 continue;
             }
 
@@ -1299,12 +1333,96 @@ public class SlotView : MonoBehaviour
             }
         }
 
+        // Stop all Spine win animations and disable SpineWin GameObjects
+        EnsureSpineWinGraphics();
+        if (spineWinGraphics != null)
+        {
+            for (int c = 0; c < 5; c++)
+            {
+                for (int r = 0; r < 3; r++)
+                {
+                    var sg = spineWinGraphics[c, r];
+                    if (sg != null)
+                    {
+                        sg.AnimationState?.ClearTracks();
+                        sg.Skeleton?.SetToSetupPose();
+                        if (sg.gameObject.activeSelf)
+                        {
+                            sg.gameObject.SetActive(false);
+                        }
+                    }
+                }
+            }
+        }
+
         DisableColumns(winBoxColumns);
         HideAllWinLineTexts();
         HidePhase1TotalWinText();
 
         // Restore all symbol image colors, scales, and opacities
         RestoreAllSymbolColors(killTweens: true);
+    }
+
+    private void EnsureSpineWinGraphics()
+    {
+        if (spineWinGraphics != null) return;
+        spineWinGraphics = new SkeletonGraphic[5, 3];
+        if (winAnimationColumns == null) return;
+
+        for (int col = 0; col < 5 && col < winAnimationColumns.Length; col++)
+        {
+            var colRows = winAnimationColumns[col]?.rows;
+            if (colRows == null) continue;
+            for (int row = 0; row < 3 && row < colRows.Length; row++)
+            {
+                var animGO = colRows[row];
+                if (animGO == null || animGO.transform.parent == null) continue;
+                var spineTransform = animGO.transform.parent.Find("SpineWin");
+                if (spineTransform != null)
+                {
+                    spineWinGraphics[col, row] = spineTransform.GetComponent<SkeletonGraphic>();
+                }
+            }
+        }
+    }
+
+    private void PlaySpineWinAnim(int col, int row, int symbolId, Image symbolImage)
+    {
+        EnsureSpineWinGraphics();
+        if (spineWinGraphics == null || col < 0 || col >= 5 || row < 0 || row >= 3)
+        {
+            PlayFallbackWinAnim(symbolImage);
+            return;
+        }
+
+        SkeletonGraphic sg = spineWinGraphics[col, row];
+        if (sg == null)
+        {
+            PlayFallbackWinAnim(symbolImage);
+            return;
+        }
+
+        sg.skeletonDataAsset = spineWinAssets[symbolId];
+        sg.Initialize(true);
+
+        var sd = sg.SkeletonData;
+        if (sd != null && sd.Width > 0f && sd.Height > 0f)
+        {
+            float scale = Mathf.Min(250f / sd.Width, 225f / sd.Height);
+            sg.rectTransform.localScale = new Vector3(scale, scale, 1f);
+            float cx = sd.X + sd.Width * 0.5f;
+            float cy = sd.Y + sd.Height * 0.5f;
+            sg.rectTransform.anchoredPosition = new Vector2(-cx * scale, -cy * scale);
+        }
+
+        sg.AnimationState?.SetAnimation(0, "animation", true);
+        sg.gameObject.SetActive(true);
+
+        if (symbolImage != null)
+        {
+            symbolImage.DOKill();
+            symbolImage.DOFade(0f, 0.2f);
+        }
     }
 
     private void PlayFallbackWinAnim(Image symbolImage)
