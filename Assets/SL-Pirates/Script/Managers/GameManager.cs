@@ -664,13 +664,7 @@ public class GameManager : MonoBehaviour
                 {""row"": 0, ""col"": 2},
                 {""row"": 0, ""col"": 3}
               ],
-              ""bonusReels"": [
-                [0, 1, 0],
-                [2, 0, 2],
-                [0, 3, 0],
-                [1, 0, 0],
-                [0, 0, 2]
-              ],
+              ""bonusReels"": [1, 2, 3],
               ""wheelSpins"": [
                 {""wheelId"": 1, ""stopIndex"": 3, ""awardValue"": 3.00},
                 {""wheelId"": 2, ""stopIndex"": 5, ""awardValue"": 1.17},

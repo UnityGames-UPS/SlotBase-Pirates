@@ -20,14 +20,19 @@ public class UltraBonusController : MonoBehaviour
     [SerializeField] private RectTransform transitionTitleRect;
     [SerializeField] private CanvasGroup transitionFadeGroup;
 
-    [Header("Bonus Reels Screen (C1 Part 3)")]
+    [Header("Bonus Reels Screen (3 Zoomed Lanes)")]
     [SerializeField] private GameObject ultraBonusRoot;
+    [SerializeField] private GameObject bonusReelsRoot;
     [SerializeField] private CanvasGroup bonusReelsGroup;
+    [SerializeField] private RectTransform[] laneStrips = new RectTransform[3];
     [SerializeField] private RectTransform pressPanelRect;
     [SerializeField] private CanvasGroup pressPanelGroup;
     [SerializeField] private Sprite[] wheelIconSprites = new Sprite[3];   // 1..3 Ultra Slot Wheel
     [SerializeField] private Sprite[] wheelBadgeSprites = new Sprite[3];  // 1..3 Number badges
     [SerializeField] private Transform cellsContainer;
+
+    private const int WheelSegmentCount = 22;
+    private const float LaneIconSpacing = 340f;
 
     [Header("3-Wheel Stage (C2 Part 1)")]
     [SerializeField] private GameObject wheelStageRoot;
@@ -35,8 +40,8 @@ public class UltraBonusController : MonoBehaviour
     [SerializeField] private RectTransform[] wheelDiscs = new RectTransform[3];
     [SerializeField] private SpriteNumberText[] wheelAwardNumbers = new SpriteNumberText[3];
 
-    private Image[,] cellIcons;
-    private Image[,] cellBadges;
+    private Image[,] laneSlotIcons;
+    private Image[,] laneSlotBadges;
     private bool startPressed;
     private Tween pressPulseTween;
     private readonly List<Tween> activeTweens = new List<Tween>();
@@ -100,16 +105,18 @@ public class UltraBonusController : MonoBehaviour
             if (transitionTitleRect != null) transitionTitleRect.gameObject.SetActive(false);
         }
 
-        // Bonus reels screen
+        // Bonus reels screen (3 zoomed lanes)
         if (slotObject != null) slotObject.SetActive(false);
         if (ultraBonusRoot != null) ultraBonusRoot.SetActive(true);
+        if (cellsContainer != null) cellsContainer.gameObject.SetActive(false);
+        if (bonusReelsRoot != null) bonusReelsRoot.SetActive(true);
         if (bonusReelsGroup != null)
         {
             bonusReelsGroup.gameObject.SetActive(true);
             bonusReelsGroup.alpha = 1f;
         }
         if (wheelStageRoot != null) wheelStageRoot.SetActive(false);
-        ClearAllCells();
+        ClearAllLanes();
 
         if (pressPanelRect != null) pressPanelRect.gameObject.SetActive(false);
 
@@ -142,29 +149,25 @@ public class UltraBonusController : MonoBehaviour
             uiManager.CloseUltraPressButtonPopup();
         }
 
-        bool[] reelStopped = new bool[5];
-        for (int col = 0; col < 5; col++)
+        // Spin 3 lanes vertically and stop staggered 0.3s
+        bool[] laneStopped = new bool[3];
+        Coroutine[] spinCoroutines = new Coroutine[3];
+        for (int lane = 0; lane < 3; lane++)
         {
-            int c = col;
-            StartCoroutine(SpinBonusReelRoutine(c, () => reelStopped[c]));
+            int l = lane;
+            spinCoroutines[lane] = StartCoroutine(SpinBonusLaneRoutine(l, () => laneStopped[l]));
         }
 
-        for (int col = 0; col < 5; col++)
-        {
-            float delay = col == 0 ? 0.6f : 0.3f;
-            yield return new WaitForSeconds(delay);
-            reelStopped[col] = true;
+        yield return new WaitForSeconds(0.9f);
 
-            for (int row = 0; row < 3; row++)
-            {
-                int wheelType = 0;
-                if (result.bonusReels != null && col < result.bonusReels.Count &&
-                    result.bonusReels[col] != null && row < result.bonusReels[col].Count)
-                {
-                    wheelType = result.bonusReels[col][row];
-                }
-                SetLandedCell(col, row, wheelType);
-            }
+        for (int lane = 0; lane < 3; lane++)
+        {
+            if (lane > 0) yield return new WaitForSeconds(0.3f);
+            laneStopped[lane] = true;
+            if (spinCoroutines[lane] != null) StopCoroutine(spinCoroutines[lane]);
+
+            int wheelType = (result.bonusReels != null && lane < result.bonusReels.Count) ? result.bonusReels[lane] : 0;
+            SetLandedLane(lane, wheelType);
             AudioManager.Instance?.PlayReelStop();
         }
 
@@ -181,19 +184,20 @@ public class UltraBonusController : MonoBehaviour
 
     private IEnumerator OnBonusReelsComplete(UltraWheelResult result, System.Action onComplete)
     {
-        // Fade bonus reels out -> WheelStage in
-        if (bonusReelsGroup == null && cellsContainer != null)
-        {
-            bonusReelsGroup = cellsContainer.GetComponent<CanvasGroup>();
-        }
+        // Hide slot/Ultra frame & bonus reels -> show WheelStage over game background
         if (bonusReelsGroup != null)
         {
             yield return bonusReelsGroup.DOFade(0f, 0.25f).WaitForCompletion();
             bonusReelsGroup.gameObject.SetActive(false);
         }
-        else if (cellsContainer != null)
+        if (bonusReelsRoot != null) bonusReelsRoot.SetActive(false);
+        if (cellsContainer != null) cellsContainer.gameObject.SetActive(false);
+
+        if (uiManager != null)
         {
-            cellsContainer.gameObject.SetActive(false);
+            uiManager.SetSpinButtonState(SpinButtonState.Start);
+            uiManager.SetSpinButtonInteractable(false);
+            uiManager.UpdateWinDisplay(0);
         }
 
         PopulateWheelStageAwards();
@@ -214,10 +218,9 @@ public class UltraBonusController : MonoBehaviour
             }
         }
 
-        double runningTotal = (gameManager != null && gameManager.lastResult != null)
-            ? (gameManager.lastResult.winAmount - result.totalAward)
-            : 0.0;
-        if (runningTotal < 0) runningTotal = 0;
+        int[] plateValues = new int[3];
+        var uw = gameManager?.gameConfig?.piratesFeatures?.ultraWheel;
+        List<int>[] awardLists = new List<int>[] { uw?.wheel1Awards, uw?.wheel2Awards, uw?.wheel3Awards };
 
         if (result.wheelSpins != null)
         {
@@ -228,22 +231,16 @@ public class UltraBonusController : MonoBehaviour
                 RectTransform disc = wheelDiscs != null && wIdx < wheelDiscs.Length ? wheelDiscs[wIdx] : null;
                 SpriteNumberText awardSNT = wheelAwardNumbers != null && wIdx < wheelAwardNumbers.Length ? wheelAwardNumbers[wIdx] : null;
 
+                var list = awardLists[wIdx];
+                if (list != null && list.Count > 0)
+                {
+                    int sIdx = ((spin.stopIndex % list.Count) + list.Count) % list.Count;
+                    plateValues[wIdx] += list[sIdx];
+                }
+
                 if (disc != null)
                 {
-                    // Segment i placed at i*36 deg CW from top -> rotating Disc Z to +i*36 aligns segment i under top pointer
-                    float targetAngle = spin.stopIndex * 36f;
-                    float currentZ = disc.localEulerAngles.z;
-                    float spinStartZ = currentZ - 180f;
-                    float overshootZ = targetAngle - 1440f - 8f;
-                    float finalZ = targetAngle - 1440f;
-
-                    AudioManager.Instance?.PlayWheelSegmentTick();
-
-                    Sequence wheelSeq = DOTween.Sequence();
-                    wheelSeq.Append(disc.DORotate(new Vector3(0f, 0f, spinStartZ), 0.2f, RotateMode.FastBeyond360).SetEase(Ease.InQuad));
-                    wheelSeq.Append(disc.DORotate(new Vector3(0f, 0f, overshootZ), 1.65f, RotateMode.FastBeyond360).SetEase(Ease.OutCubic));
-                    wheelSeq.Append(disc.DORotate(new Vector3(0f, 0f, finalZ), 0.15f, RotateMode.FastBeyond360).SetEase(Ease.InOutSine));
-                    yield return wheelSeq.WaitForCompletion();
+                    yield return StartCoroutine(RotateWheelToStop(disc, spin.stopIndex, WheelSegmentCount, 2.0f));
                 }
 
                 AudioManager.Instance?.PlayReelStop();
@@ -256,17 +253,15 @@ public class UltraBonusController : MonoBehaviour
                     awardSNT.transform.DOPunchScale(Vector3.one * 0.15f, 0.25f, 5, 0.5f);
                 }
 
-                runningTotal += spin.awardValue;
-
                 yield return new WaitForSeconds(0.4f);
             }
         }
 
-        // Part 2: Total Win popup + TAKE (closes ONLY on TAKE)
+        // Part 2: Total Win Summary (wheels stay visible behind) + TAKE
         bool takeClicked = false;
         if (uiManager != null)
         {
-            uiManager.ShowUltraTotalWinPopup(result.totalAward, () => { takeClicked = true; });
+            uiManager.ShowUltraTotalWinPopup(result.totalAward, () => { takeClicked = true; }, plateValues);
             while (!takeClicked)
             {
                 yield return null;
@@ -294,10 +289,29 @@ public class UltraBonusController : MonoBehaviour
         onComplete?.Invoke();
     }
 
+    private IEnumerator RotateWheelToStop(RectTransform disc, int stopIndex, int segmentCount, float duration)
+    {
+        if (disc == null) yield break;
+        float stepAngle = 360f / Mathf.Max(1, segmentCount);
+        float targetAngle = stopIndex * stepAngle;
+        float currentZ = disc.localEulerAngles.z;
+        float spinStartZ = currentZ - 180f;
+        float overshootZ = targetAngle - 1440f - 8f;
+        float finalZ = targetAngle - 1440f;
+        float mainDur = Mathf.Max(0.4f, duration - 0.35f);
+
+        AudioManager.Instance?.PlayWheelSegmentTick();
+
+        Sequence wheelSeq = DOTween.Sequence();
+        wheelSeq.Append(disc.DORotate(new Vector3(0f, 0f, spinStartZ), 0.2f, RotateMode.FastBeyond360).SetEase(Ease.InQuad));
+        wheelSeq.Append(disc.DORotate(new Vector3(0f, 0f, overshootZ), mainDur, RotateMode.FastBeyond360).SetEase(Ease.OutCubic));
+        wheelSeq.Append(disc.DORotate(new Vector3(0f, 0f, finalZ), 0.15f, RotateMode.FastBeyond360).SetEase(Ease.InOutSine));
+        yield return wheelSeq.WaitForCompletion();
+    }
+
     public void PopulateWheelStageAwards()
     {
         var uw = gameManager?.gameConfig?.piratesFeatures?.ultraWheel;
-        double betPerLine = (gameManager != null && gameManager.currentBetAmount > 0) ? gameManager.currentBetAmount : 0.01;
         List<int>[] awardLists = new List<int>[]
         {
             uw?.wheel1Awards,
@@ -309,13 +323,13 @@ public class UltraBonusController : MonoBehaviour
         {
             if (wheelDiscs == null || w >= wheelDiscs.Length || wheelDiscs[w] == null) continue;
             var list = awardLists[w];
-            for (int s = 0; s < 10; s++)
+            for (int s = 0; s < WheelSegmentCount; s++)
             {
                 var lbl = wheelDiscs[w].Find($"Seg_{s}")?.GetComponent<TMP_Text>();
                 if (lbl == null) continue;
-                if (list != null && s < list.Count)
+                if (list != null && list.Count > 0)
                 {
-                    lbl.text = (list[s] * betPerLine).ToString("0.00", CultureInfo.InvariantCulture);
+                    lbl.text = list[s % list.Count].ToString(CultureInfo.InvariantCulture);
                 }
                 else
                 {
@@ -325,31 +339,57 @@ public class UltraBonusController : MonoBehaviour
         }
     }
 
-    private IEnumerator SpinBonusReelRoutine(int col, System.Func<bool> isStopped)
+    private IEnumerator SpinBonusLaneRoutine(int lane, System.Func<bool> isStopped)
     {
+        RectTransform strip = (laneStrips != null && lane < laneStrips.Length) ? laneStrips[lane] : null;
+        float scrollY = 0f;
+        float speed = 2200f;
         while (!isStopped())
         {
-            for (int row = 0; row < 3; row++)
+            if (strip != null)
             {
-                var icon = cellIcons[col, row];
-                var badge = cellBadges[col, row];
-                if (badge != null) badge.gameObject.SetActive(false);
-                if (icon != null && wheelIconSprites != null && wheelIconSprites.Length >= 3)
+                scrollY -= speed * Time.deltaTime;
+                if (scrollY <= -LaneIconSpacing)
                 {
-                    int rnd = Random.Range(0, 3);
-                    icon.sprite = wheelIconSprites[rnd];
-                    icon.gameObject.SetActive(icon.sprite != null);
-                    icon.transform.localScale = Vector3.one;
+                    scrollY += LaneIconSpacing;
                 }
+                strip.anchoredPosition = new Vector2(0f, scrollY);
             }
-            yield return new WaitForSeconds(0.08f);
+            for (int slot = 0; slot < 3; slot++)
+            {
+                SetLaneSlotVisual(lane, slot, Random.Range(1, 4), animated: false);
+            }
+            yield return null;
         }
     }
 
-    private void SetLandedCell(int col, int row, int wheelType)
+    private void SetLandedLane(int lane, int wheelType)
     {
-        var icon = cellIcons[col, row];
-        var badge = cellBadges[col, row];
+        RectTransform strip = (laneStrips != null && lane < laneStrips.Length) ? laneStrips[lane] : null;
+        if (strip != null)
+        {
+            strip.DOKill();
+            strip.anchoredPosition = new Vector2(0f, 60f);
+            strip.DOAnchorPosY(20f, 0.18f).SetEase(Ease.OutBack);
+        }
+
+        if (wheelType >= 1 && wheelType <= 3)
+        {
+            SetLaneSlotVisual(lane, 0, ((wheelType) % 3) + 1, animated: false);
+            SetLaneSlotVisual(lane, 1, wheelType, animated: true);
+            SetLaneSlotVisual(lane, 2, ((wheelType + 1) % 3) + 1, animated: false);
+        }
+        else
+        {
+            for (int slot = 0; slot < 3; slot++) SetLaneSlotVisual(lane, slot, 0, animated: false);
+        }
+    }
+
+    private void SetLaneSlotVisual(int lane, int slot, int wheelType, bool animated)
+    {
+        if (laneSlotIcons == null || lane < 0 || lane >= 3 || slot < 0 || slot >= 3) return;
+        var icon = laneSlotIcons[lane, slot];
+        var badge = laneSlotBadges[lane, slot];
         if (icon == null) return;
 
         if (wheelType >= 1 && wheelType <= 3)
@@ -357,12 +397,16 @@ public class UltraBonusController : MonoBehaviour
             int idx = wheelType - 1;
             icon.sprite = (wheelIconSprites != null && idx < wheelIconSprites.Length) ? wheelIconSprites[idx] : null;
             icon.gameObject.SetActive(icon.sprite != null);
-            icon.transform.localScale = Vector3.zero;
-            Sequence pop = DOTween.Sequence();
-            pop.Append(icon.transform.DOScale(1.1f, 0.15f).SetEase(Ease.OutQuad));
-            pop.Append(icon.transform.DOScale(1.0f, 0.10f).SetEase(Ease.InOutSine));
-            activeTweens.Add(pop);
-
+            if (animated)
+            {
+                icon.transform.DOKill();
+                icon.transform.localScale = Vector3.one * 0.85f;
+                icon.transform.DOScale(1.0f, 0.18f).SetEase(Ease.OutBack);
+            }
+            else
+            {
+                icon.transform.localScale = Vector3.one;
+            }
             if (badge != null)
             {
                 badge.sprite = (wheelBadgeSprites != null && idx < wheelBadgeSprites.Length) ? wheelBadgeSprites[idx] : null;
@@ -376,20 +420,25 @@ public class UltraBonusController : MonoBehaviour
         }
     }
 
-    private void ClearAllCells()
+    private void ClearAllLanes()
     {
-        if (cellIcons == null) return;
-        for (int c = 0; c < 5; c++)
+        if (laneSlotIcons == null) return;
+        for (int l = 0; l < 3; l++)
         {
-            for (int r = 0; r < 3; r++)
+            if (laneStrips != null && l < laneStrips.Length && laneStrips[l] != null)
             {
-                if (cellIcons[c, r] != null)
+                laneStrips[l].DOKill();
+                laneStrips[l].anchoredPosition = new Vector2(0f, 20f);
+            }
+            for (int s = 0; s < 3; s++)
+            {
+                if (laneSlotIcons[l, s] != null)
                 {
-                    cellIcons[c, r].transform.DOKill();
-                    cellIcons[c, r].transform.localScale = Vector3.one;
-                    cellIcons[c, r].gameObject.SetActive(false);
+                    laneSlotIcons[l, s].transform.DOKill();
+                    laneSlotIcons[l, s].transform.localScale = Vector3.one;
+                    laneSlotIcons[l, s].gameObject.SetActive(false);
                 }
-                if (cellBadges[c, r] != null) cellBadges[c, r].gameObject.SetActive(false);
+                if (laneSlotBadges[l, s] != null) laneSlotBadges[l, s].gameObject.SetActive(false);
             }
         }
     }
@@ -400,24 +449,25 @@ public class UltraBonusController : MonoBehaviour
         pressPulseTween = null;
         foreach (var tw in activeTweens) tw?.Kill();
         activeTweens.Clear();
-        ClearAllCells();
+        ClearAllLanes();
     }
 
     private void EnsureCells()
     {
-        if (cellIcons != null) return;
-        cellIcons = new Image[5, 3];
-        cellBadges = new Image[5, 3];
-        if (cellsContainer == null) return;
+        if (laneSlotIcons != null) return;
+        laneSlotIcons = new Image[3, 3];
+        laneSlotBadges = new Image[3, 3];
+        if (laneStrips == null) return;
 
-        for (int c = 0; c < 5; c++)
+        for (int l = 0; l < 3; l++)
         {
-            for (int r = 0; r < 3; r++)
+            if (laneStrips[l] == null) continue;
+            for (int s = 0; s < 3; s++)
             {
-                var cellT = cellsContainer.Find($"Cell_{c}_{r}");
-                if (cellT == null) continue;
-                cellIcons[c, r] = cellT.Find("Icon")?.GetComponent<Image>();
-                cellBadges[c, r] = cellT.Find("Badge")?.GetComponent<Image>();
+                var slotT = laneStrips[l].Find($"Slot_{s}");
+                if (slotT == null) continue;
+                laneSlotIcons[l, s] = slotT.GetComponent<Image>();
+                laneSlotBadges[l, s] = slotT.Find("Badge")?.GetComponent<Image>();
             }
         }
     }

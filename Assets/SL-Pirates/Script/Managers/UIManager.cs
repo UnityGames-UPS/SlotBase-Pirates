@@ -73,6 +73,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private RectTransform uwpUltraTitleRect;
     [SerializeField] private ImageAnimation uwpUltraFrameAnim;
     [SerializeField] private SpriteNumberText uwpUltraAmountText;
+    [SerializeField] private TMP_Text[] uwpUltraWheelPlateTexts = new TMP_Text[3];
     private float uwpUltraTitleRestY = 380f;
     private bool uwpUltraTitleRestCached = false;
     private bool uwpRequireTakeOnly = false;
@@ -1528,8 +1529,8 @@ public class UIManager : MonoBehaviour
             uwpScatterFrameAnim.StartAnimation();
         }
 
-        SetSpinButtonState(SpinButtonState.Take);
-        SetButtonInteractable(spinButton, spinButtonPortrait, true);
+        SetSpinButtonState(SpinButtonState.Spin);
+        SetButtonInteractable(spinButton, spinButtonPortrait, false);
         SetButtonActive(uwpTakeButton, uwpTakeButtonPortrait, false);
 
         universalWinPopup.SetActive(true);
@@ -1650,7 +1651,7 @@ public class UIManager : MonoBehaviour
         if (universalWinPopup != null) universalWinPopup.SetActive(false);
     }
 
-    internal void ShowUltraTotalWinPopup(double totalAward, System.Action onTakePressed = null)
+    internal void ShowUltraTotalWinPopup(double totalAward, System.Action onTakePressed = null, int[] wheelPlateValues = null)
     {
         if (universalWinPopup == null)
         {
@@ -1685,6 +1686,16 @@ public class UIManager : MonoBehaviour
         if (uwpPressRoot != null) uwpPressRoot.SetActive(false);
         if (uwpUltraRoot != null) uwpUltraRoot.SetActive(true);
 
+        if (uwpUltraWheelPlateTexts != null)
+        {
+            for (int i = 0; i < uwpUltraWheelPlateTexts.Length; i++)
+            {
+                if (uwpUltraWheelPlateTexts[i] == null) continue;
+                int val = (wheelPlateValues != null && i < wheelPlateValues.Length) ? wheelPlateValues[i] : 0;
+                uwpUltraWheelPlateTexts[i].text = val > 0 ? val.ToString() : "0";
+            }
+        }
+
         if (uwpScatterBackdrop != null)
         {
             uwpScatterBackdrop.DOKill();
@@ -1697,19 +1708,6 @@ public class UIManager : MonoBehaviour
             uwpUltraCanvasGroup.DOKill();
             uwpUltraCanvasGroup.alpha = 0f;
             uwpUltraCanvasGroup.DOFade(1f, 0.25f);
-        }
-        if (uwpUltraTitleRect != null)
-        {
-            if (!uwpUltraTitleRestCached)
-            {
-                uwpUltraTitleRestY = uwpUltraTitleRect.anchoredPosition.y;
-                uwpUltraTitleRestCached = true;
-            }
-            uwpUltraTitleRect.DOKill();
-            Vector2 p = uwpUltraTitleRect.anchoredPosition;
-            p.y = uwpUltraTitleRestY + 40f;
-            uwpUltraTitleRect.anchoredPosition = p;
-            uwpUltraTitleRect.DOAnchorPosY(uwpUltraTitleRestY, 0.3f).SetDelay(0.1f).SetEase(Ease.OutCubic);
         }
         if (uwpUltraFrameAnim != null && uwpScatterFrameSprites != null && uwpScatterFrameSprites.Count > 0)
         {
@@ -1737,9 +1735,11 @@ public class UIManager : MonoBehaviour
             uwpUltraAmountText.transform.DOKill();
             uwpUltraAmountText.transform.localScale = Vector3.one;
             uwpUltraAmountText.SetValue(0);
+            UpdateWinDisplay(0);
             uwpWinTween = DOVirtual.Float(0f, (float)totalAward, 1.5f, (val) =>
             {
                 if (uwpUltraAmountText != null) uwpUltraAmountText.SetValue(val);
+                UpdateWinDisplay(val);
             }).OnComplete(() =>
             {
                 if (uwpUltraAmountText != null)
@@ -1747,6 +1747,7 @@ public class UIManager : MonoBehaviour
                     uwpUltraAmountText.SetValue(totalAward);
                     uwpUltraAmountText.transform.DOPunchScale(Vector3.one * 0.15f, 0.25f, 5, 0.5f);
                 }
+                UpdateWinDisplay(totalAward);
                 uwpWinTween = null;
             });
         }
@@ -1807,25 +1808,27 @@ public class UIManager : MonoBehaviour
         if (universalWinPopupRect)
         {
             universalWinPopupRect.DOKill();
+            float closeDur = (uwpUltraRoot != null && uwpUltraRoot.activeSelf) ? 0.35f : 0.2f;
+            float endScale = (uwpUltraRoot != null && uwpUltraRoot.activeSelf) ? 0f : 0.8f;
             if (uwpScatterBackdrop != null)
             {
                 uwpScatterBackdrop.DOKill();
-                uwpScatterBackdrop.DOFade(0f, 0.2f);
+                uwpScatterBackdrop.DOFade(0f, closeDur);
             }
             if (uwpScatterCanvasGroup != null)
             {
                 uwpScatterCanvasGroup.DOKill();
-                uwpScatterCanvasGroup.DOFade(0f, 0.2f);
+                uwpScatterCanvasGroup.DOFade(0f, closeDur);
             }
 
             if (uwpUltraCanvasGroup != null)
             {
                 uwpUltraCanvasGroup.DOKill();
-                uwpUltraCanvasGroup.DOFade(0f, 0.2f);
+                uwpUltraCanvasGroup.DOFade(0f, closeDur);
             }
 
             Sequence closeSeq = DOTween.Sequence();
-            closeSeq.Append(universalWinPopupRect.DOScale(0.8f, 0.2f).SetEase(Ease.InQuad));
+            closeSeq.Append(universalWinPopupRect.DOScale(endScale, closeDur).SetEase(Ease.InQuad));
             closeSeq.OnComplete(() =>
             {
                 universalWinPopupRect.localScale = Vector3.one;

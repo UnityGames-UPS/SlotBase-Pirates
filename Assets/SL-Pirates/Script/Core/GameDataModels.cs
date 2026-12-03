@@ -198,7 +198,7 @@ public class UltraWheelResult
 {
     public bool isTriggered;
     public List<ServerPosition> triggerPositions;
-    public List<List<int>> bonusReels; // [col][row], 5x3: 0 = empty, 1/2/3 = wheel icon type
+    public List<int> bonusReels; // 3 lanes: 0 = empty, 1/2/3 = wheel icon type
     public List<UltraWheelSpin> wheelSpins;
     public double totalAward;
 }
