@@ -240,7 +240,16 @@ public class UltraBonusController : MonoBehaviour
 
                 if (disc != null)
                 {
-                    yield return StartCoroutine(RotateWheelToStop(disc, spin.stopIndex, WheelSegmentCount, 2.0f));
+                    var wheelView = disc.GetComponentInParent<UltraWheelView>();
+                    if (wheelView != null)
+                    {
+                        wheelView.ApplyCyclicAwards(list, spin.stopIndex);
+                        yield return StartCoroutine(wheelView.SpinFullTurns(2.0f));
+                    }
+                    else
+                    {
+                        yield return StartCoroutine(RotateWheelToStop(disc, spin.stopIndex, WheelSegmentCount, 2.0f));
+                    }
                 }
 
                 AudioManager.Instance?.PlayReelStop();
@@ -292,6 +301,7 @@ public class UltraBonusController : MonoBehaviour
     private IEnumerator RotateWheelToStop(RectTransform disc, int stopIndex, int segmentCount, float duration)
     {
         if (disc == null) yield break;
+
         float stepAngle = 360f / Mathf.Max(1, segmentCount);
         float targetAngle = stopIndex * stepAngle;
         float currentZ = disc.localEulerAngles.z;
@@ -323,6 +333,12 @@ public class UltraBonusController : MonoBehaviour
         {
             if (wheelDiscs == null || w >= wheelDiscs.Length || wheelDiscs[w] == null) continue;
             var list = awardLists[w];
+            var wheelView = wheelDiscs[w].GetComponentInParent<UltraWheelView>();
+            if (wheelView != null)
+            {
+                wheelView.ApplyCyclicAwards(list, 0);
+                continue;
+            }
             for (int s = 0; s < WheelSegmentCount; s++)
             {
                 var lbl = wheelDiscs[w].Find($"Seg_{s}")?.GetComponent<TMP_Text>();

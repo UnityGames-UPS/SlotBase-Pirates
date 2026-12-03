@@ -728,7 +728,7 @@ public class UIManager : MonoBehaviour
             case SpinButtonState.Start:
                 if (startNormalSprite != null) normal = startNormalSprite;
                 pressed = startPressedSprite != null ? startPressedSprite : normal;
-                disabled = startDisabledSprite != null ? startDisabledSprite : normal;
+                disabled = startNormalSprite != null ? startNormalSprite : normal;
                 break;
             case SpinButtonState.Take:
                 if (takeNormalSprite != null) normal = takeNormalSprite;
