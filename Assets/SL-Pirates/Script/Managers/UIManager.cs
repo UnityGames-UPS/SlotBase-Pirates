@@ -64,8 +64,6 @@ public class UIManager : MonoBehaviour
     [SerializeField] private GameObject uwpYouWonSubtitle;
     [SerializeField] private GameObject uwpBigWinTitle;
     [SerializeField] private TMP_Text uwpWinAmountText;
-    [SerializeField] private TMP_Text uwpFreeSpinCountText;
-    [SerializeField] private GameObject uwpFreeSpinObject;
     [SerializeField] private Button uwpTakeButton;
     [Header("Universal Win Popup - Portrait")]
     [SerializeField] private Button uwpTakeButtonPortrait;
@@ -171,10 +169,6 @@ public class UIManager : MonoBehaviour
     [SerializeField] private TMP_Text ruleSymbol8Text;
     [SerializeField] private TMP_Text ruleSymbol9Text;
 
-    [Header("Free Spin Count Display - Game Screen")]
-    [SerializeField] private GameObject freeSpinCountContainer;
-    [SerializeField] private TMP_Text remainingFreeSpinsText;
-
     [Header("Ping Display")]
     [SerializeField] private TMP_Text pingText;
     [SerializeField] private TMP_Text pingTextPortrait;
@@ -203,10 +197,6 @@ public class UIManager : MonoBehaviour
 
     private Tween balanceTween;
     private Tween winTween;
-    private double totalFreeSpinWin = 0;
-    private int totalFreeSpinsAwarded = 0;
-
-    private int initialFreeSpins = 0;
 
     // Optimistic balance: the locally-deducted balance shown while the spin is in flight
     private double optimisticBalance = 0;
@@ -313,7 +303,6 @@ public class UIManager : MonoBehaviour
         if (starFountain != null) starFountain.StopStarBurst();
         if (universalWinPopup) universalWinPopup.SetActive(false);
 
-        if (freeSpinCountContainer) freeSpinCountContainer.SetActive(false);
         StopWheelBonusEffects();
         if (wheelScreen) wheelScreen.SetActive(false);
         SetButtonActive(wheelSpinButton, wheelSpinButtonPortrait, false);
@@ -576,17 +565,10 @@ public class UIManager : MonoBehaviour
     {
         AudioManager.Instance?.PlaySpinStart();
 
-        if (gameManager.isInFreeSpins)
-        {
-            SetSpinStopButtonStates(isSpinningState: true, isInteractable: false);
-        }
-        else
-        {
-            SetSpinStopButtonStates(isSpinningState: true, isInteractable: true);
-            SetBetControlsEnabled(false);
-            SetButtonInteractable(settingsOpenButton, settingsOpenButtonPortrait, true);
-            UpdateWinDisplay(0);
-        }
+        SetSpinStopButtonStates(isSpinningState: true, isInteractable: true);
+        SetBetControlsEnabled(false);
+        SetButtonInteractable(settingsOpenButton, settingsOpenButtonPortrait, true);
+        UpdateWinDisplay(0);
 
         UpdateBalanceDisplay();
 
@@ -595,18 +577,7 @@ public class UIManager : MonoBehaviour
 
     internal void OnSpinResultReceived()
     {
-        if (gameManager.isAutoPlaying)
-        {
-            SetSpinStopButtonStates(isSpinningState: true, isInteractable: true);
-        }
-        else if (gameManager.isInFreeSpins)
-        {
-            SetSpinStopButtonStates(isSpinningState: true, isInteractable: false);
-        }
-        else
-        {
-            SetSpinStopButtonStates(isSpinningState: true, isInteractable: true);
-        }
+        SetSpinStopButtonStates(isSpinningState: true, isInteractable: true);
     }
 
     internal void OnSpinStopping(SpinResult result = null)
@@ -614,8 +585,7 @@ public class UIManager : MonoBehaviour
         UpdateBalanceDisplay();
         if (result != null)
         {
-            double displayWin = (gameManager != null && gameManager.isInFreeSpins) ? result.serverTotalRoundWin : result.winAmount;
-            UpdateWinDisplay(displayWin);
+            UpdateWinDisplay(result.winAmount);
         }
     }
 
@@ -623,18 +593,13 @@ public class UIManager : MonoBehaviour
     {
         if (result != null)
         {
-            double displayWin = (gameManager != null && gameManager.isInFreeSpins) ? result.serverTotalRoundWin : result.winAmount;
-            UpdateWinDisplay(displayWin);
+            UpdateWinDisplay(result.winAmount);
         }
         UpdateBalanceDisplay();
 
         if (gameManager.isAutoPlaying)
         {
             SetSpinStopButtonStates(isSpinningState: true, isInteractable: true);
-        }
-        else if (gameManager.isInFreeSpins)
-        {
-            SetSpinStopButtonStates(isSpinningState: true, isInteractable: false);
         }
         else
         {
@@ -664,10 +629,6 @@ public class UIManager : MonoBehaviour
         if (gameManager.isAutoPlaying)
         {
             SetSpinStopButtonStates(isSpinningState: true, isInteractable: true);
-        }
-        else if (gameManager.isInFreeSpins)
-        {
-            SetSpinStopButtonStates(isSpinningState: true, isInteractable: false);
         }
         else
         {
@@ -867,7 +828,7 @@ public class UIManager : MonoBehaviour
 
         bool isRoundActive = gameManager.IsSpinning() || gameManager.lastResult != null;
 
-        if (!isRoundActive && !gameManager.isInFreeSpins)
+        if (!isRoundActive)
         {
             SetSpinStopButtonStates(isSpinningState: false, isInteractable: true);
             SetBetControlsEnabled(true);
@@ -1118,94 +1079,6 @@ public class UIManager : MonoBehaviour
 
     #endregion
 
-    #region Free Spins Flow
-
-    internal void OnFreeSpinsStarted(int spins)
-    {
-        OnFreeSpinsTriggered(spins);
-    }
-
-    internal void OnFreeSpinsTriggered(int spinsAwarded)
-    {
-        ShowUniversalWinPopup(WinPopupType.FreeSpinTrigger, 0, spinsAwarded, () =>
-        {
-            StartFreeSpinsSequence(spinsAwarded);
-        });
-    }
-
-    private void StartFreeSpinsSequence(int spinsAwarded)
-    {
-        totalFreeSpinWin = 0;
-        initialFreeSpins = spinsAwarded;
-        totalFreeSpinsAwarded = spinsAwarded;
-        
-        if (gameLogoObject) gameLogoObject.SetActive(false);
-
-        UpdateFreeSpinCount(0, spinsAwarded);
-        UpdateWinDisplay(0);
-        gameManager.StartFirstFreeSpin();
-    }
-
-    internal void OnFreeSpinsEnded(double serverTotalRoundWin, int serverTotalSpinsUsed)
-    {
-        initialFreeSpins = 0;
-        totalFreeSpinsAwarded = 0;
-
-        ShowUniversalWinPopup(WinPopupType.FreeSpinComplete, serverTotalRoundWin, 0, () =>
-        {
-            StartCoroutine(EndFreeSpinsTransitionSequence());
-        });
-    }
-
-    private IEnumerator EndFreeSpinsTransitionSequence()
-    {
-        // 1. Fade in back film
-        if (transitionBackFilm != null)
-        {
-            transitionBackFilm.gameObject.SetActive(true);
-            transitionBackFilm.alpha = 0f;
-            yield return transitionBackFilm.DOFade(1f, 0.5f).WaitForCompletion();
-            yield return new WaitForSeconds(0.2f);
-        }
-
-        // 2. Setup main slot UI state behind back film
-        if (freeSpinCountContainer) freeSpinCountContainer.SetActive(false);
-        if (gameLogoObject) gameLogoObject.SetActive(true);
-
-        // Reset win display for base game after free spins end
-        UpdateWinDisplay(0);
-
-        SetSpinStopButtonStates(isSpinningState: false, isInteractable: true);
-        SetButtonInteractable(settingsOpenButton, settingsOpenButtonPortrait, true);
-        SetBetControlsEnabled(true);
-
-        // 3. Fade out back film
-        if (transitionBackFilm != null)
-        {
-            yield return transitionBackFilm.DOFade(0f, 0.5f).WaitForCompletion();
-            transitionBackFilm.gameObject.SetActive(false);
-        }
-
-        // 4. Resume autoplay if it was active before free spins and has leftover rounds
-        if (gameManager != null && gameManager.ShouldResumeAutoPlay())
-        {
-            gameManager.ResumeAutoPlay();
-        }
-    }
-
-    internal void UpdateFreeSpinCount(int playedSpins, int totalSpins = -1)
-    {
-        if (totalSpins > 0)
-        {
-            totalFreeSpinsAwarded = totalSpins;
-        }
-
-        if (freeSpinCountContainer) freeSpinCountContainer.SetActive(true);
-        if (remainingFreeSpinsText) remainingFreeSpinsText.text = $"FREE GAME  {playedSpins}  OF  {totalFreeSpinsAwarded}";
-    }
-
-    #endregion
-
     #region Expand / Shrink
 
     private void InitializeExpandShrink()
@@ -1324,7 +1197,7 @@ public class UIManager : MonoBehaviour
         if (winAmountText) winAmountText.text = FormatAmount(amount);
         if (winAmountTextPortrait) winAmountTextPortrait.text = "WIN " + FormatAmount(amount);
 
-        bool showWinText = amount > 0 || (gameManager != null && gameManager.isInFreeSpins);
+        bool showWinText = amount > 0;
 
         if (showWinText)
         {
@@ -1463,22 +1336,9 @@ public class UIManager : MonoBehaviour
         if (uwpYouWonSubtitle) uwpYouWonSubtitle.SetActive(false);
         if (uwpBigWinTitle) uwpBigWinTitle.SetActive(false);
         if (uwpWinAmountText) uwpWinAmountText.gameObject.SetActive(false);
-        if (uwpFreeSpinCountText) uwpFreeSpinCountText.gameObject.SetActive(false);
-        if (uwpFreeSpinObject) uwpFreeSpinObject.SetActive(false);
 
         switch (type)
         {
-            case WinPopupType.FreeSpinTrigger:
-                if (uwpCongratulationsTitle) uwpCongratulationsTitle.SetActive(true);
-                if (uwpYouWonSubtitle) uwpYouWonSubtitle.SetActive(true);
-                if (uwpFreeSpinCountText)
-                {
-                    uwpFreeSpinCountText.gameObject.SetActive(true);
-                    uwpFreeSpinCountText.text = freeSpinCount.ToString();
-                }
-                if (uwpFreeSpinObject) uwpFreeSpinObject.SetActive(true);
-                break;
-
             case WinPopupType.RegularWin:
                 if (uwpCongratulationsTitle) uwpCongratulationsTitle.SetActive(true);
                 if (uwpYouWonSubtitle) uwpYouWonSubtitle.SetActive(true);
@@ -1502,16 +1362,6 @@ public class UIManager : MonoBehaviour
                         pos.y = 0f;
                         bigWinAmountRect.anchoredPosition = pos;
                     }
-                }
-                break;
-
-            case WinPopupType.FreeSpinComplete:
-                if (uwpCongratulationsTitle) uwpCongratulationsTitle.SetActive(true);
-                if (uwpYouWonSubtitle) uwpYouWonSubtitle.SetActive(true);
-                if (uwpWinAmountText)
-                {
-                    uwpWinAmountText.gameObject.SetActive(true);
-                    uwpWinAmountText.text = FormatAmount(winAmount);
                 }
                 break;
         }

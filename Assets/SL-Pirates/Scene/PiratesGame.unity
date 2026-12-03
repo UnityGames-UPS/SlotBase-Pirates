@@ -564,6 +564,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: WinBox
       objectReference: {fileID: 0}
+    - target: {fileID: 3187783797947843087, guid: 60922c92a554c42e8a1c068878673bb9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5343,6 +5347,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: WinBox
       objectReference: {fileID: 0}
+    - target: {fileID: 3187783797947843087, guid: 60922c92a554c42e8a1c068878673bb9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5440,7 +5448,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &88634192
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6686,7 +6694,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 125909519}
   m_OnClick:
     m_PersistentCalls:
@@ -7226,6 +7234,10 @@ PrefabInstance:
     - target: {fileID: 3187783797947843087, guid: 60922c92a554c42e8a1c068878673bb9, type: 3}
       propertyPath: m_Name
       value: WinBox (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3187783797947843087, guid: 60922c92a554c42e8a1c068878673bb9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8449,7 +8461,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'BALANCE : 997.000'
+  m_text: 'BALANCE : 999.7'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ce1a6a2787e954e95868ded5474408f3, type: 2}
   m_sharedMaterial: {fileID: 8214354210935193778, guid: ce1a6a2787e954e95868ded5474408f3, type: 2}
@@ -9559,7 +9571,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &173060498
 RectTransform:
   m_ObjectHideFlags: 0
@@ -10192,11 +10204,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '5 X 150
+  m_text: '5     90
 
-    4 X 45
+    4     45
 
-    3 X 15'
+    3     6'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: fb6d752bd43c84992a096422e9f16188, type: 2}
   m_sharedMaterial: {fileID: -8470351346922736951, guid: fb6d752bd43c84992a096422e9f16188, type: 2}
@@ -17000,6 +17012,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: WinBox (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 3187783797947843087, guid: 60922c92a554c42e8a1c068878673bb9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -17441,7 +17457,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &344352411
 RectTransform:
   m_ObjectHideFlags: 0
@@ -19444,6 +19460,10 @@ PrefabInstance:
     - target: {fileID: 3187783797947843087, guid: 60922c92a554c42e8a1c068878673bb9, type: 3}
       propertyPath: m_Name
       value: WinBox (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3187783797947843087, guid: 60922c92a554c42e8a1c068878673bb9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -22595,6 +22615,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: WinBox (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 3187783797947843087, guid: 60922c92a554c42e8a1c068878673bb9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -23053,11 +23077,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '5 X 240
+  m_text: '5     90
 
-    4 X 60
+    4     45
 
-    3 X 15'
+    3     6'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: fb6d752bd43c84992a096422e9f16188, type: 2}
   m_sharedMaterial: {fileID: -8470351346922736951, guid: fb6d752bd43c84992a096422e9f16188, type: 2}
@@ -23635,11 +23659,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '5 X 90
+  m_text: '5     90
 
-    4 X 15
+    4     45
 
-    3 X 3'
+    3     6'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: fb6d752bd43c84992a096422e9f16188, type: 2}
   m_sharedMaterial: {fileID: -8470351346922736951, guid: fb6d752bd43c84992a096422e9f16188, type: 2}
@@ -25379,6 +25403,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: WinBox (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 3187783797947843087, guid: 60922c92a554c42e8a1c068878673bb9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -26753,7 +26781,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &478029393
 RectTransform:
   m_ObjectHideFlags: 0
@@ -27004,11 +27032,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '5 X 135
+  m_text: '5     90
 
-    4 X 45
+    4     45
 
-    3 X 12'
+    3     6'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: fb6d752bd43c84992a096422e9f16188, type: 2}
   m_sharedMaterial: {fileID: -8470351346922736951, guid: fb6d752bd43c84992a096422e9f16188, type: 2}
@@ -28088,7 +28116,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &506386114
 RectTransform:
   m_ObjectHideFlags: 0
@@ -28613,11 +28641,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '5 X 75
+  m_text: '5     90
 
-    4 X 15
+    4     45
 
-    3 X 3'
+    3     6'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: fb6d752bd43c84992a096422e9f16188, type: 2}
   m_sharedMaterial: {fileID: -8470351346922736951, guid: fb6d752bd43c84992a096422e9f16188, type: 2}
@@ -30686,6 +30714,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: WinBox
       objectReference: {fileID: 0}
+    - target: {fileID: 3187783797947843087, guid: 60922c92a554c42e8a1c068878673bb9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -30928,7 +30960,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: WIN 100
+  m_text: WIN 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7ee90cf4e59804d37b8e307570aac85a, type: 2}
   m_sharedMaterial: {fileID: 2954594708302655486, guid: 7ee90cf4e59804d37b8e307570aac85a, type: 2}
@@ -31335,7 +31367,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 9500.00
+  m_text: $500.00
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 60c29060245b74121aab8f8ceed0cc87, type: 2}
   m_sharedMaterial: {fileID: 8214354210935193778, guid: 60c29060245b74121aab8f8ceed0cc87, type: 2}
@@ -32897,7 +32929,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &598712218
 RectTransform:
   m_ObjectHideFlags: 0
@@ -33865,6 +33897,10 @@ PrefabInstance:
     - target: {fileID: 3187783797947843087, guid: 60922c92a554c42e8a1c068878673bb9, type: 3}
       propertyPath: m_Name
       value: WinBox (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3187783797947843087, guid: 60922c92a554c42e8a1c068878673bb9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -35100,6 +35136,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: WinBox (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 3187783797947843087, guid: 60922c92a554c42e8a1c068878673bb9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -35162,7 +35202,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'BALANCE :  980.04'
+  m_text: 'BALANCE : 999.7'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ce1a6a2787e954e95868ded5474408f3, type: 2}
   m_sharedMaterial: {fileID: 8214354210935193778, guid: ce1a6a2787e954e95868ded5474408f3, type: 2}
@@ -35930,7 +35970,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 660934759}
   m_OnClick:
     m_PersistentCalls:
@@ -37495,7 +37535,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 699784535}
   m_OnClick:
     m_PersistentCalls:
@@ -39512,7 +39552,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "0\x03"
+  m_text: 30
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ce1a6a2787e954e95868ded5474408f3, type: 2}
   m_sharedMaterial: {fileID: 8214354210935193778, guid: ce1a6a2787e954e95868ded5474408f3, type: 2}
@@ -43321,11 +43361,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '5 X 120
+  m_text: '5     90
 
-    4 X 45
+    4     45
 
-    3 X 6'
+    3     6'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: fb6d752bd43c84992a096422e9f16188, type: 2}
   m_sharedMaterial: {fileID: -8470351346922736951, guid: fb6d752bd43c84992a096422e9f16188, type: 2}
@@ -46005,11 +46045,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '5 X 60
+  m_text: '5     90
 
-    4 X 15
+    4     45
 
-    3 X 3'
+    3     6'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: fb6d752bd43c84992a096422e9f16188, type: 2}
   m_sharedMaterial: {fileID: -8470351346922736951, guid: fb6d752bd43c84992a096422e9f16188, type: 2}
@@ -46945,7 +46985,6 @@ MonoBehaviour:
   winAmountTextPortrait: {fileID: 549640304}
   winTextObjectPortrait: {fileID: 1045263582}
   goodLuckObjectPortrait: {fileID: 88634191}
-  mainWheel: {fileID: 0}
   wheelScreen: {fileID: 726493338}
   wheelSpinButton: {fileID: 2030790027}
   wheelSpinButton2: {fileID: 246012008}
@@ -46964,8 +47003,6 @@ MonoBehaviour:
   uwpYouWonSubtitle: {fileID: 1404793015}
   uwpBigWinTitle: {fileID: 1370834178}
   uwpWinAmountText: {fileID: 1901981585}
-  uwpFreeSpinCountText: {fileID: 1217989767}
-  uwpFreeSpinObject: {fileID: 920880404}
   uwpTakeButton: {fileID: 1729874833}
   uwpTakeButtonPortrait: {fileID: 877728123}
   starFountain: {fileID: 1922287794}
@@ -47041,8 +47078,6 @@ MonoBehaviour:
   ruleSymbol7Text: {fileID: 516646042}
   ruleSymbol8Text: {fileID: 868088779}
   ruleSymbol9Text: {fileID: 1474419506}
-  freeSpinCountContainer: {fileID: 995389093}
-  remainingFreeSpinsText: {fileID: 434577407}
   pingText: {fileID: 758464196}
   pingTextPortrait: {fileID: 460680268}
   grandJackpotText: {fileID: 1039016733}
@@ -47489,11 +47524,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '5 X 90
+  m_text: '5     90
 
-    4 X 45
+    4     45
 
-    3 X 6'
+    3     6'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: fb6d752bd43c84992a096422e9f16188, type: 2}
   m_sharedMaterial: {fileID: -8470351346922736951, guid: fb6d752bd43c84992a096422e9f16188, type: 2}
@@ -54042,7 +54077,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 9500.00
+  m_text: $2,000.00
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 60c29060245b74121aab8f8ceed0cc87, type: 2}
   m_sharedMaterial: {fileID: 8214354210935193778, guid: 60c29060245b74121aab8f8ceed0cc87, type: 2}
@@ -54319,7 +54354,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1045263583
 RectTransform:
   m_ObjectHideFlags: 0
@@ -55207,6 +55242,10 @@ PrefabInstance:
     - target: {fileID: 3187783797947843087, guid: 60922c92a554c42e8a1c068878673bb9, type: 3}
       propertyPath: m_Name
       value: WinBox (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3187783797947843087, guid: 60922c92a554c42e8a1c068878673bb9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -56477,7 +56516,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -95}
+  m_AnchoredPosition: {x: 0, y: -63}
   m_SizeDelta: {x: 1250, y: 675}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1103718700
@@ -57093,7 +57132,7 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 1
+  m_Interactable: 0
   m_TargetGraphic: {fileID: 1114843688}
   m_OnClick:
     m_PersistentCalls:
@@ -60570,7 +60609,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 9500.00
+  m_text: $500.00
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 60c29060245b74121aab8f8ceed0cc87, type: 2}
   m_sharedMaterial: {fileID: 8214354210935193778, guid: 60c29060245b74121aab8f8ceed0cc87, type: 2}
@@ -61668,7 +61707,6 @@ MonoBehaviour:
   uiManager: {fileID: 885496184}
   popupManager: {fileID: 1363796882}
   slotView: {fileID: 1483144622}
-  wheelController: {fileID: 0}
   normalSpinDuration: 2.5
   turboSpinDuration: 1.5
   quickSpinCycleDuration: 0.5
@@ -63479,7 +63517,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f521a04de7f494272a617b2719edd271, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SocketIOManager
-  testToken: 201090c35ba5496a9f0352dc43b4b371
+  testToken: 136472fa563d4f1c96cbf2d967daf2b6
   gameManager: {fileID: 1206269883}
   uiManager: {fileID: 885496184}
   popupManager: {fileID: 1363796882}
@@ -67537,7 +67575,6 @@ MonoBehaviour:
   clipPopupOpenClose: {fileID: 8300000, guid: c2ed94ff9b16b4493b05db8e783049c7, type: 3}
   clipAutoplayPanelOpen: {fileID: 8300000, guid: b5fa0e1081b524a02aa50b9b2088ef61, type: 3}
   clipFeatureOpenLoop: {fileID: 8300000, guid: 9cdc1ff86a873487d97ad4eec7849cc7, type: 3}
-  clipFreeSpinBg: {fileID: 8300000, guid: c97b9f215da27434bb5ba3343288f3ef, type: 3}
   clipWheelSegmentTick: {fileID: 8300000, guid: 839489cb9eafa495989ee5a0b651a1f3, type: 3}
   clipWinLinePhase1Start: {fileID: 8300000, guid: c494e35d645f344e1a65ed0687a532cf, type: 3}
   clipReelStop: {fileID: 8300000, guid: 16f2d8d30f748472c96c56f3a63797e0, type: 3}
@@ -68042,7 +68079,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -95}
+  m_AnchoredPosition: {x: 0, y: -63}
   m_SizeDelta: {x: 1250, y: 675}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1346100479
@@ -68491,7 +68528,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'TOTAL PAY : 0.25'
+  m_text: 'TOTAL PAY : 0.30'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ce1a6a2787e954e95868ded5474408f3, type: 2}
   m_sharedMaterial: {fileID: 8214354210935193778, guid: ce1a6a2787e954e95868ded5474408f3, type: 2}
@@ -70832,7 +70869,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 9500.00
+  m_text: $50.00
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 60c29060245b74121aab8f8ceed0cc87, type: 2}
   m_sharedMaterial: {fileID: 8214354210935193778, guid: 60c29060245b74121aab8f8ceed0cc87, type: 2}
@@ -70969,7 +71006,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 100
+  m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 7ee90cf4e59804d37b8e307570aac85a, type: 2}
   m_sharedMaterial: {fileID: 2954594708302655486, guid: 7ee90cf4e59804d37b8e307570aac85a, type: 2}
@@ -74749,11 +74786,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '5     200
+  m_text: '5     90
 
-    4     150
+    4     45
 
-    3        0'
+    3     6'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: fb6d752bd43c84992a096422e9f16188, type: 2}
   m_sharedMaterial: {fileID: -8470351346922736951, guid: fb6d752bd43c84992a096422e9f16188, type: 2}
@@ -75045,6 +75082,166 @@ MonoBehaviour:
   spriteWild: {fileID: 21300000, guid: 0752026bb14cc1847b5422bf28c01ad8, type: 3}
   spriteUSpin: {fileID: 21300000, guid: f3b0db69bb7b24b478cd9fec682cade6, type: 3}
   spriteMoneyBag: {fileID: 21300000, guid: 5a3942a6f4898d340b2e10c780f0591a, type: 3}
+  animSpritesAnchor:
+  - {fileID: 7628693464600143515, guid: 6d8f204abea8e634aab5b737feb5c4d0, type: 3}
+  - {fileID: -3769205899521703798, guid: 031fdfe6f743f054886c077ecc02caac, type: 3}
+  - {fileID: -647947230411215444, guid: 252d9af20eb1dd44882271ea6825fc00, type: 3}
+  - {fileID: -8940517822870943717, guid: cd741eef005d77c4ba651adc761e2c36, type: 3}
+  - {fileID: -1508941974591433466, guid: 1c2ac63d32620b448aed0105e4dff32f, type: 3}
+  - {fileID: -7515470473699939635, guid: 4b4cca0d3139ebd42bde4c4fca1fa2fd, type: 3}
+  - {fileID: 2806705297963182249, guid: 0ea8b14cb2765cc4aaa2339d09873054, type: 3}
+  - {fileID: -3679419828239485720, guid: eed1b89384c97a0499abc825d2f7dcfc, type: 3}
+  - {fileID: 8177154133720865473, guid: 740f23a05842e0346993a433b658cb10, type: 3}
+  - {fileID: -748853160427035670, guid: 4b30c6e4ca2cd484188fc750efba2663, type: 3}
+  - {fileID: 4133679317696409745, guid: 464d2f301a9c99d4893ff1e647845436, type: 3}
+  - {fileID: 5730690256237611930, guid: 8f3eb5b1a551c864b9346ee60ea3b834, type: 3}
+  - {fileID: 364298106560334471, guid: 51a8edafa54db914d973b3a5e424dc13, type: 3}
+  - {fileID: -1422001973851527339, guid: 89ff96ca75c23a84eb7f3e52e3959190, type: 3}
+  - {fileID: -1970253386373118226, guid: 7c72589de0c4ad04f813a26c36b4fc71, type: 3}
+  - {fileID: -5036047372837989533, guid: 9710ddbecfc8ce34ab4db0d33a9e94b3, type: 3}
+  - {fileID: -8970898069164834453, guid: a18f620140cc48749a70dbc91c6ae6f5, type: 3}
+  - {fileID: 661534942250149445, guid: f199cddc1e26b404c8973c8993963808, type: 3}
+  - {fileID: -5665842467585017254, guid: 15184ed823d6835439f700505cbe5537, type: 3}
+  - {fileID: -8727625340892927145, guid: 44f00b2d549bc924b8825612b1478ccf, type: 3}
+  - {fileID: 9214208901098185479, guid: b0e7a2ebe774cea4ca72f59b50155ed9, type: 3}
+  - {fileID: 4895721004544507013, guid: 4d6dd421d9421274d9358a453c43e341, type: 3}
+  - {fileID: -5783259392503453268, guid: 79eb275126cec7b41a81105f84ba5d77, type: 3}
+  - {fileID: 5859101632588824351, guid: 5ac20b140dc48b44f8408cbf97d2bc76, type: 3}
+  - {fileID: -6948817958555920108, guid: 935515ea19f5f6d47b8e3b91ff634683, type: 3}
+  - {fileID: 7646233454445209985, guid: 925b24f8da20a544ab44c8a9fbc8021e, type: 3}
+  - {fileID: -6557538608086203241, guid: 74ae18d160121a743ab2ee6bdd769808, type: 3}
+  - {fileID: -4679286140328103007, guid: 73579fc8ecb4ac94788cfe69161c171c, type: 3}
+  - {fileID: -7862990861843640234, guid: 4edbf9fdeba80374f88318d4a0e0fc02, type: 3}
+  - {fileID: 8693221217767187086, guid: acff7b0a9786e2a4ead00607408baf60, type: 3}
+  - {fileID: 3600533586664649652, guid: a57ea1d122cc0fe43bd269fe0d1f376d, type: 3}
+  animSpritesHat:
+  - {fileID: -7186542805563935017, guid: 65b4ae0234627224a955aa1bbd52caa4, type: 3}
+  - {fileID: 6797263207722696770, guid: 540cd99299c955e429b5523859017def, type: 3}
+  - {fileID: -8877474635579789450, guid: 0fca247134cd2a94a9b20599cb240a38, type: 3}
+  - {fileID: 55450854826916887, guid: c2753f777fbe04a4e80411f711ccdbc9, type: 3}
+  - {fileID: 3713005417398696234, guid: b797bcb84cb75ca4c9af3c140e1d113c, type: 3}
+  - {fileID: 4669265185301883385, guid: be7f44749c4eab54d839571a769b9fe1, type: 3}
+  - {fileID: -6873958669000843072, guid: 653cbb19fe4818c4887804670b5c41bd, type: 3}
+  - {fileID: 8124397780058970840, guid: 3ed412b60ea37fd4695b10aec2aea8ce, type: 3}
+  - {fileID: -8892395741448213672, guid: 013a7a1434e25c447864e0912dc188ab, type: 3}
+  - {fileID: -6157266118549901149, guid: 48f7d87cc0f96594fa6c21fe7c1f8f68, type: 3}
+  - {fileID: 1511754846354622241, guid: ad952eaa88a19b74b86ad5d2d0ec155c, type: 3}
+  - {fileID: -7759755702374978505, guid: b077a18ce00fa274399dd9c31d1a278d, type: 3}
+  - {fileID: -3196147387326820500, guid: 2c784b62b725add4c98f07cc57e5af65, type: 3}
+  - {fileID: 3581181139783098422, guid: 19f11cd08aee90e468ed2ce56f556a8a, type: 3}
+  - {fileID: 3928849025813219017, guid: 6cc77953531934c4db9eba46817c3edc, type: 3}
+  - {fileID: -2624618784702374825, guid: 52d644034f360a141b630e17cf97fe71, type: 3}
+  - {fileID: 4407229005646200605, guid: fd6ca92c13ecb2d4a83a84011814a447, type: 3}
+  - {fileID: -8339942841558602542, guid: d6362780525da6b41a0cd8237e000385, type: 3}
+  - {fileID: 5458927980830614112, guid: 8751f231dceb1bf449a2c598cb6d8447, type: 3}
+  - {fileID: 6732933892600784810, guid: 6d9805113b630c14b8be5c0996b89dc5, type: 3}
+  - {fileID: 5759502883984338552, guid: 24dae3cec30ea174483e635cae71ec04, type: 3}
+  - {fileID: -5094245957022068236, guid: de010b5f82bfc7d4ca56c914e6f73182, type: 3}
+  - {fileID: 6885829092417398218, guid: ea898b5923c297e439c1c073e76f2e04, type: 3}
+  - {fileID: 4853618706823613330, guid: 77ba13e800c48d94c9b2ec9e798dc9ba, type: 3}
+  - {fileID: -881581940923151848, guid: 4081f1aab29d8674ebd2fd63bb9aadac, type: 3}
+  - {fileID: 6174801361941324813, guid: 76ab04a9069623248b29046b541d1d78, type: 3}
+  - {fileID: 107776896185754997, guid: 916ce8b504b43824caf0bc352548dfd0, type: 3}
+  - {fileID: 7933409066458415601, guid: 6df31ff0f8213d44eb4186b89efda2d7, type: 3}
+  - {fileID: -8509177017607847899, guid: 053239ac8b47f53449bf49fd0b497582, type: 3}
+  - {fileID: -979023465827069448, guid: e7e8b4a3152ac6a488153705380766d1, type: 3}
+  - {fileID: -1122771804383050747, guid: aa1133678e53e214c83417b1be77f11c, type: 3}
+  animSpritesBomb:
+  - {fileID: -935625161597321849, guid: faa630e68e06df341a79ef0e76f05870, type: 3}
+  - {fileID: 2407416861725932974, guid: e38a753413f205b45a3dc16d1b7e3b7f, type: 3}
+  - {fileID: -8089631502373645878, guid: c7e18390f60ddeb47b0784444f7886e5, type: 3}
+  - {fileID: 6934588739526189401, guid: c3878dacbe873fc478a26b39040cce6f, type: 3}
+  - {fileID: -1750645363050637599, guid: c30e0a3211cae1341866122312a1ac65, type: 3}
+  - {fileID: -2036456308314461022, guid: d19a725263f18e84b8b7ee7f55a0bf85, type: 3}
+  - {fileID: -5196102498340607029, guid: 2c212e4f9ce6035429c51f199439c045, type: 3}
+  - {fileID: 1705777178453155, guid: c4906e751d3a775438bfa917266c102d, type: 3}
+  - {fileID: -8686713267905815558, guid: 179801a1f5e09844a8ec565108252989, type: 3}
+  - {fileID: 8090340059073322909, guid: 39fbbbbdea6552947a25799b97a21c31, type: 3}
+  - {fileID: -4523750555084133146, guid: 804ddd86e0a89e74fae30b99b29e75c6, type: 3}
+  - {fileID: -5790023223497215972, guid: 3bf7cb3dd7b61794baf70f4e8bb6b4be, type: 3}
+  - {fileID: 3429314188862712875, guid: 2845103663a6c2c4c82ca89049edf4b7, type: 3}
+  - {fileID: 1899241878406421469, guid: ae7a1658fd7f31442bf6035b32c0ef99, type: 3}
+  - {fileID: -4982842164358741218, guid: 06d00d44b09e0be41abf562325b75f74, type: 3}
+  - {fileID: 1010486210121354759, guid: 6556d3bdd3a9ece4a85bb0bc04ce0c33, type: 3}
+  - {fileID: 6752075353355805925, guid: fe26b4ed48e0e0d49aa94c3c0381274c, type: 3}
+  - {fileID: -792700458588058221, guid: 48e0dd756e08b254b966e9464c1bcb10, type: 3}
+  - {fileID: -543074321129940537, guid: 0bbff4bd4d2ee5040ae8208b9cd8efec, type: 3}
+  - {fileID: 1607955065860058064, guid: 3ab0bf1c6dd8dd54888491c0bbe7cb3b, type: 3}
+  - {fileID: 5923826122307429807, guid: 0f3b7f4fb7577ec439fb36af5f8e9a3b, type: 3}
+  - {fileID: 3688231741204264890, guid: c75204333bd0cc24db8504ff532ab8b6, type: 3}
+  - {fileID: 2848225433418905891, guid: 4f56bc5a009599a4496b290164abb7e5, type: 3}
+  - {fileID: 6209809403216585823, guid: 6a4895ee97bfd1f4fb5198a27c5ff472, type: 3}
+  - {fileID: 4566783841712707667, guid: 3c50131f48b7cc74898530f50da878b1, type: 3}
+  - {fileID: -6050978153820310084, guid: 2a24b3cfdd789c44f956b1467bd930f5, type: 3}
+  - {fileID: 3526193772760008988, guid: 142c69b4f3009ce429af090a5791584f, type: 3}
+  - {fileID: -1213017706161330441, guid: 579c7ac6a75156f47bc493534c99fd66, type: 3}
+  - {fileID: 5441993050288582302, guid: adfa3e04262f9bb4f8fc1f7c106e8c77, type: 3}
+  - {fileID: -4589189311392931915, guid: 3cf68ff58dae3c643bbf0270ff4ee71c, type: 3}
+  - {fileID: -2048752017682066347, guid: 2aa6fdd334669c24d9a14875afbb6e4d, type: 3}
+  animSpritesWild:
+  - {fileID: -8521016740374720722, guid: fbf1905d14b1b4b42b61b56451734574, type: 3}
+  - {fileID: -1943088746843598077, guid: 8094fc795de2ed445bf648b47c9bebe5, type: 3}
+  - {fileID: -6531094016054744179, guid: d1770935578eeeb49beeb7cf4073607a, type: 3}
+  - {fileID: 7372763573930576534, guid: 9c965bf44403cc941b01ac89b1b50cf9, type: 3}
+  - {fileID: -7734698199778202632, guid: e409d0ef6318e4a48a501e560ae637af, type: 3}
+  - {fileID: 6905724798640413521, guid: 6d90fbdcb38cb5445926d13f27eeb8f6, type: 3}
+  - {fileID: 6131929768866419226, guid: d280706b085939340af7f59c7b44de2e, type: 3}
+  - {fileID: 3735308322152497075, guid: 0979063ce7db56e4583823f8c816bfda, type: 3}
+  - {fileID: -8548991152420660440, guid: 3ed7359bd8237b947b6d83ed7c5686fc, type: 3}
+  - {fileID: -5005973684505897649, guid: 42587ecf8c3bab243a216fa72fc1758b, type: 3}
+  - {fileID: 797942307501191380, guid: a20731a8d41ec9846b82c605a3f67138, type: 3}
+  - {fileID: -8884083068926762847, guid: e9c624242981d1e4a82dbe97299fa19b, type: 3}
+  - {fileID: -8363248601354313413, guid: f52dce40a81f5f24a844c07fa1bc91b0, type: 3}
+  - {fileID: 34657297415162906, guid: fee8cff68584ab24586c4ba4b3da0ab4, type: 3}
+  - {fileID: 5441625014460004743, guid: 7a1d6a460b94a914f9ee33c71a603213, type: 3}
+  - {fileID: -411288460486540526, guid: daf84a5eda6ce57439a9e56062e4cbed, type: 3}
+  - {fileID: -1073925236833097294, guid: ac5d4f8747efc524abfe462b8823215c, type: 3}
+  - {fileID: -3214618927973559441, guid: 95279ad8f95fe2a4b9e5a74ec27162dd, type: 3}
+  - {fileID: -7696930862406681232, guid: b65f9019f8032c5468f7b031fa393f4c, type: 3}
+  - {fileID: -1343498523203215558, guid: 66f2fea11ddf5fd49a196fec65d99a40, type: 3}
+  - {fileID: -8580498528302575768, guid: 51a696673405de84d900d54084aa5099, type: 3}
+  - {fileID: 3849156773909824615, guid: aa93babac8d632443903fde4218bfa32, type: 3}
+  - {fileID: -5300277581627352856, guid: cc3b20aab68acae4896ce1c4477b8bb3, type: 3}
+  - {fileID: 8297109579475633270, guid: 92a2e312386e7dc48a745e7d3e1d7f82, type: 3}
+  - {fileID: -5505391853814929031, guid: c18b8aa69b71b1943b3fa51cd96ffed8, type: 3}
+  - {fileID: 6373043418956975476, guid: 0bf05d7aaca0b0842ab5d473fe96d292, type: 3}
+  - {fileID: -4394520937590180131, guid: 1849ee365a6248446bc72504f8b7e10c, type: 3}
+  - {fileID: 266394305619754762, guid: c88fed1598179194abbc73711fbc06f3, type: 3}
+  - {fileID: -2783439926073599182, guid: 8689f683c93de2342a655464e6583880, type: 3}
+  - {fileID: 5846578041836174367, guid: eff3f272a5e1b6742847f117430fb134, type: 3}
+  - {fileID: 3851389422881239, guid: 9783801484d31274eb36dd6a6d872505, type: 3}
+  animSpritesTemple:
+  - {fileID: 5955047161552895274, guid: c1b8c59a043e915438b8d5356198c99e, type: 3}
+  - {fileID: -1376359565977344767, guid: 3a74f43800d75274b94768bce3a705a9, type: 3}
+  - {fileID: 93664238931369295, guid: 85eb78452d5310147badaf90770b3389, type: 3}
+  - {fileID: 2723365598531991952, guid: 8ff2cbcb014143742ae2d47102c11c18, type: 3}
+  - {fileID: -6665716731082971051, guid: 84b7ca0af514dd8489a6ecb425e8a1ac, type: 3}
+  - {fileID: 6864945303284969387, guid: b958be72297149f45bfb83c9631262ec, type: 3}
+  - {fileID: -6143749279181202776, guid: 37d8d41f83641e044bef75f02fda3117, type: 3}
+  - {fileID: -2988590927483665498, guid: a526607101113cd48ac9470e1e40a411, type: 3}
+  - {fileID: 9168120366896537328, guid: 045ee569ef6e05b4595dd86c13b4d497, type: 3}
+  - {fileID: 6071663207516579456, guid: 819323a5ec42f0b4ab9baf8ad2896126, type: 3}
+  - {fileID: -1195882297144393150, guid: bde365afa7732cf43a104d2442cf102e, type: 3}
+  - {fileID: -7892673130482962527, guid: abd8cd88ed9a6f84cb08b9f81c7f9782, type: 3}
+  - {fileID: 8688267705707277121, guid: 58ea2c1b21b2a0e42a0e32c7b2801c66, type: 3}
+  - {fileID: -3846184363686603870, guid: 7005caf01b9ff0740976b8a9a78a2f0c, type: 3}
+  - {fileID: -6734830209064345987, guid: 9d1a718334ec0424c928ec79d30e13d8, type: 3}
+  - {fileID: 4563900676309009535, guid: a3d47312aca9b054da60c9f1d8913b44, type: 3}
+  - {fileID: 7022719218686515997, guid: 9e310fbbc3a2f754ea8c8bb22b56c29a, type: 3}
+  - {fileID: 4291945006158287199, guid: aa9cd475a4e0a8a4a99996561012c5cb, type: 3}
+  - {fileID: -1792942661645953859, guid: 36f08338da238fc499eba4eaff8b8bd9, type: 3}
+  - {fileID: 8231566765080874966, guid: aa6d76a884298ef4a957c2765cffff4a, type: 3}
+  - {fileID: -8605913973500636208, guid: 6ff38f2b25c2f7f40b06a7fb3164d532, type: 3}
+  - {fileID: -2399943223660088663, guid: ea944f616c6979e459c0b79b92661ac2, type: 3}
+  - {fileID: 5605132981642735098, guid: 1e0e86f9fec8ba544869af9f3a4070b3, type: 3}
+  - {fileID: 6300834806303938334, guid: b1cc70deb92c89143b5d19b908964890, type: 3}
+  - {fileID: -961599654363784055, guid: 1b3daec62860aed49bf0449ee35f1338, type: 3}
+  - {fileID: 5326635581235476240, guid: 9364a63ec574e1e46aa1283b52abb77d, type: 3}
+  - {fileID: 5571524368908989991, guid: d1afecaf9233b234898dc3986a2c903e, type: 3}
+  - {fileID: 1163762251815826659, guid: 2f70c368fe67fdb45a84624b6e9fea57, type: 3}
+  - {fileID: -105189892666430196, guid: fdd06a3ad8d57f14e85bbae7a53d0eed, type: 3}
+  - {fileID: 4098547060383607444, guid: 9409c9ea7432f1f48afb767511d00fc8, type: 3}
+  - {fileID: 7713912858862660421, guid: 81c75b61020fe964ab56ccda5325e33f, type: 3}
   animSpritesUSpin:
   - {fileID: 6082191084869129624, guid: 4bae8b7583c237941973c494637344da, type: 3}
   - {fileID: 6608772999449980688, guid: e5c17d942a80dd94ab52847bebdff9f0, type: 3}
@@ -75115,6 +75312,38 @@ MonoBehaviour:
   - {fileID: 7655486206787714681, guid: 71b4773444fc9be42b2c23d1dd6f222d, type: 3}
   - {fileID: -5670628767147325688, guid: 3bf7a8eb8501d154bae4e133192c292f, type: 3}
   - {fileID: -4854902570930507414, guid: 9b7c06ecf3fc56d4ea0da364c9421df6, type: 3}
+  animSpritesUltra:
+  - {fileID: -5660633686566407388, guid: 3e8969f87c0a8094599a12681ad25a19, type: 3}
+  - {fileID: 6008158526598062178, guid: 0b6294dbd1fd7cf4b8fcb66c159f6c9e, type: 3}
+  - {fileID: 658684425346767295, guid: c59c18fd7d6a30d4584ee3b6d3fa19ac, type: 3}
+  - {fileID: -6548353205501645149, guid: ee26f15c1533aba4da91260becac7900, type: 3}
+  - {fileID: 3928849858237605281, guid: 4a65597b21491f54fa04b7071fec5946, type: 3}
+  - {fileID: 2344327773839361612, guid: 9963686b6b555294c875c0ef85d2c90d, type: 3}
+  - {fileID: -6351447144325854128, guid: 02172219cee4fe645b3725259c0daf22, type: 3}
+  - {fileID: 8894271201559001698, guid: 34050e9c1e9b3494da457764655ebd97, type: 3}
+  - {fileID: 4252811743194640456, guid: bfec632a3df7b114ca213cd7017c4185, type: 3}
+  - {fileID: -4546805922640638324, guid: 8e8eb58e6028d7f44946a1da5cb2afe9, type: 3}
+  - {fileID: -1034551086226918093, guid: 1d963ae1ca5f44845af0c3f2fd7563c8, type: 3}
+  - {fileID: 2286753618349505644, guid: 37df610451611054a95f6fa1bd3bcd4f, type: 3}
+  - {fileID: -1614923846522460969, guid: b416fb7fe6798b64e97f666982a41b7b, type: 3}
+  - {fileID: 2091247341623098252, guid: e33e17ffa3bba964c8f0ec93d6958855, type: 3}
+  - {fileID: 457138643813927582, guid: 1fd61b0a4d7054a4dbdc83dd27fbe8c9, type: 3}
+  - {fileID: 5006834486106050766, guid: e7ca9d54ebd76ca4584308efb6ce0ad7, type: 3}
+  - {fileID: -5978868839744712252, guid: f5bffd9b4a2abf041b338d795a17ac02, type: 3}
+  - {fileID: -8274482016726032882, guid: 81b3d842cd494ad4b898b8e06ada3bae, type: 3}
+  - {fileID: 4107913931015325554, guid: c49a5976e8c76d54191fcf6607b8b61c, type: 3}
+  - {fileID: 7513668998592022563, guid: a019d4841a534d147b0ad852b6efbaa5, type: 3}
+  - {fileID: 8310025655855099788, guid: 5537af99c4f37a54cb0c47aeb9de1e78, type: 3}
+  - {fileID: -8977844379978361066, guid: 345f485464fce084c9cd80e14e5bbd19, type: 3}
+  - {fileID: 3435981865289064163, guid: ce3f1843b34dce347ab0ed6bc406c291, type: 3}
+  - {fileID: 6859770536100226191, guid: a895717e8fbcfed4b8f283c01eb2caf3, type: 3}
+  - {fileID: -329931134551185099, guid: d709d08aea9ed32448d47141574c7268, type: 3}
+  - {fileID: -8848489684368405380, guid: b1b2cdc9671642349948bfd5b26f9d78, type: 3}
+  - {fileID: 1297858917518652175, guid: 05f281323a3febc44bd53fdb5f41efc4, type: 3}
+  - {fileID: 1563489432628933408, guid: 324b957a80d7bac488c0eab81ee46ffd, type: 3}
+  - {fileID: -7556116610941419914, guid: 1b75b0cf922b86c4d9da297963282cff, type: 3}
+  - {fileID: 3194242746703395288, guid: ff2ec418762a5504492d49380f76b2ea, type: 3}
+  - {fileID: 2149808139680206558, guid: f1de3fe557438524ba547df3c5e59793, type: 3}
   reelTransforms:
   - {fileID: 682958188}
   - {fileID: 501705546}
@@ -88213,7 +88442,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 9500.00
+  m_text: $10.00
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 60c29060245b74121aab8f8ceed0cc87, type: 2}
   m_sharedMaterial: {fileID: 8214354210935193778, guid: 60c29060245b74121aab8f8ceed0cc87, type: 2}
@@ -94413,7 +94642,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 9500.00
+  m_text: $10.00
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 60c29060245b74121aab8f8ceed0cc87, type: 2}
   m_sharedMaterial: {fileID: 8214354210935193778, guid: 60c29060245b74121aab8f8ceed0cc87, type: 2}
@@ -95927,6 +96156,10 @@ PrefabInstance:
     - target: {fileID: 3187783797947843087, guid: 60922c92a554c42e8a1c068878673bb9, type: 3}
       propertyPath: m_Name
       value: WinBox (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3187783797947843087, guid: 60922c92a554c42e8a1c068878673bb9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -98199,6 +98432,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: WinBox (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 3187783797947843087, guid: 60922c92a554c42e8a1c068878673bb9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -98915,11 +99152,11 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '5 X 75
+  m_text: '5     90
 
-    4 X 15
+    4     45
 
-    3 X 3'
+    3     6'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: fb6d752bd43c84992a096422e9f16188, type: 2}
   m_sharedMaterial: {fileID: -8470351346922736951, guid: fb6d752bd43c84992a096422e9f16188, type: 2}
@@ -101094,7 +101331,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 9500.00
+  m_text: $2,000.00
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 60c29060245b74121aab8f8ceed0cc87, type: 2}
   m_sharedMaterial: {fileID: 8214354210935193778, guid: 60c29060245b74121aab8f8ceed0cc87, type: 2}
@@ -106996,7 +107233,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2077860159
 RectTransform:
   m_ObjectHideFlags: 0
@@ -107014,7 +107251,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -474.9101, y: -88.611}
+  m_AnchoredPosition: {x: -474.9101, y: -56.611}
   m_SizeDelta: {x: 225, y: 225}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2077860160
@@ -107224,7 +107461,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 25.00
+  m_text: 0.30
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ce1a6a2787e954e95868ded5474408f3, type: 2}
   m_sharedMaterial: {fileID: 8214354210935193778, guid: ce1a6a2787e954e95868ded5474408f3, type: 2}
@@ -108016,7 +108253,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2103801737
 RectTransform:
   m_ObjectHideFlags: 0
@@ -108033,7 +108270,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.08700085, y: -90.15101}
+  m_AnchoredPosition: {x: 0.08700085, y: -58.15101}
   m_SizeDelta: {x: 700, y: 300}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2103801738
@@ -108359,7 +108596,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 9500.00
+  m_text: $50.00
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 60c29060245b74121aab8f8ceed0cc87, type: 2}
   m_sharedMaterial: {fileID: 8214354210935193778, guid: 60c29060245b74121aab8f8ceed0cc87, type: 2}
@@ -109617,6 +109854,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: WinBox
       objectReference: {fileID: 0}
+    - target: {fileID: 3187783797947843087, guid: 60922c92a554c42e8a1c068878673bb9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -110557,7 +110798,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3187783797947843087, guid: 60922c92a554c42e8a1c068878673bb9, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

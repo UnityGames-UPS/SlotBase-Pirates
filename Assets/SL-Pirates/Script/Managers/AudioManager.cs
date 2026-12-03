@@ -45,7 +45,6 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip clipPopupOpenClose;
     [SerializeField] private AudioClip clipAutoplayPanelOpen;
     [SerializeField] private AudioClip clipFeatureOpenLoop;
-    [SerializeField] private AudioClip clipFreeSpinBg;
     [SerializeField] private AudioClip clipWheelSegmentTick;
     [SerializeField] private AudioClip clipWinLinePhase1Start;
     [SerializeField] private AudioClip clipReelStop;
@@ -262,12 +261,6 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    // 11. FreeSpin BG (loop while free spin)
-    internal void PlayFreeSpinBg()
-    {
-        if (clipFreeSpinBg == null) return;
-        PlayLoop(bgMusicSource, clipFreeSpinBg);
-    }
 
     // 12. Bonus Wheel Spin Segment Tick
     internal void PlayWheelSegmentTick()

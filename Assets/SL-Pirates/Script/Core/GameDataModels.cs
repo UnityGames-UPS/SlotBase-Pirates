@@ -51,27 +51,9 @@ public class ServerGameData
 [Serializable]
 public class ServerFeatures
 {
-    public FreeGamesFeature freeGames;
     public int betMultiplier;
     public int maxWinMultiplier;
     public int minWinMultiplier;
-}
-
-[Serializable]
-public class FreeGamesFeature
-{
-    public bool enabled;
-    public double payMultiplier;
-    public int maxTotalFreeGames;
-}
-
-[Serializable]
-public class ExtraSpinsData
-{
-    [JsonProperty("2")] public int _2; // Keep for safety/compatibility with UI
-    [JsonProperty("3")] public int _3;
-    [JsonProperty("4")] public int _4;
-    [JsonProperty("5")] public int _5;
 }
 
 [Serializable]
@@ -139,7 +121,6 @@ public class ServerPayload
     public double grandTotalWin;
     public double netReturnRatio;
     public List<ServerWaysWin> waysWins;
-    public ServerFreeGamesResult freeGames;
 }
 
 [Serializable]
@@ -161,15 +142,6 @@ public class ServerPosition
 {
     public int row;
     public int col;
-}
-
-[Serializable]
-public class ServerFreeGamesResult
-{
-    public bool triggered;
-    public int totalAwarded;
-    public int played;
-    public double totalFreeGamesWin;
 }
 
 // ============================================================================
@@ -429,8 +401,6 @@ public class GameConfig
     public double creditDivisor = 30;  // TODO PIRATES: remove creditDivisor after 4.5
     public int maxWinMultiplier = 10000;
     public int minWinMultiplier = 10;
-    public int initialFreeSpins = 12;
-    public ExtraSpinsData extraSpinsData; // Keep to avoid compilation error in UI
 
     // Pirates features
     public PiratesFeatures piratesFeatures;
@@ -467,17 +437,9 @@ public class SpinResult
     public double grandTotalWin;
     public List<WinLine> winLines;
     public PlayerData playerData;
-    public FreeSpinData freeSpinData;
     public ScatterData scatterData;
     public OverlayScatterData overlayScatterData; // Keep for safety/UI compilation
     public Dictionary<string, int> stickyWilds;  // Keep for safety/UI compilation
-
-    // Server-authoritative free spin state
-    public int serverSpinsRemaining;
-    public int serverSpinsUsed;
-    public int serverTotalSpins;
-    public double serverTotalRoundWin;
-    public bool isRoundOver;
     
     // Pirates feature data
     public List<WildDetail> wildDetails;
@@ -499,15 +461,6 @@ public class WinLine
 }
 
 [Serializable]
-public class FreeSpinData
-{
-    public bool isTriggered;
-    public int spinsAwarded;
-    public int remainingSpins;
-    public bool isBought;
-}
-
-[Serializable]
 public class ScatterData
 {
     public bool isTriggered;
@@ -520,7 +473,6 @@ public class OverlayScatterData
 {
     public bool isTriggered;
     public int count;
-    public int extraSpins;
     public List<List<int>> positions;
 }
 
@@ -546,8 +498,7 @@ public enum GameState
     Idle,
     Spinning,
     Stopping,
-    ShowingWin,
-    FreeSpinMode
+    ShowingWin
 }
 
 public enum SpinSpeed
@@ -560,9 +511,7 @@ public enum SpinSpeed
 public enum WinPopupType
 {
     RegularWin,         // Normal credit win (multiplier < 500x)
-    BigWin,             // Big win (multiplier >= 500x)
-    FreeSpinTrigger,    // Free spins awarded from wheel
-    FreeSpinComplete    // All free spins completed
+    BigWin              // Big win (multiplier >= 500x)
 }
 
 #endregion
@@ -668,11 +617,6 @@ public static class InitDataConverter
             config.betMultiplier = serverData.features.betMultiplier > 0 ? serverData.features.betMultiplier : 1;
             config.maxWinMultiplier = serverData.features.maxWinMultiplier;
             config.minWinMultiplier = serverData.features.minWinMultiplier;
-
-            if (serverData.features.freeGames != null)
-            {
-                config.initialFreeSpins = serverData.features.freeGames.maxTotalFreeGames;
-            }
         }
 
         return config;
@@ -696,26 +640,6 @@ public static class InitDataConverter
         double totalPay = (gameConfig != null && gameConfig.paylineCount > 0) ? betAmount * gameConfig.paylineCount : betAmount * 30;
         double newBalance = serverResponse.player?.balance ?? CalculateNewBalance(currentBalance, totalPay, winAmountVal);
 
-        int spinsRemaining = 0;
-        int spinsUsed = 0;
-        int totalSpins = 0;
-        double totalRoundWin = 0;
-        bool isRoundOver = false;
-
-        if (serverResponse.payload.freeGames != null)
-        {
-            spinsRemaining = serverResponse.payload.freeGames.totalAwarded - serverResponse.payload.freeGames.played;
-            spinsUsed = serverResponse.payload.freeGames.played;
-            totalSpins = serverResponse.payload.freeGames.totalAwarded;
-            totalRoundWin = serverResponse.payload.freeGames.totalFreeGamesWin;
-            isRoundOver = serverResponse.payload.freeGames.played >= serverResponse.payload.freeGames.totalAwarded && serverResponse.payload.freeGames.totalAwarded > 0;
-        }
-        else
-        {
-            isRoundOver = serverResponse.payload.isRoundOver;
-            totalRoundWin = serverResponse.payload.totalRoundWin;
-        }
-
         double grandTotalWinVal = serverResponse.payload.grandTotalWin > 0 
             ? serverResponse.payload.grandTotalWin 
             : winAmountVal;
@@ -733,16 +657,6 @@ public static class InitDataConverter
                 currentBetIndex = 0
             },
 
-            freeSpinData = (serverResponse.payload.freeGames != null && serverResponse.payload.freeGames.triggered)
-                ? new FreeSpinData
-                {
-                    isTriggered = true,
-                    spinsAwarded = serverResponse.payload.freeGames.totalAwarded,
-                    remainingSpins = serverResponse.payload.freeGames.totalAwarded - serverResponse.payload.freeGames.played,
-                    isBought = false
-                }
-                : null,
-
             scatterData = serverResponse.payload.scatterTriggered
                 ? new ScatterData
                 {
@@ -753,13 +667,7 @@ public static class InitDataConverter
                 : null,
 
             overlayScatterData = null,
-            stickyWilds = null,
-
-            serverSpinsRemaining = spinsRemaining,
-            serverSpinsUsed = spinsUsed,
-            serverTotalSpins = totalSpins,
-            serverTotalRoundWin = totalRoundWin,
-            isRoundOver = isRoundOver
+            stickyWilds = null
         };
 
         return result;
@@ -831,8 +739,7 @@ public static class InitDataConverter
             {
                 balance = newBalance,
                 currentBetIndex = 0
-            },
-            isRoundOver = true
+            }
         };
     }
 

@@ -28,8 +28,14 @@ public class SlotView : MonoBehaviour
     private Sprite[] symbolSprites;
 
     [Header("Win Animation Sprite Arrays")]
-    [Tooltip("Animation sprite arrays for symbols. USpin = ID 11")]
-    [SerializeField] private List<Sprite> animSpritesUSpin;           // ID: 11
+    [Tooltip("Animation sprite arrays for symbols by ID.")]
+    [SerializeField] private List<Sprite> animSpritesAnchor;          // ID: 0 (Ship_Anchor)
+    [SerializeField] private List<Sprite> animSpritesHat;             // ID: 2 (Snake)
+    [SerializeField] private List<Sprite> animSpritesBomb;            // ID: 4 (Bomb)
+    [SerializeField] private List<Sprite> animSpritesWild;            // ID: 9 (Wild)
+    [SerializeField] private List<Sprite> animSpritesTemple;          // ID: 10 (Temple_Riches)
+    [SerializeField] private List<Sprite> animSpritesUSpin;           // ID: 11 (Scatter_Wheel_Icon_Animation)
+    [SerializeField] private List<Sprite> animSpritesUltra;           // ID: 12 (Ultra_Wheel_Icon_Animation)
 
     // Internal array of animation sprite lists
     private List<Sprite>[] animationSpriteArrays;
@@ -230,8 +236,13 @@ public class SlotView : MonoBehaviour
 
         // Build the animation sprite arrays
         animationSpriteArrays = new List<Sprite>[13];
-        // Only USpin has an animation in this game
+        animationSpriteArrays[0] = animSpritesAnchor;
+        animationSpriteArrays[2] = animSpritesHat;
+        animationSpriteArrays[4] = animSpritesBomb;
+        animationSpriteArrays[9] = animSpritesWild;
+        animationSpriteArrays[10] = animSpritesTemple;
         animationSpriteArrays[11] = animSpritesUSpin;
+        animationSpriteArrays[12] = animSpritesUltra;
     }
 
     private void InitializeReels()
@@ -373,6 +384,7 @@ public class SlotView : MonoBehaviour
 
         isSpinning = true;
         KillAllTweens();
+        RestoreAllSymbolColors();
 
         DisableAllOverlays();
 
@@ -830,15 +842,11 @@ public class SlotView : MonoBehaviour
         HideAllWinLineTexts();
         HidePhase1TotalWinText();
 
-        // Invoke onComplete immediately after Phase 1 so game logic (Free Spins / Autoplay / Win complete) can proceed
+        // Invoke onComplete immediately after Phase 1 so game logic (Autoplay / Win complete) can proceed
         onComplete?.Invoke();
 
-        // Skip Phase 2 if in Free Spins, Autoplay, or if a Special Feature (Scatter trigger) was triggered
-        bool hasSpecialFeature = (gameManager != null && gameManager.lastResult != null && (
-            (gameManager.lastResult.freeSpinData != null && gameManager.lastResult.freeSpinData.isTriggered)
-        ));
-
-        bool skipPhase2 = (gameManager != null && (gameManager.isInFreeSpins || gameManager.isAutoPlaying)) || hasSpecialFeature;
+        // Skip Phase 2 if in Autoplay
+        bool skipPhase2 = (gameManager != null && gameManager.isAutoPlaying);
         if (skipPhase2)
         {
             yield break;
@@ -876,7 +884,9 @@ public class SlotView : MonoBehaviour
         if (flatPositions == null) yield break;
 
         int rowLimit = (gameManager != null && gameManager.gameConfig != null) ? gameManager.gameConfig.rowCount : 3;
-        int loopCountTarget = (gameManager != null && (gameManager.isInFreeSpins || gameManager.isAutoPlaying)) ? 1 : winSymbolLoopCount;
+        int loopCountTarget = (gameManager != null && gameManager.isAutoPlaying) ? 1 : winSymbolLoopCount;
+
+        DimNonWinningSymbols(flatPositions);
 
         List<ImageAnimation> activeAnims = new List<ImageAnimation>();
         int completedCount = 0;
@@ -901,18 +911,31 @@ public class SlotView : MonoBehaviour
             Image symbolImage = reel.images[imageIndex];
             if (symbolImage == null) continue;
 
-            var animGO = WinBox(winAnimationColumns, col, row);
-            if (animGO == null) continue;
-
-            ImageAnimation imageAnim = animGO.GetComponent<ImageAnimation>();
-            if (imageAnim == null) continue;
-
             if (col >= currentDisplayMatrix.Count || row >= currentDisplayMatrix[col].Count) continue;
             int symbolId = currentDisplayMatrix[col][row];
-            if (symbolId < 0 || symbolId >= animationSpriteArrays.Length) continue;
+            List<Sprite> animSprites = (symbolId >= 0 && symbolId < animationSpriteArrays.Length)
+                ? animationSpriteArrays[symbolId]
+                : null;
 
-            List<Sprite> animSprites = animationSpriteArrays[symbolId];
-            if (animSprites == null || animSprites.Count == 0) continue;
+            if (animSprites == null || animSprites.Count == 0)
+            {
+                PlayFallbackWinAnim(symbolImage);
+                continue;
+            }
+
+            var animGO = WinBox(winAnimationColumns, col, row);
+            if (animGO == null)
+            {
+                PlayFallbackWinAnim(symbolImage);
+                continue;
+            }
+
+            ImageAnimation imageAnim = animGO.GetComponent<ImageAnimation>();
+            if (imageAnim == null)
+            {
+                PlayFallbackWinAnim(symbolImage);
+                continue;
+            }
 
             imageAnim.textureArray = animSprites;
             imageAnim.doLoopAnimation = true;
@@ -1203,7 +1226,7 @@ public class SlotView : MonoBehaviour
             imageAnim.StartAnimation();
         });
 
-        int loopCount = (gameManager != null && (gameManager.isInFreeSpins || gameManager.isAutoPlaying)) ? 1 : winSymbolLoopCount;
+        int loopCount = (gameManager != null && gameManager.isAutoPlaying) ? 1 : winSymbolLoopCount;
         seq.AppendInterval(winSymbolLoopDuration * loopCount);
 
         seq.AppendCallback(() => {
@@ -1280,21 +1303,87 @@ public class SlotView : MonoBehaviour
         HideAllWinLineTexts();
         HidePhase1TotalWinText();
 
-        // Restore all symbol image alphas to full opacity
+        // Restore all symbol image colors, scales, and opacities
+        RestoreAllSymbolColors(killTweens: true);
+    }
+
+    private void PlayFallbackWinAnim(Image symbolImage)
+    {
+        if (symbolImage == null) return;
+        symbolImage.DOKill();
+        symbolImage.transform.localScale = Vector3.one;
+        Tween pulse = symbolImage.transform
+            .DOScale(1.12f, 0.25f)
+            .SetEase(Ease.InOutSine)
+            .SetLoops(-1, LoopType.Yoyo);
+        winTweens.Add(pulse);
+    }
+
+    private void DimNonWinningSymbols(IEnumerable<int> flatPositions)
+    {
+        if (reelImagesList == null) return;
+
+        int rowLimit = (gameManager != null && gameManager.gameConfig != null) ? gameManager.gameConfig.rowCount : 3;
+        HashSet<int> winningCells = new HashSet<int>();
+        if (flatPositions != null)
+        {
+            foreach (int flatIndex in flatPositions)
+            {
+                winningCells.Add(flatIndex);
+            }
+        }
+
+        // Scatter (ID 11) cells from a scatterBonus count as winning (don't dim them)
+        if (gameManager != null && gameManager.lastResult != null &&
+            gameManager.lastResult.scatterBonus != null &&
+            gameManager.lastResult.scatterBonus.isTriggered &&
+            gameManager.lastResult.scatterBonus.triggerPositions != null)
+        {
+            foreach (var pos in gameManager.lastResult.scatterBonus.triggerPositions)
+            {
+                if (pos != null)
+                {
+                    winningCells.Add(pos.row * 5 + pos.col);
+                }
+            }
+        }
+
+        Color dimColor = new Color(0.45f, 0.45f, 0.45f, 1f);
+        for (int col = 0; col < 5 && col < reelImagesList.Count; col++)
+        {
+            var reel = reelImagesList[col];
+            if (reel.images == null || reel.images.Count != 7) continue;
+
+            for (int row = 0; row < rowLimit; row++)
+            {
+                int imageIndex = 2 + row;
+                if (imageIndex >= reel.images.Count) continue;
+
+                Image symbolImage = reel.images[imageIndex];
+                if (symbolImage == null) continue;
+
+                bool isWinning = winningCells.Contains(row * 5 + col);
+                symbolImage.color = isWinning ? Color.white : dimColor;
+            }
+        }
+    }
+
+    private void RestoreAllSymbolColors(bool killTweens = false)
+    {
+        if (reelImagesList == null) return;
+
         foreach (var reel in reelImagesList)
         {
-            if (reel.images != null)
+            if (reel.images == null) continue;
+            foreach (var image in reel.images)
             {
-                foreach (var image in reel.images)
+                if (image == null) continue;
+                if (killTweens)
                 {
-                    if (image != null)
-                    {
-                        image.DOKill();
-                        image.transform.localScale = Vector3.one;
-                        Color c = image.color;
-                        image.color = new Color(c.r, c.g, c.b, 1f);
-                    }
+                    image.DOKill();
+                    image.transform.localScale = Vector3.one;
                 }
+                image.color = Color.white;
             }
         }
     }
