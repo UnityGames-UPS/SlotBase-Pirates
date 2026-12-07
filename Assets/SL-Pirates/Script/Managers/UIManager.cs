@@ -250,11 +250,13 @@ public class UIManager : MonoBehaviour
     public bool IsSpecialWinActive => isSpecialWinActive;
     public System.Action OnSpecialWinComplete;
     public System.Action OnUltraStartPressed;
+    public System.Action OnUltraTakeClosingStarted;
 
     // Universal Win Popup state
     private System.Action universalWinPopupCallback;
     private Coroutine uwpAutoCloseCoroutine;
     private Tween uwpWinTween;
+    private bool isClosingUniversalWinPopup = false;
     [SerializeField] private float uwpAutoCloseDelay = 5f;
 
     private void Awake()
@@ -644,7 +646,7 @@ public class UIManager : MonoBehaviour
 
     internal void EnableControlsAfterWinAnimation()
     {
-        if (isSpecialWinActive) return;
+        if (isSpecialWinActive || (gameManager != null && gameManager.IsBonusActive)) return;
 
         if (gameManager.isAutoPlaying)
         {
@@ -666,7 +668,15 @@ public class UIManager : MonoBehaviour
     {
         if (isSpecialWinActive)
         {
-            OnUniversalWinTakeButtonClicked();
+            if (isClosingUniversalWinPopup) return;
+            if (currentSpinButtonState == SpinButtonState.Take || (uwpUltraRoot != null && uwpUltraRoot.activeSelf))
+            {
+                OnUniversalWinTakeButtonClicked();
+            }
+            else if (currentSpinButtonState == SpinButtonState.Start)
+            {
+                OnUltraStartPressed?.Invoke();
+            }
             return;
         }
 
@@ -683,6 +693,7 @@ public class UIManager : MonoBehaviour
         }
 
         if (currentSpinButtonState != SpinButtonState.Spin) return;
+        if (gameManager != null && gameManager.IsBonusActive) return;
 
         if (gameManager.isAutoPlaying)
         {
@@ -815,8 +826,13 @@ public class UIManager : MonoBehaviour
 
     private void UpdateBetButtonStates()
     {
-        SetButtonInteractable(betMinusButton, betMinusButtonPortrait, true);
-        SetButtonInteractable(betPlusButton, betPlusButtonPortrait, true);
+        bool canAdjustBet = gameManager != null &&
+                            gameManager.currentState == GameState.Idle &&
+                            !gameManager.isAutoPlaying &&
+                            !gameManager.IsBonusActive &&
+                            !isSpecialWinActive;
+        SetButtonInteractable(betMinusButton, betMinusButtonPortrait, canAdjustBet);
+        SetButtonInteractable(betPlusButton, betPlusButtonPortrait, canAdjustBet);
     }
 
     #endregion
@@ -825,7 +841,12 @@ public class UIManager : MonoBehaviour
 
     public void OnSpinButtonHeld()
     {
-        if (currentSpinButtonState == SpinButtonState.Spin && gameManager.currentState == GameState.Idle && !gameManager.isAutoPlaying)
+        if (currentSpinButtonState == SpinButtonState.Spin &&
+            gameManager != null &&
+            gameManager.currentState == GameState.Idle &&
+            !gameManager.isAutoPlaying &&
+            !gameManager.IsBonusActive &&
+            !isSpecialWinActive)
         {
             AudioManager.Instance?.PlayButton();
             OpenAutoPlayPanel();
@@ -834,6 +855,7 @@ public class UIManager : MonoBehaviour
 
     private void OpenAutoPlayPanel()
     {
+        if (isSpecialWinActive || (gameManager != null && gameManager.IsBonusActive)) return;
         AudioManager.Instance?.PlayAutoplayPanelOpen();
         if (isSettingsPanelOpen)
             CloseSettingsPanelImmediate();
@@ -883,6 +905,7 @@ public class UIManager : MonoBehaviour
     private void StartAutoplayWithRounds(int rounds)
     {
         CloseAutoPlayPanel();
+        if (isSpecialWinActive || (gameManager != null && gameManager.IsBonusActive)) return;
         gameManager.StartAutoPlay(rounds);
     }
 
@@ -1406,8 +1429,10 @@ public class UIManager : MonoBehaviour
         if (universalWinPopup == null) return;
 
         AudioManager.Instance?.PlayWinLinePhase1Start();
+        isClosingUniversalWinPopup = false;
         isSpecialWinActive = true;
         universalWinPopupCallback = onTakePressed;
+        if (universalWinPopupRect != null) universalWinPopupRect.anchoredPosition = Vector2.zero;
 
         if (uwpWinTween != null)
         {
@@ -1495,8 +1520,10 @@ public class UIManager : MonoBehaviour
         }
 
         AudioManager.Instance?.PlayWheelStopWin();
+        isClosingUniversalWinPopup = false;
         isSpecialWinActive = true;
         universalWinPopupCallback = onTakePressed;
+        if (universalWinPopupRect != null) universalWinPopupRect.anchoredPosition = Vector2.zero;
 
         if (uwpWinTween != null)
         {
@@ -1591,9 +1618,11 @@ public class UIManager : MonoBehaviour
         if (universalWinPopup == null) return;
 
         AudioManager.Instance?.PlayPressButtonPopup();
+        isClosingUniversalWinPopup = false;
         isSpecialWinActive = true;
         uwpRequireTakeOnly = true;
         universalWinPopupCallback = null;
+        if (universalWinPopupRect != null) universalWinPopupRect.anchoredPosition = Vector2.zero;
 
         if (uwpWinTween != null) { uwpWinTween.Kill(); uwpWinTween = null; }
         if (uwpAutoCloseCoroutine != null) { StopCoroutine(uwpAutoCloseCoroutine); uwpAutoCloseCoroutine = null; }
@@ -1681,9 +1710,11 @@ public class UIManager : MonoBehaviour
         }
 
         AudioManager.Instance?.PlayWheelStopWin();
+        isClosingUniversalWinPopup = false;
         isSpecialWinActive = true;
         uwpRequireTakeOnly = true;
         universalWinPopupCallback = onTakePressed;
+        if (universalWinPopupRect != null) universalWinPopupRect.anchoredPosition = Vector2.zero;
 
         if (uwpWinTween != null)
         {
@@ -1805,7 +1836,8 @@ public class UIManager : MonoBehaviour
 
     private void CloseUniversalWinPopup()
     {
-        if (universalWinPopup == null || !universalWinPopup.activeSelf) return;
+        if (universalWinPopup == null || !universalWinPopup.activeSelf || isClosingUniversalWinPopup) return;
+        isClosingUniversalWinPopup = true;
 
         AudioManager.Instance?.StopWheelStopWin();
 
@@ -1825,12 +1857,20 @@ public class UIManager : MonoBehaviour
         universalWinPopupCallback = null;
 
         SetButtonInteractable(uwpTakeButton, uwpTakeButtonPortrait, false);
+        SetButtonInteractable(spinButton, spinButtonPortrait, false);
+
+        bool isUltraSummary = (uwpUltraRoot != null && uwpUltraRoot.activeSelf);
+        if (isUltraSummary)
+        {
+            OnUltraTakeClosingStarted?.Invoke();
+            OnUltraTakeClosingStarted = null;
+        }
 
         if (universalWinPopupRect)
         {
             universalWinPopupRect.DOKill();
-            float closeDur = (uwpUltraRoot != null && uwpUltraRoot.activeSelf) ? 0.35f : 0.2f;
-            float endScale = (uwpUltraRoot != null && uwpUltraRoot.activeSelf) ? 0f : 0.8f;
+            float closeDur = isUltraSummary ? 0.35f : 0.2f;
+            float endScale = isUltraSummary ? 0.15f : 0.8f;
             if (uwpScatterBackdrop != null)
             {
                 uwpScatterBackdrop.DOKill();
@@ -1845,13 +1885,22 @@ public class UIManager : MonoBehaviour
             if (uwpUltraCanvasGroup != null)
             {
                 uwpUltraCanvasGroup.DOKill();
-                uwpUltraCanvasGroup.DOFade(0f, closeDur);
+                if (isUltraSummary)
+                    uwpUltraCanvasGroup.DOFade(0f, 0.15f).SetDelay(0.20f);
+                else
+                    uwpUltraCanvasGroup.DOFade(0f, closeDur);
             }
 
             Sequence closeSeq = DOTween.Sequence();
-            closeSeq.Append(universalWinPopupRect.DOScale(endScale, closeDur).SetEase(Ease.InQuad));
+            closeSeq.Append(universalWinPopupRect.DOScale(endScale, closeDur).SetEase(Ease.InCubic));
+            if (isUltraSummary)
+            {
+                closeSeq.Join(universalWinPopupRect.DOAnchorPos(new Vector2(0f, 90f), closeDur).SetEase(Ease.InCubic));
+            }
             closeSeq.OnComplete(() =>
             {
+                isClosingUniversalWinPopup = false;
+                universalWinPopupRect.anchoredPosition = Vector2.zero;
                 universalWinPopupRect.localScale = Vector3.one;
                 if (uwpScatterBackdrop != null) uwpScatterBackdrop.gameObject.SetActive(false);
                 if (uwpScatterCanvasGroup != null) uwpScatterCanvasGroup.alpha = 1f;
@@ -1883,6 +1932,7 @@ public class UIManager : MonoBehaviour
         }
         else
         {
+            isClosingUniversalWinPopup = false;
             if (uwpScatterFrameAnim != null) uwpScatterFrameAnim.StopAnimation();
             if (uwpScatterRoot != null) uwpScatterRoot.SetActive(false);
             if (uwpOldCnyObjects != null)
@@ -1899,6 +1949,56 @@ public class UIManager : MonoBehaviour
 
             callback?.Invoke();
         }
+    }
+
+    internal void ForceCloseBonusPopupsImmediate()
+    {
+        AudioManager.Instance?.StopPressButtonPopup();
+        AudioManager.Instance?.StopWheelStopWin();
+        uwpWinTween?.Kill();
+        uwpWinTween = null;
+        uwpPressPulseTween?.Kill();
+        uwpPressPulseTween = null;
+        if (uwpAutoCloseCoroutine != null)
+        {
+            StopCoroutine(uwpAutoCloseCoroutine);
+            uwpAutoCloseCoroutine = null;
+        }
+        if (universalWinPopupRect != null)
+        {
+            universalWinPopupRect.DOKill();
+            universalWinPopupRect.anchoredPosition = Vector2.zero;
+            universalWinPopupRect.localScale = Vector3.one;
+        }
+        if (uwpScatterBackdrop != null)
+        {
+            uwpScatterBackdrop.DOKill();
+            uwpScatterBackdrop.gameObject.SetActive(false);
+        }
+        if (uwpScatterCanvasGroup != null) { uwpScatterCanvasGroup.DOKill(); uwpScatterCanvasGroup.alpha = 1f; }
+        if (uwpUltraCanvasGroup != null) { uwpUltraCanvasGroup.DOKill(); uwpUltraCanvasGroup.alpha = 1f; }
+        if (uwpPressCanvasGroup != null) { uwpPressCanvasGroup.DOKill(); uwpPressCanvasGroup.alpha = 1f; }
+        if (uwpScatterFrameAnim != null) uwpScatterFrameAnim.StopAnimation();
+        if (uwpUltraFrameAnim != null) uwpUltraFrameAnim.StopAnimation();
+        if (uwpPressFrameAnim != null) uwpPressFrameAnim.StopAnimation();
+        if (uwpScatterRoot != null) uwpScatterRoot.SetActive(false);
+        if (uwpUltraRoot != null) uwpUltraRoot.SetActive(false);
+        if (uwpPressRoot != null) uwpPressRoot.SetActive(false);
+        if (uwpOldCnyObjects != null)
+        {
+            foreach (var go in uwpOldCnyObjects)
+            {
+                if (go != null) go.SetActive(true);
+            }
+        }
+        if (universalWinPopup != null) universalWinPopup.SetActive(false);
+        SetButtonActive(uwpTakeButton, uwpTakeButtonPortrait, false);
+        OnUltraStartPressed = null;
+        OnUltraTakeClosingStarted = null;
+        universalWinPopupCallback = null;
+        uwpRequireTakeOnly = false;
+        isClosingUniversalWinPopup = false;
+        isSpecialWinActive = false;
     }
 
     #endregion

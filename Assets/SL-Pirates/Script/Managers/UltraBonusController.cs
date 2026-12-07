@@ -47,6 +47,7 @@ public class UltraBonusController : MonoBehaviour
     private readonly List<Tween> activeTweens = new List<Tween>();
 
     public bool IsActive { get; private set; }
+    public bool IsWaitingForPlayerInput { get; private set; }
 
     public IEnumerator PlayUltraBonus(UltraWheelResult result, System.Action onComplete)
     {
@@ -134,6 +135,7 @@ public class UltraBonusController : MonoBehaviour
             uiManager.ShowUltraPressButtonPopup();
         }
 
+        IsWaitingForPlayerInput = true;
         while (!startPressed)
         {
             if (Input.GetKeyDown(KeyCode.Space))
@@ -142,6 +144,7 @@ public class UltraBonusController : MonoBehaviour
             }
             yield return null;
         }
+        IsWaitingForPlayerInput = false;
 
         if (uiManager != null)
         {
@@ -180,7 +183,7 @@ public class UltraBonusController : MonoBehaviour
 
     public void OnStartPressed()
     {
-        if (!IsActive) return;
+        if (!IsActive || startPressed) return;
         AudioManager.Instance?.PlayPrimaryActionButton();
         startPressed = true;
     }
@@ -272,11 +275,19 @@ public class UltraBonusController : MonoBehaviour
         bool takeClicked = false;
         if (uiManager != null)
         {
+            IsWaitingForPlayerInput = true;
+            uiManager.OnUltraTakeClosingStarted = () =>
+            {
+                if (wheelStageRoot != null) wheelStageRoot.SetActive(false);
+                if (ultraBonusRoot != null) ultraBonusRoot.SetActive(false);
+                if (slotObject != null) slotObject.SetActive(true);
+            };
             uiManager.ShowUltraTotalWinPopup(result.totalAward, () => { takeClicked = true; }, plateValues);
             while (!takeClicked)
             {
                 yield return null;
             }
+            IsWaitingForPlayerInput = false;
         }
 
         // Cleanup & return to base game
@@ -288,6 +299,7 @@ public class UltraBonusController : MonoBehaviour
         if (uiManager != null)
         {
             uiManager.OnUltraStartPressed = null;
+            uiManager.OnUltraTakeClosingStarted = null;
             if (gameManager != null && gameManager.lastResult != null)
             {
                 uiManager.UpdateWinDisplay(gameManager.lastResult.winAmount);
@@ -462,8 +474,27 @@ public class UltraBonusController : MonoBehaviour
         }
     }
 
+    public void ForceStop()
+    {
+        StopAllCoroutines();
+        CleanupAll();
+        if (ultraTransitionRoot != null) ultraTransitionRoot.SetActive(false);
+        if (bonusReelsRoot != null) bonusReelsRoot.SetActive(false);
+        if (wheelStageRoot != null) wheelStageRoot.SetActive(false);
+        if (ultraBonusRoot != null) ultraBonusRoot.SetActive(false);
+        if (slotObject != null) slotObject.SetActive(true);
+        if (uiManager != null)
+        {
+            uiManager.OnUltraStartPressed = null;
+            uiManager.OnUltraTakeClosingStarted = null;
+        }
+        IsWaitingForPlayerInput = false;
+        IsActive = false;
+    }
+
     private void CleanupAll()
     {
+        IsWaitingForPlayerInput = false;
         AudioManager.Instance?.StopUltraTransition();
         AudioManager.Instance?.StopPressButtonPopup();
         AudioManager.Instance?.StopUltraBonusReelsSpin();

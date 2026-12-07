@@ -355,6 +355,12 @@ public class AudioManager : MonoBehaviour
 
     internal void PlayWheelAppear() => PlayScatterLand();
 
+    internal void StopAllSfxLoops()
+    {
+        StopSource(sfxLoopSource);
+        StopSource(teaserLoopSource);
+    }
+
     private bool isForceMuted = false;
 
     internal void SetMuteAll(bool forceMute)

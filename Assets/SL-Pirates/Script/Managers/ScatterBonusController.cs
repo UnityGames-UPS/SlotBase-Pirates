@@ -40,23 +40,19 @@ public class ScatterBonusController : MonoBehaviour
             yield break;
         }
 
-        EnsureCellWheels();
-        IsActive = true;
-
-        var triggers = bonus.triggerPositions ?? new List<ServerPosition>();
-        var spins = bonus.wheelSpins ?? new List<ScatterWheelSpin>();
-        if (triggers.Count != spins.Count)
+        var triggers = bonus.triggerPositions;
+        var spins = bonus.wheelSpins;
+        if (triggers == null || spins == null || triggers.Count == 0 || spins.Count == 0 || triggers.Count != spins.Count)
         {
-            Debug.LogWarning($"[ScatterBonusController] triggerPositions count ({triggers.Count}) != wheelSpins count ({spins.Count}); using smaller count.");
-        }
-        int pairCount = Mathf.Min(triggers.Count, spins.Count);
-
-        if (pairCount <= 0)
-        {
+            Debug.LogWarning($"[SCATTER RAW] Inconsistent scatter data (triggers={triggers?.Count ?? 0}, spins={spins?.Count ?? 0}). Skipping Scatter wheels.");
             IsActive = false;
             onComplete?.Invoke();
             yield break;
         }
+        int pairCount = spins.Count;
+
+        EnsureCellWheels();
+        IsActive = true;
 
         // 1. Dim all non-scatter cells and hide scatter symbols/animations in scatter cells
         var scatterFlatPositions = new List<int>(pairCount);
@@ -101,11 +97,9 @@ public class ScatterBonusController : MonoBehaviour
             }
 
             cell.root.SetActive(true);
-            cell.root.transform.localScale = Vector3.zero;
-            float appearDelay = i * 0.1f;
+            cell.root.transform.localScale = Vector3.one * 0.8f;
             Sequence appearSeq = DOTween.Sequence();
-            appearSeq.SetDelay(appearDelay);
-            appearSeq.Append(cell.root.transform.DOScale(1.1f, 0.15f).SetEase(Ease.OutQuad));
+            appearSeq.Append(cell.root.transform.DOScale(1.08f, 0.15f).SetEase(Ease.OutQuad));
             appearSeq.Append(cell.root.transform.DOScale(1.0f, 0.10f).SetEase(Ease.InOutSine));
             activeTweens.Add(appearSeq);
 

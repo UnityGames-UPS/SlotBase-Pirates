@@ -217,20 +217,102 @@ public static class UltraResultParser
     public static UltraWheelResult Parse(object payloadUltraWheel)
     {
         if (payloadUltraWheel == null) return null;
+
+        string rawJson = null;
         try
         {
-            string rawJson = payloadUltraWheel is Newtonsoft.Json.Linq.JToken jt
-                ? jt.ToString(Newtonsoft.Json.Formatting.None)
-                : Newtonsoft.Json.JsonConvert.SerializeObject(payloadUltraWheel);
+            if (payloadUltraWheel is Newtonsoft.Json.Linq.JToken jt)
+            {
+                if (jt.Type == Newtonsoft.Json.Linq.JTokenType.Null) return null;
+                rawJson = jt.ToString(Newtonsoft.Json.Formatting.None);
+            }
+            else
+            {
+                rawJson = Newtonsoft.Json.JsonConvert.SerializeObject(payloadUltraWheel);
+                if (string.IsNullOrEmpty(rawJson) || rawJson == "null") return null;
+            }
+
+            var token = Newtonsoft.Json.Linq.JToken.Parse(rawJson);
+            if (!(token is Newtonsoft.Json.Linq.JObject obj) || obj["isTriggered"] == null)
+            {
+                UnityEngine.Debug.LogWarning($"[ULTRA RAW] {rawJson}");
+                return null;
+            }
+
             var parsed = Newtonsoft.Json.JsonConvert.DeserializeObject<UltraWheelResult>(rawJson);
-            if (parsed == null || !parsed.isTriggered) return null;
+            if (parsed == null)
+            {
+                UnityEngine.Debug.LogWarning($"[ULTRA RAW] {rawJson}");
+                return null;
+            }
+
+            if (!parsed.isTriggered) return null;
+
+            bool validReels = parsed.bonusReels != null && parsed.bonusReels.Count >= 3;
+            bool validSpins = parsed.wheelSpins != null && parsed.wheelSpins.Count > 0;
+            if (validSpins)
+            {
+                foreach (var spin in parsed.wheelSpins)
+                {
+                    if (spin == null || spin.wheelId < 1 || spin.wheelId > 3)
+                    {
+                        validSpins = false;
+                        break;
+                    }
+                }
+            }
+
+            if (!validReels || !validSpins)
+            {
+                UnityEngine.Debug.LogWarning($"[ULTRA RAW] {rawJson}");
+                return null;
+            }
+
             return parsed;
         }
-        catch (Exception e)
+        catch (Exception)
         {
-            UnityEngine.Debug.LogWarning($"[UltraResultParser] Failed to parse ultraWheel: {e.Message}");
+            UnityEngine.Debug.LogWarning($"[ULTRA RAW] {rawJson ?? payloadUltraWheel.ToString()}");
             return null;
         }
+    }
+
+    public static ScatterBonusResult ValidateScatter(ScatterBonusResult scatter)
+    {
+        if (scatter == null || !scatter.isTriggered) return scatter;
+
+        bool validPositions = scatter.triggerPositions != null && scatter.triggerPositions.Count > 0;
+        bool validSpins = scatter.wheelSpins != null && scatter.wheelSpins.Count > 0;
+        bool countsMatch = validPositions && validSpins && scatter.triggerPositions.Count == scatter.wheelSpins.Count;
+
+        if (countsMatch)
+        {
+            foreach (var p in scatter.triggerPositions)
+            {
+                if (p == null || p.col < 0 || p.col >= 5 || p.row < 0 || p.row >= 3)
+                {
+                    countsMatch = false;
+                    break;
+                }
+            }
+            foreach (var s in scatter.wheelSpins)
+            {
+                if (s == null)
+                {
+                    countsMatch = false;
+                    break;
+                }
+            }
+        }
+
+        if (!countsMatch)
+        {
+            string rawJson = Newtonsoft.Json.JsonConvert.SerializeObject(scatter);
+            UnityEngine.Debug.LogWarning($"[SCATTER RAW] {rawJson}");
+            return null;
+        }
+
+        return scatter;
     }
 }
 
@@ -593,7 +675,7 @@ public static class InitDataConverter
             grandTotalWin = grandTotalWinVal,
             winLines = winLines,
             wildDetails = allWilds,
-            scatterBonus = payload.scatterBonus,
+            scatterBonus = UltraResultParser.ValidateScatter(payload.scatterBonus),
             ultraWheel = UltraResultParser.Parse(payload.ultraWheel),
             playerData = new PlayerData
             {

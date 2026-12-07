@@ -191,6 +191,11 @@ public class OrientationChange : MonoBehaviour
 #if UNITY_EDITOR
         if (Input.GetKeyDown(KeyCode.Space))
         {
+            var gm = FindFirstObjectByType<GameManager>();
+            if (gm != null && (gm.IsSpinning() || gm.IsBonusActive))
+            {
+                return;
+            }
             int w = lastHeight > 0 ? lastHeight : Screen.height;
             int h = lastWidth > 0 ? lastWidth : Screen.width;
             SwitchDisplay(w + "," + h);

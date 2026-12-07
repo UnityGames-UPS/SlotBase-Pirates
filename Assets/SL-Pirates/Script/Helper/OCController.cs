@@ -229,11 +229,11 @@ public class OCController : MonoBehaviour
         }
         if (bonusViewportRect != null)
         {
-            bonusViewportRect.sizeDelta = isMobilePortrait ? new Vector2(1560f, 845f) : new Vector2(1920f, 845f);
+            bonusViewportRect.sizeDelta = isMobilePortrait ? new Vector2(1560f, 1080f) : new Vector2(1920f, 1080f);
         }
         if (bonusWoodFrameRect != null)
         {
-            bonusWoodFrameRect.localScale = isMobilePortrait ? new Vector3(1.0f, 1.16f, 1f) : new Vector3(1.16f, 1.16f, 1f);
+            bonusWoodFrameRect.localScale = isMobilePortrait ? new Vector3(0.85f, 0.91f, 1f) : new Vector3(0.91f, 0.91f, 1f);
         }
         if (winPanelRect != null)
         {

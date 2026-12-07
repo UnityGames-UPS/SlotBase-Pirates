@@ -35,7 +35,16 @@ public class GameManager : MonoBehaviour
     internal bool initializationFailed;
 
     private Coroutine spinCoroutine;
+    private Coroutine bonusWatchdogCoroutine;
+    private Coroutine activeBonusCoroutine;
+    private bool isBonusFlowRunning;
     private bool stopRequested;
+
+    internal bool IsBonusActive =>
+        isBonusFlowRunning ||
+        (scatterBonusController != null && scatterBonusController.IsActive) ||
+        (ultraBonusController != null && ultraBonusController.IsActive) ||
+        (uiManager != null && uiManager.IsSpecialWinActive);
 #if UNITY_EDITOR
     private double? debugPreserveBalance;
 #endif
@@ -74,7 +83,7 @@ public class GameManager : MonoBehaviour
 
     internal void IncreaseBet()
     {
-        if (currentState != GameState.Idle || isAutoPlaying) return;
+        if (currentState != GameState.Idle || isAutoPlaying || IsBonusActive) return;
         if (gameConfig == null || gameConfig.availableBets == null || gameConfig.availableBets.Count == 0) return;
 
         int maxIndex = gameConfig.availableBets.Count - 1;
@@ -98,7 +107,7 @@ public class GameManager : MonoBehaviour
 
     internal void DecreaseBet()
     {
-        if (currentState != GameState.Idle || isAutoPlaying) return;
+        if (currentState != GameState.Idle || isAutoPlaying || IsBonusActive) return;
         if (gameConfig == null || gameConfig.availableBets == null || gameConfig.availableBets.Count == 0) return;
 
         int maxIndex = gameConfig.availableBets.Count - 1;
@@ -139,7 +148,7 @@ public class GameManager : MonoBehaviour
     
     internal void RequestSpin()
     {
-        if (currentState != GameState.Idle) return;
+        if (currentState != GameState.Idle || IsBonusActive) return;
         if (!socketManager.isConnected) return;
 
         double totalPay = GetTotalPay();
@@ -262,11 +271,19 @@ public class GameManager : MonoBehaviour
             };
         }
 
+        bool triggersBonus = WillResultTriggerBonus(lastResult);
         if (lastResult != null && lastResult.winAmount > 0 && lastResult.winLines != null && lastResult.winLines.Count > 0)
         {
             uiManager.OnSpinStopping(lastResult);
-            uiManager.EnableControlsAfterWinAnimation();
             uiManager.OnSpinCompleted(lastResult, includeDeferredFeatures: false);
+            if (triggersBonus)
+            {
+                uiManager.DisableControlsDuringWinAnimation();
+            }
+            else
+            {
+                uiManager.EnableControlsAfterWinAnimation();
+            }
             currentState = GameState.Idle;
             slotView.ShowWinLineAnimation(lastResult.winLines, OnWinAnimationComplete);
         }
@@ -278,41 +295,123 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    private static bool WillResultTriggerBonus(SpinResult res)
+    {
+        if (res == null) return false;
+        bool hasScatter = res.scatterBonus != null && res.scatterBonus.isTriggered;
+        bool hasUltra = res.ultraWheel != null && res.ultraWheel.isTriggered;
+        return hasScatter || hasUltra;
+    }
+
     private void OnWinAnimationComplete()
     {
         bool hasScatter = lastResult != null && lastResult.scatterBonus != null && lastResult.scatterBonus.isTriggered && scatterBonusController != null;
         bool hasUltra = lastResult != null && lastResult.ultraWheel != null && lastResult.ultraWheel.isTriggered && ultraBonusController != null;
 
+        if (hasScatter || hasUltra)
+        {
+            isBonusFlowRunning = true;
+            uiManager?.DisableControlsDuringWinAnimation();
+            StartBonusWatchdog();
+        }
+
         if (hasScatter && hasUltra)
         {
             var ultraData = lastResult.ultraWheel;
-            StartCoroutine(scatterBonusController.PlayScatterBonus(lastResult.scatterBonus, () =>
+            activeBonusCoroutine = StartCoroutine(scatterBonusController.PlayScatterBonus(lastResult.scatterBonus, () =>
             {
-                StartCoroutine(ultraBonusController.PlayUltraBonus(ultraData, () =>
+                activeBonusCoroutine = StartCoroutine(ultraBonusController.PlayUltraBonus(ultraData, () =>
                 {
-                    StartCoroutine(ProcessSpecialFeaturesAfterWin());
+                    FinishBonusAndProceed();
                 }));
             }));
             return;
         }
         if (hasScatter)
         {
-            StartCoroutine(scatterBonusController.PlayScatterBonus(lastResult.scatterBonus, () =>
+            activeBonusCoroutine = StartCoroutine(scatterBonusController.PlayScatterBonus(lastResult.scatterBonus, () =>
             {
-                StartCoroutine(ProcessSpecialFeaturesAfterWin());
+                FinishBonusAndProceed();
             }));
             return;
         }
         if (hasUltra)
         {
-            StartCoroutine(ultraBonusController.PlayUltraBonus(lastResult.ultraWheel, () =>
+            activeBonusCoroutine = StartCoroutine(ultraBonusController.PlayUltraBonus(lastResult.ultraWheel, () =>
             {
-                StartCoroutine(ProcessSpecialFeaturesAfterWin());
+                FinishBonusAndProceed();
             }));
             return;
         }
 
         StartCoroutine(ProcessSpecialFeaturesAfterWin());
+    }
+
+    private void FinishBonusAndProceed()
+    {
+        StopBonusWatchdog();
+        isBonusFlowRunning = false;
+        activeBonusCoroutine = null;
+        StartCoroutine(ProcessSpecialFeaturesAfterWin());
+    }
+
+    private void StartBonusWatchdog()
+    {
+        StopBonusWatchdog();
+        bonusWatchdogCoroutine = StartCoroutine(BonusWatchdogRoutine(30f));
+    }
+
+    private void StopBonusWatchdog()
+    {
+        if (bonusWatchdogCoroutine != null)
+        {
+            StopCoroutine(bonusWatchdogCoroutine);
+            bonusWatchdogCoroutine = null;
+        }
+    }
+
+    private IEnumerator BonusWatchdogRoutine(float timeoutSeconds)
+    {
+        float elapsed = 0f;
+        while (elapsed < timeoutSeconds)
+        {
+            bool waitingForPlayer = ultraBonusController != null && ultraBonusController.IsWaitingForPlayerInput;
+            if (!waitingForPlayer)
+            {
+                elapsed += Time.deltaTime;
+            }
+            yield return null;
+        }
+
+        Debug.LogError("[BonusWatchdog] Bonus sequence did not finish within 30s — closing bonus UI and crediting round.");
+        bonusWatchdogCoroutine = null;
+        ForceRecoverFromBonus();
+    }
+
+    private void ForceRecoverFromBonus()
+    {
+        if (activeBonusCoroutine != null)
+        {
+            StopCoroutine(activeBonusCoroutine);
+            activeBonusCoroutine = null;
+        }
+
+        scatterBonusController?.ForceStop();
+        ultraBonusController?.ForceStop();
+        uiManager?.ForceCloseBonusPopupsImmediate();
+        slotView?.RestoreAllSymbolColors(killTweens: true);
+        AudioManager.Instance?.StopAllSfxLoops();
+        isBonusFlowRunning = false;
+
+        if (lastResult != null)
+        {
+            ProcessSpinResult();
+        }
+        else
+        {
+            currentState = GameState.Idle;
+            uiManager?.EnableControlsAfterWinAnimation();
+        }
     }
 
     private IEnumerator ProcessSpecialFeaturesAfterWin()
@@ -442,7 +541,7 @@ public class GameManager : MonoBehaviour
 
     internal void StartAutoPlay(int rounds)
     {
-        if (currentState != GameState.Idle) return;
+        if (currentState != GameState.Idle || IsBonusActive) return;
 
         // Check balance BEFORE locking any UI — if insufficient, show popup and bail.
         double totalPay = GetTotalPay();
@@ -479,6 +578,18 @@ public class GameManager : MonoBehaviour
             StopCoroutine(spinCoroutine);
             spinCoroutine = null;
         }
+
+        StopBonusWatchdog();
+        if (activeBonusCoroutine != null)
+        {
+            StopCoroutine(activeBonusCoroutine);
+            activeBonusCoroutine = null;
+        }
+        isBonusFlowRunning = false;
+        scatterBonusController?.ForceStop();
+        ultraBonusController?.ForceStop();
+        uiManager?.ForceCloseBonusPopupsImmediate();
+        AudioManager.Instance?.StopAllSfxLoops();
 
         if (isAutoPlaying)
         {
@@ -675,6 +786,46 @@ public class GameManager : MonoBehaviour
             },
             ""grandTotalWin"": 5.16,
             ""netReturnRatio"": 17.2,
+            ""activeLines"": 30
+          }
+        }";
+        RunDebugSpinResult(json);
+    }
+
+    [ContextMenu("Debug: Broken Ultra")]
+    private void DebugBrokenUltra()
+    {
+        string json = @"{
+          ""success"": true,
+          ""matrix"": [
+            [""0"",""0"",""0"",""12"",""5""],
+            [""4"",""6"",""7"",""8"",""1""],
+            [""2"",""3"",""5"",""6"",""7""]
+          ],
+          ""payload"": {
+            ""betAmountPerLine"": 0.01,
+            ""totalBetAmount"": 0.3,
+            ""winAmount"": 0.30,
+            ""linesWinAmount"": 0.30,
+            ""lineWins"": [
+              {
+                ""lineIndex"": 0,
+                ""positions"": [{""position"":[1,0]},{""position"":[1,1]},{""position"":[1,2]}],
+                ""payout"": 0.30,
+                ""basePayout"": 0.30,
+                ""winningSymbolId"": 0,
+                ""symbolName"": ""Anchor"",
+                ""matchCount"": 3,
+                ""wildMultiplier"": 1,
+                ""templeRichesMultiplier"": 1,
+                ""wildsUsed"": 0,
+                ""wildDetails"": []
+              }
+            ],
+            ""scatterBonus"": null,
+            ""ultraWheel"": { ""foo"": 1 },
+            ""grandTotalWin"": 0.30,
+            ""netReturnRatio"": 1.0,
             ""activeLines"": 30
           }
         }";
