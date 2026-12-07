@@ -59062,13 +59062,8 @@ MonoBehaviour:
   - {fileID: 8908847687965384313, guid: 2ca7f4c045a5d454db7293a69f66e2c2, type: 3}
   - {fileID: -4399702160298321995, guid: d36bda1d8b94dcf4ea6f7f5f6e42c0af, type: 3}
   - {fileID: -1170893301313205493, guid: 207117820623d5b43b73c173ba1f2052, type: 3}
-  uwpOldCnyObjects:
-  - {fileID: 1264988581}
-  - {fileID: 1831002333}
-  - {fileID: 1895446029}
   uwpUltraRoot: {fileID: 847127787}
   uwpUltraCanvasGroup: {fileID: 847127788}
-  uwpUltraTitleRect: {fileID: 857132638}
   uwpUltraFrameAnim: {fileID: 1617544556}
   uwpUltraAmountText: {fileID: 2015772738}
   uwpUltraWheelPlateTexts:
@@ -59082,7 +59077,6 @@ MonoBehaviour:
   spinButton: {fileID: 173060499}
   stopButton: {fileID: 344352412}
   spinOverlayText: {fileID: 527724893}
-  blankButtonSprite: {fileID: 0}
   spinPressedSprite: {fileID: -4360218772831896567, guid: 779ef11d65822485a8f1c51b9daafa10, type: 3}
   spinDisabledSprite: {fileID: -6956162973071420567, guid: 779ef11d65822485a8f1c51b9daafa10, type: 3}
   stopNormalSprite: {fileID: 2919230637174770617, guid: 779ef11d65822485a8f1c51b9daafa10, type: 3}
@@ -59090,7 +59084,6 @@ MonoBehaviour:
   stopDisabledSprite: {fileID: 7370186040543628352, guid: 779ef11d65822485a8f1c51b9daafa10, type: 3}
   startNormalSprite: {fileID: -3519439180600881089, guid: e84e46a7c650c481ab1aec9d330b7986, type: 3}
   startPressedSprite: {fileID: 9106232968700164840, guid: e84e46a7c650c481ab1aec9d330b7986, type: 3}
-  startDisabledSprite: {fileID: -3519439180600881089, guid: e84e46a7c650c481ab1aec9d330b7986, type: 3}
   takeNormalSprite: {fileID: 4454114479153352961, guid: e84e46a7c650c481ab1aec9d330b7986, type: 3}
   takePressedSprite: {fileID: -8391491952814921746, guid: e84e46a7c650c481ab1aec9d330b7986, type: 3}
   takeDisabledSprite: {fileID: 6518875402845892348, guid: e84e46a7c650c481ab1aec9d330b7986, type: 3}
@@ -59120,13 +59113,11 @@ MonoBehaviour:
   autoPlay500ButtonPortrait: {fileID: 470772721}
   autoPlayInfiniteButtonPortrait: {fileID: 2034581048}
   settingsPanel: {fileID: 429142134}
-  settingsPanelRect: {fileID: 910395996}
   settingsOpenButton: {fileID: 642649741}
   settingsCloseButton: {fileID: 900673715}
   settingsBgCloseButton: {fileID: 429142138}
   gameQuitButton: {fileID: 1095992429}
   settingsPanelPortrait: {fileID: 1109363044}
-  settingsPanelRectPortrait: {fileID: 1281428937}
   settingsOpenButtonPortrait: {fileID: 754528592}
   settingsCloseButtonPortrait: {fileID: 399166446}
   settingsBgCloseButtonPortrait: {fileID: 1109363048}
@@ -59145,12 +59136,10 @@ MonoBehaviour:
   soundPanelOpenButton: {fileID: 1704549427}
   soundPanelOpenButtonPortrait: {fileID: 1591346511}
   gameRulesPanel: {fileID: 2115638691}
-  gameRulesPanelRect: {fileID: 1439971687}
   gameRulesOpenButton: {fileID: 2059801965}
   gameRulesBackButton: {fileID: 688696303}
   gameRulesOpenButtonPortrait: {fileID: 776911395}
   guidePanel: {fileID: 627276382}
-  guidePanelRect: {fileID: 1776222426}
   guideOpenButton: {fileID: 908605949}
   guideBackButton: {fileID: 1776222427}
   guideOpenButtonPortrait: {fileID: 593848524}
@@ -59180,7 +59169,6 @@ MonoBehaviour:
   expandButtonPortrait: {fileID: 2090453117}
   shrinkButtonPortrait: {fileID: 944934390}
   rapidStopCooldown: 1
-  uwpAutoCloseDelay: 5
 --- !u!4 &885496185
 Transform:
   m_ObjectHideFlags: 0
@@ -79483,7 +79471,6 @@ MonoBehaviour:
   - {fileID: 168681349}
   - {fileID: 1985851790}
   pressPanelRect: {fileID: 1554728484}
-  pressPanelGroup: {fileID: 1554728481}
   wheelIconSprites:
   - {fileID: 21300000, guid: 1a0b702dd3ece7a46ab9bd2555fdeac3, type: 3}
   - {fileID: 21300000, guid: e253bc940bf853a468ed7ff5e93008d3, type: 3}
@@ -81909,7 +81896,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f521a04de7f494272a617b2719edd271, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SocketIOManager
-  testToken: 5811918edac24c7da4ceaf197b715438
+  testToken: 653f496e4d2e4cd184400c87b5eb8a5c
   gameManager: {fileID: 1206269883}
   uiManager: {fileID: 885496184}
   popupManager: {fileID: 1363796882}
@@ -96297,19 +96284,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlotView
   gameManager: {fileID: 1206269883}
-  spriteLantern: {fileID: 21300000, guid: b12ee79f3d18f8a4aaedba230d1c7807, type: 3}
-  spriteHammer: {fileID: 21300000, guid: 61f5d45d1c8bca9459717e9de290465b, type: 3}
-  spriteMoneyPouch: {fileID: 21300000, guid: be14ea12ab2c5d14282c981dc353a4a0, type: 3}
-  spriteCoin: {fileID: 21300000, guid: f562d3219a63ee34dba8d1c32bc341f1, type: 3}
-  spriteA: {fileID: 21300000, guid: 0dc71c3fd56fcfa42a35b2968968f631, type: 3}
-  spriteK: {fileID: 21300000, guid: 374e9fe700d74744d8dc8305aedbda50, type: 3}
-  spriteQ: {fileID: 21300000, guid: 02f4ec6b50ef10c4abae834eced0185a, type: 3}
-  spriteJ: {fileID: 21300000, guid: d01a6bddd18fdf448a098c1d4a2c6e4b, type: 3}
-  spriteTen: {fileID: 21300000, guid: 2fbcafdc70ae4d043b54af62e0789f0f, type: 3}
-  spriteNine: {fileID: 21300000, guid: 0478734c6dfcd394b97126703c39bb7a, type: 3}
-  spriteWild: {fileID: 21300000, guid: 0752026bb14cc1847b5422bf28c01ad8, type: 3}
-  spriteUSpin: {fileID: 21300000, guid: f3b0db69bb7b24b478cd9fec682cade6, type: 3}
-  spriteMoneyBag: {fileID: 21300000, guid: 5a3942a6f4898d340b2e10c780f0591a, type: 3}
+  spriteAnchor: {fileID: 21300000, guid: b12ee79f3d18f8a4aaedba230d1c7807, type: 3}
+  spriteCannon: {fileID: 21300000, guid: 61f5d45d1c8bca9459717e9de290465b, type: 3}
+  spriteHat: {fileID: 21300000, guid: be14ea12ab2c5d14282c981dc353a4a0, type: 3}
+  spritePirate: {fileID: 21300000, guid: f562d3219a63ee34dba8d1c32bc341f1, type: 3}
+  spriteBomb: {fileID: 21300000, guid: 0dc71c3fd56fcfa42a35b2968968f631, type: 3}
+  spriteA: {fileID: 21300000, guid: 374e9fe700d74744d8dc8305aedbda50, type: 3}
+  spriteK: {fileID: 21300000, guid: 02f4ec6b50ef10c4abae834eced0185a, type: 3}
+  spriteQ: {fileID: 21300000, guid: d01a6bddd18fdf448a098c1d4a2c6e4b, type: 3}
+  spriteJ: {fileID: 21300000, guid: 2fbcafdc70ae4d043b54af62e0789f0f, type: 3}
+  spriteWild: {fileID: 21300000, guid: 0478734c6dfcd394b97126703c39bb7a, type: 3}
+  spriteTempleRiches: {fileID: 21300000, guid: 0752026bb14cc1847b5422bf28c01ad8, type: 3}
+  spriteScatter: {fileID: 21300000, guid: f3b0db69bb7b24b478cd9fec682cade6, type: 3}
+  spriteUltra: {fileID: 21300000, guid: 5a3942a6f4898d340b2e10c780f0591a, type: 3}
   animSpritesAnchor:
   - {fileID: 7628693464600143515, guid: 6d8f204abea8e634aab5b737feb5c4d0, type: 3}
   - {fileID: -3769205899521703798, guid: 031fdfe6f743f054886c077ecc02caac, type: 3}
@@ -96470,7 +96457,7 @@ MonoBehaviour:
   - {fileID: -105189892666430196, guid: fdd06a3ad8d57f14e85bbae7a53d0eed, type: 3}
   - {fileID: 4098547060383607444, guid: 9409c9ea7432f1f48afb767511d00fc8, type: 3}
   - {fileID: 7713912858862660421, guid: 81c75b61020fe964ab56ccda5325e33f, type: 3}
-  animSpritesUSpin:
+  animSpritesScatter:
   - {fileID: 6082191084869129624, guid: 4bae8b7583c237941973c494637344da, type: 3}
   - {fileID: 6608772999449980688, guid: e5c17d942a80dd94ab52847bebdff9f0, type: 3}
   - {fileID: 1829478195327045131, guid: 31f8818795d6f6f4bbc718a9324f6842, type: 3}
@@ -96733,8 +96720,6 @@ MonoBehaviour:
   reelStopStagger: 0.15
   anticipationUpDistance: 30
   anticipationUpDuration: 0.12
-  winPopDuration: 0.4
-  winPopRepeat: 3
   stopOvershootDistance: 80
   stopOvershootDuration: 0.2
   stopSettleDuration: 0.3
@@ -96742,7 +96727,6 @@ MonoBehaviour:
   quickStopOvershoot: 20
   quickStopDuration: 0.2
   minSpinCyclesBeforeStop: 3
-  winAnimationDuration: 3
   winSymbolLoopDuration: 1.5
   winSymbolLoopCount: 2
   winLineBoxToAnimationDelay: 0.05

@@ -63,14 +63,12 @@ public class UIManager : MonoBehaviour
     [SerializeField] private ImageAnimation uwpScatterFrameAnim;
     [SerializeField] private SpriteNumberText uwpScatterAmountText;
     [SerializeField] private List<Sprite> uwpScatterFrameSprites = new List<Sprite>();
-    [SerializeField] private GameObject[] uwpOldCnyObjects;
     private float uwpScatterTitleRestY = 380f;
     private bool uwpScatterTitleRestCached = false;
 
     [Header("Universal Win Popup - Ultra Variant")]
     [SerializeField] private GameObject uwpUltraRoot;
     [SerializeField] private CanvasGroup uwpUltraCanvasGroup;
-    [SerializeField] private RectTransform uwpUltraTitleRect;
     [SerializeField] private ImageAnimation uwpUltraFrameAnim;
     [SerializeField] private SpriteNumberText uwpUltraAmountText;
     [SerializeField] private TMP_Text[] uwpUltraWheelPlateTexts = new TMP_Text[3];
@@ -89,7 +87,6 @@ public class UIManager : MonoBehaviour
     [SerializeField] private Button spinButton;
     [SerializeField] private Button stopButton;
     [SerializeField] private TMP_Text spinOverlayText;
-    [SerializeField] private Sprite blankButtonSprite;
     [Header("Spin Button State Sprites")]
     [SerializeField] private Sprite spinPressedSprite;
     [SerializeField] private Sprite spinDisabledSprite;
@@ -98,7 +95,6 @@ public class UIManager : MonoBehaviour
     [SerializeField] private Sprite stopDisabledSprite;
     [SerializeField] private Sprite startNormalSprite;
     [SerializeField] private Sprite startPressedSprite;
-    [SerializeField] private Sprite startDisabledSprite;
     [SerializeField] private Sprite takeNormalSprite;
     [SerializeField] private Sprite takePressedSprite;
     [SerializeField] private Sprite takeDisabledSprite;
@@ -144,14 +140,12 @@ public class UIManager : MonoBehaviour
 
     [Header("Settings Panel")]
     [SerializeField] private GameObject settingsPanel;
-    [SerializeField] private RectTransform settingsPanelRect;
     [SerializeField] private Button settingsOpenButton;
     [SerializeField] private Button settingsCloseButton;
     [SerializeField] private Button settingsBgCloseButton;
     [SerializeField] private Button gameQuitButton;
     [Header("Settings Panel - Portrait")]
     [SerializeField] private GameObject settingsPanelPortrait;
-    [SerializeField] private RectTransform settingsPanelRectPortrait;
     [SerializeField] private Button settingsOpenButtonPortrait;
     [SerializeField] private Button settingsCloseButtonPortrait;
     [SerializeField] private Button settingsBgCloseButtonPortrait;
@@ -177,7 +171,6 @@ public class UIManager : MonoBehaviour
 
     [Header("Game Rules Panel")]
     [SerializeField] private GameObject gameRulesPanel;
-    [SerializeField] private RectTransform gameRulesPanelRect;
     [SerializeField] private Button gameRulesOpenButton;
     [SerializeField] private Button gameRulesBackButton;
     [Header("Game Rules Panel - Portrait")]
@@ -185,7 +178,6 @@ public class UIManager : MonoBehaviour
 
     [Header("Guide Panel")]
     [SerializeField] private GameObject guidePanel;
-    [SerializeField] private RectTransform guidePanelRect;
     [SerializeField] private Button guideOpenButton;
     [SerializeField] private Button guideBackButton;
     [Header("Guide Panel - Portrait")]
@@ -257,7 +249,6 @@ public class UIManager : MonoBehaviour
     private Coroutine uwpAutoCloseCoroutine;
     private Tween uwpWinTween;
     private bool isClosingUniversalWinPopup = false;
-    [SerializeField] private float uwpAutoCloseDelay = 5f;
     private readonly System.Collections.Generic.HashSet<string> warnedMissingPortraitFields = new System.Collections.Generic.HashSet<string>();
 
     private void Awake()
@@ -1376,19 +1367,6 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    private void AnimateBalanceUpdate(double newBalance, double startBalance = -1f, float durationOverride = -1f)
-    {
-        if (balanceTween != null) balanceTween.Kill();
-        hasOptimisticBalance = false;
-        SetTMPText(balanceText, balanceTextPortrait, "BALANCE : " + FormatAmount(newBalance));
-    }
-
-    private void AnimateWinUpdate(double targetWin, float duration = 0.8f)
-    {
-        if (winTween != null) winTween.Kill();
-        UpdateWinDisplay(targetWin);
-    }
-
     #endregion
 
     #region Helper Methods
@@ -1483,100 +1461,6 @@ public class UIManager : MonoBehaviour
 
     #region Universal Win Popup
 
-    internal void ShowUniversalWinPopup(WinPopupType type, double winAmount, System.Action onTakePressed = null)
-    {
-        if (universalWinPopup == null) return;
-
-        AudioManager.Instance?.PlayWinLinePhase1Start();
-        isClosingUniversalWinPopup = false;
-        isSpecialWinActive = true;
-        universalWinPopupCallback = onTakePressed;
-        if (universalWinPopupRect != null) universalWinPopupRect.anchoredPosition = Vector2.zero;
-
-        if (uwpWinTween != null)
-        {
-            uwpWinTween.Kill();
-            uwpWinTween = null;
-        }
-
-        if (uwpCongratulationsTitle) uwpCongratulationsTitle.SetActive(false);
-        if (uwpYouWonSubtitle) uwpYouWonSubtitle.SetActive(false);
-        if (uwpWinAmountText) uwpWinAmountText.gameObject.SetActive(false);
-
-        switch (type)
-        {
-            case WinPopupType.RegularWin:
-                if (uwpCongratulationsTitle) uwpCongratulationsTitle.SetActive(true);
-                if (uwpYouWonSubtitle) uwpYouWonSubtitle.SetActive(true);
-                if (uwpWinAmountText)
-                {
-                    uwpWinAmountText.gameObject.SetActive(true);
-                    uwpWinAmountText.text = FormatAmount(winAmount);
-                }
-                break;
-        }
-
-        if (uwpWinAmountText)
-        {
-            RectTransform winAmountRect = uwpWinAmountText.GetComponent<RectTransform>();
-            if (winAmountRect != null)
-            {
-                Vector2 pos = winAmountRect.anchoredPosition;
-                pos.y = -90f;
-                winAmountRect.anchoredPosition = pos;
-            }
-        }
-
-        SetSpinStopButtonStates(isSpinningState: false, isInteractable: false);
-
-        SetButtonActive(uwpTakeButton, uwpTakeButtonPortrait, true);
-        SetButtonInteractable(uwpTakeButton, uwpTakeButtonPortrait, true);
-
-        universalWinPopup.SetActive(true);
-        float baseScale = GetWinPopupBaseScale();
-        if (universalWinPopupRect)
-        {
-            universalWinPopupRect.DOKill();
-            universalWinPopupRect.localScale = Vector3.zero;
-            Sequence openSeq = DOTween.Sequence();
-            openSeq.Append(universalWinPopupRect.DOScale(1.2f * baseScale, 0.5f).SetEase(Ease.OutCubic));
-            openSeq.Append(universalWinPopupRect.DOScale(baseScale, 0.3f).SetEase(Ease.InOutSine));
-        }
-
-        if (uwpWinAmountText != null && uwpWinAmountText.gameObject.activeSelf && winAmount > 0)
-        {
-            int decimals = GetDecimalPlaces(winAmount);
-            string formatStr = decimals > 0 ? "0." + new string('0', decimals) : "0";
-
-            uwpWinAmountText.text = (0.0).ToString(formatStr);
-
-            float countUpDuration = 1.0f;
-            AudioManager.Instance?.PlayWinCountUp(wheelWin: false);
-
-            uwpWinTween = DOVirtual.Float(0f, (float)winAmount, countUpDuration, (val) =>
-            {
-                if (uwpWinAmountText != null)
-                {
-                    uwpWinAmountText.text = val.ToString(formatStr);
-                }
-            }).OnComplete(() =>
-            {
-                AudioManager.Instance?.StopWinCountUp();
-                if (uwpWinAmountText != null)
-                {
-                    uwpWinAmountText.text = FormatAmount(winAmount);
-                }
-                uwpWinTween = null;
-            }).OnKill(() =>
-            {
-                AudioManager.Instance?.StopWinCountUp();
-            });
-        }
-
-        if (uwpAutoCloseCoroutine != null) StopCoroutine(uwpAutoCloseCoroutine);
-        uwpAutoCloseCoroutine = StartCoroutine(AutoCloseUniversalWinPopup(uwpAutoCloseDelay));
-    }
-
     internal void ShowScatterCongratulationsPopup(double totalAward, System.Action onTakePressed = null)
     {
         if (universalWinPopup == null)
@@ -1595,14 +1479,6 @@ public class UIManager : MonoBehaviour
         {
             uwpWinTween.Kill();
             uwpWinTween = null;
-        }
-
-        if (uwpOldCnyObjects != null)
-        {
-            foreach (var go in uwpOldCnyObjects)
-            {
-                if (go != null) go.SetActive(false);
-            }
         }
 
         if (uwpUltraRoot != null) uwpUltraRoot.SetActive(false);
@@ -1701,13 +1577,6 @@ public class UIManager : MonoBehaviour
         uwpPressPulseTween?.Kill();
         uwpPressPulseTween = null;
 
-        if (uwpOldCnyObjects != null)
-        {
-            foreach (var go in uwpOldCnyObjects)
-            {
-                if (go != null) go.SetActive(false);
-            }
-        }
         if (uwpScatterRoot != null) uwpScatterRoot.SetActive(false);
         if (uwpUltraRoot != null) uwpUltraRoot.SetActive(false);
         if (uwpPressRoot != null) uwpPressRoot.SetActive(true);
@@ -1800,13 +1669,6 @@ public class UIManager : MonoBehaviour
             uwpAutoCloseCoroutine = null;
         }
 
-        if (uwpOldCnyObjects != null)
-        {
-            foreach (var go in uwpOldCnyObjects)
-            {
-                if (go != null) go.SetActive(false);
-            }
-        }
         if (uwpScatterRoot != null) uwpScatterRoot.SetActive(false);
         if (uwpPressRoot != null) uwpPressRoot.SetActive(false);
         if (uwpUltraRoot != null) uwpUltraRoot.SetActive(true);
@@ -2003,13 +1865,6 @@ public class UIManager : MonoBehaviour
                 if (uwpUltraRoot != null) uwpUltraRoot.SetActive(false);
                 if (uwpPressRoot != null) uwpPressRoot.SetActive(false);
                 uwpRequireTakeOnly = false;
-                if (uwpOldCnyObjects != null)
-                {
-                    foreach (var go in uwpOldCnyObjects)
-                    {
-                        if (go != null) go.SetActive(true);
-                    }
-                }
                 universalWinPopup.SetActive(false);
 
                 SetButtonActive(uwpTakeButton, uwpTakeButtonPortrait, false);
@@ -2024,13 +1879,6 @@ public class UIManager : MonoBehaviour
             isClosingUniversalWinPopup = false;
             if (uwpScatterFrameAnim != null) uwpScatterFrameAnim.StopAnimation();
             if (uwpScatterRoot != null) uwpScatterRoot.SetActive(false);
-            if (uwpOldCnyObjects != null)
-            {
-                foreach (var go in uwpOldCnyObjects)
-                {
-                    if (go != null) go.SetActive(true);
-                }
-            }
             universalWinPopup.SetActive(false);
             SetButtonActive(uwpTakeButton, uwpTakeButtonPortrait, false);
             isSpecialWinActive = false;
@@ -2074,13 +1922,6 @@ public class UIManager : MonoBehaviour
         if (uwpScatterRoot != null) uwpScatterRoot.SetActive(false);
         if (uwpUltraRoot != null) uwpUltraRoot.SetActive(false);
         if (uwpPressRoot != null) uwpPressRoot.SetActive(false);
-        if (uwpOldCnyObjects != null)
-        {
-            foreach (var go in uwpOldCnyObjects)
-            {
-                if (go != null) go.SetActive(true);
-            }
-        }
         if (universalWinPopup != null) universalWinPopup.SetActive(false);
         SetButtonActive(uwpTakeButton, uwpTakeButtonPortrait, false);
         OnUltraStartPressed = null;

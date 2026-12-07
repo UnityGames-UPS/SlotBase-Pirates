@@ -11,19 +11,32 @@ public class SlotView : MonoBehaviour
     [SerializeField] private GameManager gameManager;
 
     [Header("Symbol Sprites - Assign by Name")]
-    [SerializeField] private Sprite spriteLantern;           // ID: 0
-    [SerializeField] private Sprite spriteHammer;            // ID: 1
-    [SerializeField] private Sprite spriteMoneyPouch;         // ID: 2
-    [SerializeField] private Sprite spriteCoin;              // ID: 3
-    [SerializeField] private Sprite spriteA;                 // ID: 4
-    [SerializeField] private Sprite spriteK;                 // ID: 5
-    [SerializeField] private Sprite spriteQ;                 // ID: 6
-    [SerializeField] private Sprite spriteJ;                 // ID: 7
-    [SerializeField] private Sprite spriteTen;               // ID: 8
-    [SerializeField] private Sprite spriteNine;              // ID: 9
-    [SerializeField] private Sprite spriteWild;              // ID: 10
-    [SerializeField] private Sprite spriteUSpin;             // ID: 11
-    [SerializeField] private Sprite spriteMoneyBag;          // ID: 12
+    [UnityEngine.Serialization.FormerlySerializedAs("spriteLantern")]
+    [SerializeField] private Sprite spriteAnchor;            // ID: 0
+    [UnityEngine.Serialization.FormerlySerializedAs("spriteHammer")]
+    [SerializeField] private Sprite spriteCannon;            // ID: 1
+    [UnityEngine.Serialization.FormerlySerializedAs("spriteMoneyPouch")]
+    [SerializeField] private Sprite spriteHat;               // ID: 2
+    [UnityEngine.Serialization.FormerlySerializedAs("spriteCoin")]
+    [SerializeField] private Sprite spritePirate;            // ID: 3
+    [UnityEngine.Serialization.FormerlySerializedAs("spriteA")]
+    [SerializeField] private Sprite spriteBomb;              // ID: 4
+    [UnityEngine.Serialization.FormerlySerializedAs("spriteK")]
+    [SerializeField] private Sprite spriteA;                 // ID: 5
+    [UnityEngine.Serialization.FormerlySerializedAs("spriteQ")]
+    [SerializeField] private Sprite spriteK;                 // ID: 6
+    [UnityEngine.Serialization.FormerlySerializedAs("spriteJ")]
+    [SerializeField] private Sprite spriteQ;                 // ID: 7
+    [UnityEngine.Serialization.FormerlySerializedAs("spriteTen")]
+    [SerializeField] private Sprite spriteJ;                 // ID: 8
+    [UnityEngine.Serialization.FormerlySerializedAs("spriteNine")]
+    [SerializeField] private Sprite spriteWild;              // ID: 9
+    [UnityEngine.Serialization.FormerlySerializedAs("spriteWild")]
+    [SerializeField] private Sprite spriteTempleRiches;      // ID: 10
+    [UnityEngine.Serialization.FormerlySerializedAs("spriteUSpin")]
+    [SerializeField] private Sprite spriteScatter;           // ID: 11
+    [UnityEngine.Serialization.FormerlySerializedAs("spriteMoneyBag")]
+    [SerializeField] private Sprite spriteUltra;             // ID: 12
 
     // Internal array built from named sprites
     private Sprite[] symbolSprites;
@@ -35,7 +48,8 @@ public class SlotView : MonoBehaviour
     [SerializeField] private List<Sprite> animSpritesBomb;            // ID: 4 (Bomb)
     [SerializeField] private List<Sprite> animSpritesWild;            // ID: 9 (Wild)
     [SerializeField] private List<Sprite> animSpritesTemple;          // ID: 10 (Temple_Riches)
-    [SerializeField] private List<Sprite> animSpritesUSpin;           // ID: 11 (Scatter_Wheel_Icon_Animation)
+    [UnityEngine.Serialization.FormerlySerializedAs("animSpritesUSpin")]
+    [SerializeField] private List<Sprite> animSpritesScatter;         // ID: 11 (Scatter_Wheel_Icon_Animation)
     [SerializeField] private List<Sprite> animSpritesUltra;           // ID: 12 (Ultra_Wheel_Icon_Animation)
 
     // Internal array of animation sprite lists
@@ -74,11 +88,6 @@ public class SlotView : MonoBehaviour
     [SerializeField] private float anticipationUpDistance = 20f;
     [SerializeField] private float anticipationUpDuration = 0.12f;
 
-    [Header("Win Animation Settings")]
-    [SerializeField] private float winPopDuration = 0.4f;
-    [SerializeField] private int winPopRepeat = 3;
-
-
     [Header("Stop Animation Settings")]
     [SerializeField] private float stopOvershootDistance = 50f;
     [SerializeField] private float stopOvershootDuration = 0.20f;
@@ -92,7 +101,6 @@ public class SlotView : MonoBehaviour
 
 
     [Header("Win Animation Settings")]
-    [SerializeField] private float winAnimationDuration = 3.0f; // Total duration each win symbol animation plays
     [SerializeField] private float winSymbolLoopDuration = 1.5f;
     [SerializeField] private int winSymbolLoopCount = 2;
     [Tooltip("Delay between enabling winBox overlay and starting the ImageAnimation - for sync timing")]
@@ -203,11 +211,6 @@ public class SlotView : MonoBehaviour
         }
     }
 
-    internal void HideSymbolInfoCard()
-    {
-        if (symbolInfoCard != null) symbolInfoCard.HideCard();
-    }
-
     internal void OnBetChanged()
     {
         if (symbolInfoCard != null && symbolInfoCard.gameObject.activeSelf)
@@ -253,19 +256,19 @@ public class SlotView : MonoBehaviour
     {
         // Build the symbol sprite array from named sprite fields
         symbolSprites = new Sprite[13];
-        symbolSprites[0] = spriteLantern;
-        symbolSprites[1] = spriteHammer;
-        symbolSprites[2] = spriteMoneyPouch;
-        symbolSprites[3] = spriteCoin;
-        symbolSprites[4] = spriteA;
-        symbolSprites[5] = spriteK;
-        symbolSprites[6] = spriteQ;
-        symbolSprites[7] = spriteJ;
-        symbolSprites[8] = spriteTen;
-        symbolSprites[9] = spriteNine;
-        symbolSprites[10] = spriteWild;
-        symbolSprites[11] = spriteUSpin;
-        symbolSprites[12] = spriteMoneyBag;
+        symbolSprites[0] = spriteAnchor;
+        symbolSprites[1] = spriteCannon;
+        symbolSprites[2] = spriteHat;
+        symbolSprites[3] = spritePirate;
+        symbolSprites[4] = spriteBomb;
+        symbolSprites[5] = spriteA;
+        symbolSprites[6] = spriteK;
+        symbolSprites[7] = spriteQ;
+        symbolSprites[8] = spriteJ;
+        symbolSprites[9] = spriteWild;
+        symbolSprites[10] = spriteTempleRiches;
+        symbolSprites[11] = spriteScatter;
+        symbolSprites[12] = spriteUltra;
 
         // Validate
         for (int i = 0; i < symbolSprites.Length; i++)
@@ -283,7 +286,7 @@ public class SlotView : MonoBehaviour
         animationSpriteArrays[4] = animSpritesBomb;
         animationSpriteArrays[9] = animSpritesWild;
         animationSpriteArrays[10] = animSpritesTemple;
-        animationSpriteArrays[11] = animSpritesUSpin;
+        animationSpriteArrays[11] = animSpritesScatter;
         animationSpriteArrays[12] = animSpritesUltra;
     }
 
@@ -792,28 +795,6 @@ public class SlotView : MonoBehaviour
         }
     }
 
-    internal void AnimateAllScatters(int loopCount)
-    {
-        if (currentDisplayMatrix == null) return;
-
-        // Clear any individual hit animations before starting the collective one
-        KillWinTweens();
-
-        int actualScatterId = gameManager?.gameConfig != null ? gameManager.gameConfig.scatterSymbolId : -1;
-        if (actualScatterId < 0) return;
-        
-        for (int col = 0; col < 5; col++)
-        {
-            for (int row = 0; row < currentDisplayMatrix[col].Count; row++)
-            {
-                if (currentDisplayMatrix[col][row] == actualScatterId)
-                {
-                    AnimateSymbolSingleLoop(col, row, loopCount);
-                }
-            }
-        }
-    }
-
     private void AnimateSymbolSingleLoop(int column, int row, int loopCount = 1)
     {
         if (column >= reelImagesList.Count) return;
@@ -1203,43 +1184,6 @@ public class SlotView : MonoBehaviour
             Debug.LogError($"[EnableWinBox] WinBox GameObject is NULL at col: {col}, row: {row}");
         }
     }
-
-    private void DisableWinBox(int col, int row)
-    {
-        var go = WinBox(winBoxColumns, col, row);
-        if (go) go.SetActive(false);
-    }
-
-    private void ResetSymbolScale(int col, int row)
-    {
-        if (col >= reelImagesList.Count) return;
-        var reel = reelImagesList[col];
-        if (reel.images == null) return;
-        int imageIndex = 2 + row;
-        if (imageIndex >= reel.images.Count) return;
-        if (reel.images[imageIndex] != null)
-        {
-            reel.images[imageIndex].DOKill();
-            reel.images[imageIndex].transform.localScale = Vector3.one;
-            // Restore alpha to full opacity
-            Color c = reel.images[imageIndex].color;
-            reel.images[imageIndex].color = new Color(c.r, c.g, c.b, 1f);
-        }
-
-        // Also ensure the corresponding animation object is disabled
-        var animGO = WinBox(winAnimationColumns, col, row);
-        if (animGO != null)
-        {
-            ImageAnimation imageAnim = animGO.GetComponent<ImageAnimation>();
-            if (imageAnim != null)
-            {
-                if (imageAnim.rendererDelegate != null) imageAnim.rendererDelegate.DOKill();
-                imageAnim.StopAnimation();
-            }
-            animGO.SetActive(false);
-        }
-    }
-
 
     private void AnimateWinSymbol(int column, int row)
     {

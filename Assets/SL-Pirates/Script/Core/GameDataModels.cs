@@ -32,7 +32,6 @@ public class ServerGameData
 {
     public List<List<int>> lines;
     public List<double> bets;
-    public double creditDivisor = 25;
     public int totalLines;
 }
 
@@ -172,7 +171,6 @@ public class PiratesPayload
     public int activeLines;
     public List<PiratesLineWin> lineWins;
     public ScatterBonusResult scatterBonus;
-    public object ultraWheel;   // legacy/placeholder shape (debug only)
     public object ultraBonus;   // REAL server shape (payload.ultraBonus)
 }
 
@@ -243,22 +241,21 @@ public class UltraWheelSpin
 
 public static class UltraResultParser
 {
-    // TODO PIRATES: replace with real backend shape
-    public static UltraWheelResult Parse(object payloadUltraWheel)
+    public static UltraWheelResult Parse(object payloadUltraBonus)
     {
-        if (payloadUltraWheel == null) return null;
+        if (payloadUltraBonus == null) return null;
 
         string rawJson = null;
         try
         {
-            if (payloadUltraWheel is Newtonsoft.Json.Linq.JToken jt)
+            if (payloadUltraBonus is Newtonsoft.Json.Linq.JToken jt)
             {
                 if (jt.Type == Newtonsoft.Json.Linq.JTokenType.Null) return null;
                 rawJson = jt.ToString(Newtonsoft.Json.Formatting.None);
             }
             else
             {
-                rawJson = Newtonsoft.Json.JsonConvert.SerializeObject(payloadUltraWheel);
+                rawJson = Newtonsoft.Json.JsonConvert.SerializeObject(payloadUltraBonus);
                 if (string.IsNullOrEmpty(rawJson) || rawJson == "null") return null;
             }
 
@@ -269,84 +266,62 @@ public static class UltraResultParser
                 return null;
             }
 
-            // REAL server shape (payload.ultraBonus): reelResults + activeWheels
-            if (obj["reelResults"] != null || obj["activeWheels"] != null)
+            if (obj["reelResults"] == null && obj["activeWheels"] == null)
             {
-                var real = obj.ToObject<UltraBonusServerResult>();
-                if (real == null || !real.isTriggered) return null;
-
-                var conv = new UltraWheelResult
-                {
-                    isTriggered = true,
-                    triggerPositions = real.triggerPositions,
-                    totalAward = real.totalAward,
-                    bonusReels = new List<int> { 0, 0, 0 },
-                    wheelSpins = new List<UltraWheelSpin>()
-                };
-
-                if (real.reelResults != null)
-                {
-                    foreach (var r in real.reelResults)
-                    {
-                        if (r == null) continue;
-                        int lane = r.reelIndex - 1;               // reelIndex 1..3 = left/middle/right bonus lane
-                        if (lane < 0 || lane > 2) continue;
-                        bool active = string.Equals(r.wheelState, "active", StringComparison.OrdinalIgnoreCase);
-                        conv.bonusReels[lane] = active ? Math.Max(1, Math.Min(3, r.assignedWheelIndex)) : 0;
-                    }
-                }
-
-                if (real.activeWheels != null)
-                {
-                    foreach (var w in real.activeWheels)
-                    {
-                        if (w == null || w.wheelIndex < 1 || w.wheelIndex > 3) continue;
-                        conv.wheelSpins.Add(new UltraWheelSpin { wheelId = w.wheelIndex, stopIndex = w.stopIndex, awardValue = w.finalAward });
-                    }
-                }
-
-                if (conv.wheelSpins.Count == 0)
-                {
-                    UnityEngine.Debug.LogWarning($"[ULTRA RAW] no activeWheels: {rawJson}");
+                if (obj["isTriggered"].Type == Newtonsoft.Json.Linq.JTokenType.Boolean && !obj.Value<bool>("isTriggered"))
                     return null;
-                }
-                return conv;
-            }
-
-            var parsed = Newtonsoft.Json.JsonConvert.DeserializeObject<UltraWheelResult>(rawJson);
-            if (parsed == null)
-            {
                 UnityEngine.Debug.LogWarning($"[ULTRA RAW] {rawJson}");
                 return null;
             }
 
-            if (!parsed.isTriggered) return null;
-
-            bool validReels = parsed.bonusReels != null && parsed.bonusReels.Count >= 3;
-            bool validSpins = parsed.wheelSpins != null && parsed.wheelSpins.Count > 0;
-            if (validSpins)
+            var real = obj.ToObject<UltraBonusServerResult>();
+            if (real == null)
             {
-                foreach (var spin in parsed.wheelSpins)
+                UnityEngine.Debug.LogWarning($"[ULTRA RAW] {rawJson}");
+                return null;
+            }
+            if (!real.isTriggered) return null;
+
+            var conv = new UltraWheelResult
+            {
+                isTriggered = true,
+                triggerPositions = real.triggerPositions,
+                totalAward = real.totalAward,
+                bonusReels = new List<int> { 0, 0, 0 },
+                wheelSpins = new List<UltraWheelSpin>()
+            };
+
+            if (real.reelResults != null)
+            {
+                foreach (var r in real.reelResults)
                 {
-                    if (spin == null || spin.wheelId < 1 || spin.wheelId > 3)
-                    {
-                        validSpins = false;
-                        break;
-                    }
+                    if (r == null) continue;
+                    int lane = r.reelIndex - 1;               // reelIndex 1..3 = left/middle/right bonus lane
+                    if (lane < 0 || lane > 2) continue;
+                    bool active = string.Equals(r.wheelState, "active", StringComparison.OrdinalIgnoreCase);
+                    conv.bonusReels[lane] = active ? Math.Max(1, Math.Min(3, r.assignedWheelIndex)) : 0;
                 }
             }
 
-            if (!validReels || !validSpins)
+            if (real.activeWheels != null)
             {
-                UnityEngine.Debug.LogWarning($"[ULTRA RAW] {rawJson}");
-                return null;
+                foreach (var w in real.activeWheels)
+                {
+                    if (w == null || w.wheelIndex < 1 || w.wheelIndex > 3) continue;
+                    conv.wheelSpins.Add(new UltraWheelSpin { wheelId = w.wheelIndex, stopIndex = w.stopIndex, awardValue = w.finalAward });
+                }
             }
 
-            return parsed;
+            if (conv.wheelSpins.Count == 0)
+            {
+                UnityEngine.Debug.LogWarning($"[ULTRA RAW] no activeWheels: {rawJson}");
+                return null;
+            }
+            return conv;
         }
         catch (Exception)
         {
-            UnityEngine.Debug.LogWarning($"[ULTRA RAW] {rawJson ?? payloadUltraWheel.ToString()}");
+            UnityEngine.Debug.LogWarning($"[ULTRA RAW] {rawJson ?? payloadUltraBonus.ToString()}");
             return null;
         }
     }
@@ -502,7 +477,6 @@ public class GameConfig
     public int ultraWheelSymbolId = PiratesSymbols.UltraWheel;
 
     public int betMultiplier = 1;
-    public double creditDivisor = 30;  // TODO PIRATES: remove creditDivisor after 4.5
     public int maxWinMultiplier = 10000;
     public int minWinMultiplier = 10;
 
@@ -648,10 +622,9 @@ public static class InitDataConverter
             reelCount = 5,
             rowCount = 3,
             symbolCount = serverData.uiData?.paylines?.symbols != null ? serverData.uiData.paylines.symbols.Count : 13,
-            paylineCount = totalLines,
+            paylineCount = totalLines, // Used for total bet calculation (bet * paylineCount)
             paylines = serverData.gameData?.lines,
             availableBets = serverData.gameData?.bets,
-            creditDivisor = totalLines, // TODO PIRATES: remove creditDivisor after 4.5
             betMultiplier = 1,
             wildSymbolId = PiratesSymbols.Wild,
             scatterSymbolId = PiratesSymbols.ScatterWheel,
@@ -751,7 +724,7 @@ public static class InitDataConverter
             winLines = winLines,
             wildDetails = allWilds,
             scatterBonus = UltraResultParser.ValidateScatter(payload.scatterBonus),
-            ultraWheel = UltraResultParser.Parse(payload.ultraBonus ?? payload.ultraWheel),
+            ultraWheel = UltraResultParser.Parse(payload.ultraBonus),
             playerData = new PlayerData
             {
                 balance = newBalance,

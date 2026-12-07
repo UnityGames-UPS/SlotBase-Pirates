@@ -619,37 +619,9 @@ public class GameManager : MonoBehaviour
         return currentBetAmount * lines;
     }
 
-    internal bool CanAffordBet()
-    {
-        double totalPay = GetTotalPay();
-        return playerData.balance >= totalPay;
-    }
-
     internal bool IsSpinning()
     {
         return currentState == GameState.Spinning || currentState == GameState.Stopping;
-    }
-
-    /// <summary>
-    /// Returns true if at least one scatter symbol appears anywhere in the result matrix.
-    /// Uses the server-configured scatterSymbolId (default 12) as the reference ID.
-    /// </summary>
-    private bool ResultMatrixHasScatter(List<List<int>> matrix)
-    {
-        if (matrix == null) return false;
-
-        int scatterId = gameConfig != null ? gameConfig.scatterSymbolId : PiratesSymbols.ScatterWheel;
-
-        foreach (var col in matrix)
-        {
-            if (col == null) continue;
-            foreach (int sym in col)
-            {
-                if (sym == scatterId) return true;
-            }
-        }
-
-        return false;
     }
 
     #endregion
@@ -676,124 +648,6 @@ public class GameManager : MonoBehaviour
         socketManager.DebugInjectResult(resultJson);
     }
 
-    [ContextMenu("Debug: Scatter Bonus")]
-    private void DebugScatterBonus()
-    {
-        string json = @"{
-          ""success"": true,
-          ""matrix"": [
-            [""11"",""0"",""5"",""6"",""7""],
-            [""0"",""8"",""11"",""5"",""6""],
-            [""4"",""7"",""8"",""5"",""11""]
-          ],
-          ""payload"": {
-            ""betAmountPerLine"": 0.01,
-            ""totalBetAmount"": 0.3,
-            ""winAmount"": 3.60,
-            ""linesWinAmount"": 0.30,
-            ""lineWins"": [
-              {
-                ""lineIndex"": 0,
-                ""positions"": [{""position"":[1,0]},{""position"":[1,1]},{""position"":[1,2]},{""position"":[1,3]},{""position"":[1,4]}],
-                ""payout"": 0.30,
-                ""basePayout"": 0.30,
-                ""winningSymbolId"": 0,
-                ""symbolName"": ""Anchor"",
-                ""matchCount"": 3,
-                ""wildMultiplier"": 1,
-                ""templeRichesMultiplier"": 1,
-                ""wildsUsed"": 0,
-                ""wildDetails"": []
-              }
-            ],
-            ""scatterBonus"": {
-              ""isTriggered"": true,
-              ""triggerPositions"": [
-                {""row"": 0, ""col"": 0},
-                {""row"": 1, ""col"": 2},
-                {""row"": 2, ""col"": 4}
-              ],
-              ""wheelSpins"": [
-                {""wheelIndex"": 0, ""stopIndex"": 2, ""awardValue"": 0.30},
-                {""wheelIndex"": 1, ""stopIndex"": 4, ""awardValue"": 1.50},
-                {""wheelIndex"": 2, ""stopIndex"": 7, ""awardValue"": 1.50}
-              ],
-              ""totalAward"": 3.30
-            },
-            ""grandTotalWin"": 3.60,
-            ""netReturnRatio"": 12.0,
-            ""activeLines"": 30
-          }
-        }";
-        RunDebugSpinResult(json);
-    }
-
-    [ContextMenu("Debug: Two Scatter Teaser")]
-    private void DebugTwoScatterTeaser()
-    {
-        string json = @"{
-          ""success"": true,
-          ""matrix"": [
-            [""11"",""5"",""6"",""7"",""8""],
-            [""4"",""6"",""11"",""8"",""5""],
-            [""7"",""8"",""5"",""6"",""7""]
-          ],
-          ""payload"": {
-            ""betAmountPerLine"": 0.01,
-            ""totalBetAmount"": 0.3,
-            ""winAmount"": 0.0,
-            ""linesWinAmount"": 0.0,
-            ""lineWins"": [],
-            ""scatterBonus"": null,
-            ""grandTotalWin"": 0.0,
-            ""netReturnRatio"": 0.0,
-            ""activeLines"": 30
-          }
-        }";
-        RunDebugSpinResult(json);
-    }
-
-    [ContextMenu("Debug: Ultra Bonus")]
-    private void DebugUltraBonus()
-    {
-        string json = @"{
-          ""success"": true,
-          ""matrix"": [
-            [""0"",""12"",""12"",""12"",""5""],
-            [""4"",""6"",""7"",""8"",""1""],
-            [""2"",""3"",""5"",""6"",""7""]
-          ],
-          ""payload"": {
-            ""betAmountPerLine"": 0.01,
-            ""totalBetAmount"": 0.3,
-            ""winAmount"": 5.16,
-            ""linesWinAmount"": 0.0,
-            ""lineWins"": [],
-            ""scatterBonus"": null,
-            ""ultraWheel"": {
-              ""isTriggered"": true,
-              ""triggerPositions"": [
-                {""row"": 0, ""col"": 1},
-                {""row"": 0, ""col"": 2},
-                {""row"": 0, ""col"": 3}
-              ],
-              ""bonusReels"": [1, 2, 3],
-              ""wheelSpins"": [
-                {""wheelId"": 1, ""stopIndex"": 3, ""awardValue"": 3.00},
-                {""wheelId"": 2, ""stopIndex"": 5, ""awardValue"": 1.17},
-                {""wheelId"": 2, ""stopIndex"": 0, ""awardValue"": 0.27},
-                {""wheelId"": 3, ""stopIndex"": 7, ""awardValue"": 0.72}
-              ],
-              ""totalAward"": 5.16
-            },
-            ""grandTotalWin"": 5.16,
-            ""netReturnRatio"": 17.2,
-            ""activeLines"": 30
-          }
-        }";
-        RunDebugSpinResult(json);
-    }
-
     [ContextMenu("Debug: Live Ultra Sample")]
     private void DebugLiveUltraSample() { RunLiveSample("live_ultra_1.json"); }
 
@@ -805,46 +659,6 @@ public class GameManager : MonoBehaviour
         string path = System.IO.Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.UserProfile), "Downloads", "Pirates Reff", "_check", fileName);
         if (!System.IO.File.Exists(path)) { Debug.LogWarning("[Debug] Live sample not found: " + path); return; }
         RunDebugSpinResult(System.IO.File.ReadAllText(path));
-    }
-
-    [ContextMenu("Debug: Broken Ultra")]
-    private void DebugBrokenUltra()
-    {
-        string json = @"{
-          ""success"": true,
-          ""matrix"": [
-            [""0"",""0"",""0"",""12"",""5""],
-            [""4"",""6"",""7"",""8"",""1""],
-            [""2"",""3"",""5"",""6"",""7""]
-          ],
-          ""payload"": {
-            ""betAmountPerLine"": 0.01,
-            ""totalBetAmount"": 0.3,
-            ""winAmount"": 0.30,
-            ""linesWinAmount"": 0.30,
-            ""lineWins"": [
-              {
-                ""lineIndex"": 0,
-                ""positions"": [{""position"":[1,0]},{""position"":[1,1]},{""position"":[1,2]}],
-                ""payout"": 0.30,
-                ""basePayout"": 0.30,
-                ""winningSymbolId"": 0,
-                ""symbolName"": ""Anchor"",
-                ""matchCount"": 3,
-                ""wildMultiplier"": 1,
-                ""templeRichesMultiplier"": 1,
-                ""wildsUsed"": 0,
-                ""wildDetails"": []
-              }
-            ],
-            ""scatterBonus"": null,
-            ""ultraWheel"": { ""foo"": 1 },
-            ""grandTotalWin"": 0.30,
-            ""netReturnRatio"": 1.0,
-            ""activeLines"": 30
-          }
-        }";
-        RunDebugSpinResult(json);
     }
 #endif
 }

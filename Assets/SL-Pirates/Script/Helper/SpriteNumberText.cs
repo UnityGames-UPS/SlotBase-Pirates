@@ -26,43 +26,6 @@ public class SpriteNumberText : MonoBehaviour
         EnsureLayoutGroup();
     }
 
-    public void ConfigureSprites(Sprite[] digits, Sprite dot, float height = -1f)
-    {
-        if (digits != null && digits.Length >= 10)
-        {
-            digitSprites = digits;
-        }
-        if (dot != null)
-        {
-            dotSprite = dot;
-        }
-        if (height > 0f)
-        {
-            digitHeight = height;
-        }
-        EnsureLayoutGroup();
-    }
-
-    public void SetDropShadow(bool enabled)
-    {
-        addDropShadow = enabled;
-        foreach (var img in pooledImages)
-        {
-            if (img == null) continue;
-            var sh = img.GetComponent<Shadow>();
-            if (enabled && sh == null)
-            {
-                sh = img.gameObject.AddComponent<Shadow>();
-                sh.effectColor = new Color(0f, 0f, 0f, 0.65f);
-                sh.effectDistance = new Vector2(4f, -4f);
-            }
-            else if (sh != null)
-            {
-                sh.enabled = enabled;
-            }
-        }
-    }
-
     public void SetValue(double value)
     {
         EnsureLayoutGroup();

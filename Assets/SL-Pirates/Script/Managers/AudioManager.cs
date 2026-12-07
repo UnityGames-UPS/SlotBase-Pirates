@@ -132,12 +132,6 @@ public class AudioManager : MonoBehaviour
         return src;
     }
 
-    internal void SetAllAudioEnabled(bool on)
-    {
-        SetMusicEnabled(on);
-        SetSfxEnabled(on);
-    }
-
     internal void SetMusicEnabled(bool on)
     {
         _musicEnabled = on;
@@ -298,16 +292,6 @@ public class AudioManager : MonoBehaviour
         bgMusicSource.Play();
     }
 
-    internal void PlayMainBg() => PlayBgMusic();
-
-    internal void StopBgMusic()
-    {
-        _wantsBgMusic = false;
-        KillMusicFadeTweens();
-        StopSource(bgMusicSource);
-        StopSource(bonusMusicSource);
-    }
-
     internal void EnterBonusMusic(float fadeDuration = 0.4f)
     {
         _inBonusMusic = true;
@@ -365,20 +349,15 @@ public class AudioManager : MonoBehaviour
 
     // Buttons & UI Popups
     internal void PlayButton()              { NotifyUserGesture(); PlayUISound(clipButtonPressed); }
-    internal void PlayGeneralButtonClick()  => PlayButton();
     internal void PlayBetPlusMinus()        => PlayButton();
-    internal void PlayBetPlus()             => PlayButton();
-    internal void PlayBetMinus()            => PlayButton();
     internal void PlayMaxBetReached()       => PlayButton();
     internal void PlayPopupOpenClose()      => PlayButton();
     internal void PlayPopupClose()          => PlayButton();
-    internal void PlayPopupOpen()           => PlayButton();
     internal void PlayAutoplayPanelOpen()   => PlayButton();
     internal void PlayPrimaryActionButton() => PlayButton();
     internal void PlaySpinStop()            => PlayButton();
     internal void PlayTakeButton()          => PlayButton();
     internal void PlayAutoplayStop()        => PlayButton();
-    internal void PlayWheelStart()          => PlayButton();
 
     // Base Spin
     internal void PlaySpinStart()
@@ -513,8 +492,6 @@ public class AudioManager : MonoBehaviour
         StopSfxLoopIfClip(clipWheelRotating);
     }
 
-    internal void PlayWheelSegmentTick() => PlayWheelRotating();
-
     internal void PlayWheelStop()
     {
         if (!_sfxEnabled || _isForceMuted || !CanTriggerClip(clipWheelStop)) return;
@@ -527,11 +504,6 @@ public class AudioManager : MonoBehaviour
 
     internal void PlayWheelStopWin() => PlayWinCountUp(wheelWin: true);
     internal void StopWheelStopWin() => StopWinCountUp();
-
-    internal void PlayWinObjectBg() => PlayWinCountUp(wheelWin: true);
-    internal void StopWinObjectBg() => StopWinCountUp();
-
-    internal void PlayWheelAppear() => PlayScatterLand();
 
     internal void StopAllSfxLoops()
     {

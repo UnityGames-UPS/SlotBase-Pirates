@@ -33,13 +33,6 @@ public class SocketIOManager : MonoBehaviour
   private bool JackpotOpen;
   internal bool isConnected;
   internal bool isInitialized;
-
-#if UNITY_EDITOR
-  private const string LiveCheckOutputDir = @"C:\Users\aprab\Downloads\Pirates Reff\_check";
-  private int liveSpinRecordCount = 0;
-  private int liveScatterRecordCount = 0;
-  private int liveUltraRecordCount = 0;
-#endif
   internal bool isExiting;   // True when CloseSocket is called intentionally (exit button)
   private bool isDestroyed;  // True when scene is unloading or application is quitting
   private bool socketSetupStarted;
@@ -357,83 +350,6 @@ public class SocketIOManager : MonoBehaviour
   {
     OnResultReceived(jsonData);
   }
-
-  private void RecordLiveResultEditor(string jsonData)
-  {
-    try
-    {
-      System.IO.Directory.CreateDirectory(LiveCheckOutputDir);
-      liveSpinRecordCount++;
-
-      Newtonsoft.Json.Linq.JToken parsed = null;
-      try
-      {
-        parsed = Newtonsoft.Json.Linq.JToken.Parse(jsonData);
-      }
-      catch
-      {
-      }
-
-      var lineObj = new Newtonsoft.Json.Linq.JObject
-      {
-        ["spin"] = liveSpinRecordCount,
-        ["time"] = DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss.fffK"),
-        ["result"] = parsed ?? (Newtonsoft.Json.Linq.JToken)jsonData
-      };
-
-      string jsonlPath = System.IO.Path.Combine(LiveCheckOutputDir, "live_results.jsonl");
-      System.IO.File.AppendAllText(jsonlPath, lineObj.ToString(Newtonsoft.Json.Formatting.None) + Environment.NewLine);
-
-      var payloadObj = (parsed as Newtonsoft.Json.Linq.JObject)?["payload"] as Newtonsoft.Json.Linq.JObject;
-      if (payloadObj != null)
-      {
-        if (payloadObj["scatterBonus"] is Newtonsoft.Json.Linq.JObject scatterObj &&
-            scatterObj["isTriggered"] != null &&
-            scatterObj["isTriggered"].Type == Newtonsoft.Json.Linq.JTokenType.Boolean &&
-            scatterObj.Value<bool>("isTriggered"))
-        {
-          liveScatterRecordCount++;
-          string scatterPath = System.IO.Path.Combine(LiveCheckOutputDir, $"live_scatter_{liveScatterRecordCount}.json");
-          System.IO.File.WriteAllText(scatterPath, parsed.ToString(Newtonsoft.Json.Formatting.Indented));
-        }
-
-        var ultraToken = payloadObj["ultraWheel"] ?? payloadObj["ultraBonus"];
-        if (IsNonEmptyJsonToken(ultraToken))
-        {
-          liveUltraRecordCount++;
-          string ultraPath = System.IO.Path.Combine(LiveCheckOutputDir, $"live_ultra_{liveUltraRecordCount}.json");
-          System.IO.File.WriteAllText(ultraPath, parsed.ToString(Newtonsoft.Json.Formatting.Indented));
-        }
-      }
-    }
-    catch (Exception ex)
-    {
-      Debug.LogWarning($"[LiveRecorder] Failed to record result: {ex.Message}");
-    }
-  }
-
-  private static bool IsNonEmptyJsonToken(Newtonsoft.Json.Linq.JToken token)
-  {
-    if (token == null ||
-        token.Type == Newtonsoft.Json.Linq.JTokenType.Null ||
-        token.Type == Newtonsoft.Json.Linq.JTokenType.Undefined)
-    {
-      return false;
-    }
-
-    if (token.Type == Newtonsoft.Json.Linq.JTokenType.String &&
-        string.IsNullOrWhiteSpace((string)token))
-    {
-      return false;
-    }
-
-    if (token is Newtonsoft.Json.Linq.JContainer container && !container.HasValues)
-    {
-      return false;
-    }
-
-    return true;
-  }
 #endif
 
   private void OnResultReceived(string jsonData)
@@ -444,9 +360,6 @@ public class SocketIOManager : MonoBehaviour
     }
 
     Debug.Log($"[SocketIO] Result received: {jsonData}");
-#if UNITY_EDITOR
-    RecordLiveResultEditor(jsonData);
-#endif
 
     try
     {

@@ -26,7 +26,6 @@ public class UltraBonusController : MonoBehaviour
     [SerializeField] private CanvasGroup bonusReelsGroup;
     [SerializeField] private RectTransform[] laneStrips = new RectTransform[3];
     [SerializeField] private RectTransform pressPanelRect;
-    [SerializeField] private CanvasGroup pressPanelGroup;
     [SerializeField] private Sprite[] wheelIconSprites = new Sprite[3];   // 1..3 Ultra Slot Wheel
     [SerializeField] private Sprite[] wheelBadgeSprites = new Sprite[3];  // 1..3 Number badges
     [SerializeField] private Transform cellsContainer;

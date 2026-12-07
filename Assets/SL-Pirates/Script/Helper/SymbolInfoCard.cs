@@ -142,15 +142,15 @@ public class SymbolInfoCard : MonoBehaviour
         // Check if special symbol: Wild (ID 9), TempleRiches (ID 10), ScatterWheel (ID 11), UltraWheel (ID 12)
         bool isWild = (symbolId == PiratesSymbols.Wild) || (symbolInfo != null && symbolInfo.isWild) || symbolNameLower.Contains("wild");
         bool isTempleRiches = (symbolId == PiratesSymbols.TempleRiches) || symbolNameLower.Contains("templerich");
-        bool isUSpin = (symbolId == PiratesSymbols.ScatterWheel) || symbolNameLower.Contains("uspin") || symbolNameLower.Contains("scatter");
+        bool isScatter = (symbolId == PiratesSymbols.ScatterWheel) || symbolNameLower.Contains("uspin") || symbolNameLower.Contains("scatter");
         bool isUltraWheel = (symbolId == PiratesSymbols.UltraWheel) || symbolNameLower.Contains("ultrawheel");
 
-        if (isWild || isTempleRiches || isUSpin || isUltraWheel)
+        if (isWild || isTempleRiches || isScatter || isUltraWheel)
         {
             // SPECIAL SYMBOL: Text alignment CENTER
             infoText.alignment = TextAlignmentOptions.Center;
             infoText.textWrappingMode = TextWrappingModes.Normal;
-if (isUSpin)
+if (isScatter)
 {
     infoText.text = "3 or more Scatter Wheel symbols in any position trigger the Scatter Wheel feature.";
 }
