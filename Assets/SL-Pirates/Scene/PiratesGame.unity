@@ -79319,9 +79319,9 @@ MonoBehaviour:
   slotView: {fileID: 1483144622}
   scatterBonusController: {fileID: 1206269885}
   ultraBonusController: {fileID: 1206269886}
-  normalSpinDuration: 2.5
-  turboSpinDuration: 1.5
-  quickSpinCycleDuration: 0.5
+  normalSpinDuration: 5
+  turboSpinDuration: 3
+  quickSpinCycleDuration: 1
 --- !u!4 &1206269884
 Transform:
   m_ObjectHideFlags: 0
@@ -96666,7 +96666,7 @@ MonoBehaviour:
   - {fileID: -4358485000507900568, guid: 4d8416838e844064788c0a82316dd946, type: 3}
   - {fileID: -1072681181551805334, guid: de3d28b23c1bfbb4c8c3157bbb113833, type: 3}
   - {fileID: -6940300764455900227, guid: 72f2b2ba371902149b79c8fdd7bf7d5d, type: 3}
-  teaserExtraDelay: 1.2
+  teaserExtraDelay: 2.4
   reelTransforms:
   - {fileID: 682958188}
   - {fileID: 501705546}
@@ -96716,20 +96716,20 @@ MonoBehaviour:
     - {fileID: 1509928775}
   symbolHeight: 225
   spinSpeed: 2500
-  reelStartStagger: 0.08
-  reelStopStagger: 0.15
+  reelStartStagger: 0.16
+  reelStopStagger: 0.3
   anticipationUpDistance: 30
-  anticipationUpDuration: 0.12
+  anticipationUpDuration: 0.24
   stopOvershootDistance: 80
-  stopOvershootDuration: 0.2
-  stopSettleDuration: 0.3
-  quickStopStagger: 0.06
+  stopOvershootDuration: 0.4
+  stopSettleDuration: 0.6
+  quickStopStagger: 0.12
   quickStopOvershoot: 20
-  quickStopDuration: 0.2
+  quickStopDuration: 0.4
   minSpinCyclesBeforeStop: 3
-  winSymbolLoopDuration: 1.5
+  winSymbolLoopDuration: 3
   winSymbolLoopCount: 2
-  winLineBoxToAnimationDelay: 0.05
+  winLineBoxToAnimationDelay: 0.1
   phase1TotalWinText: {fileID: 2103801738}
   winBoxColumns:
   - rows:
