@@ -2,66 +2,145 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
 using DG.Tweening;
 
 /// <summary>
 /// Controls one Ultra big wheel: single wheel image + radial segment labels rotating together.
-/// TODO: when the artist sends split parts (disc / pointer / hub), only the disc rotates
-/// and the cyclic label-offset logic is replaced by stopping at stopIndex.
+/// Label count and top-segment index come from the existing hierarchy/list with no hardcoded positions.
 /// </summary>
 public class UltraWheelView : MonoBehaviour
 {
     [SerializeField] private RectTransform discRect;
-    [SerializeField] private int segmentCount = 22;
+    [SerializeField] private int topSegmentIndex = 0;
+    [SerializeField] private List<TMP_Text> segmentLabels = new List<TMP_Text>();
     [SerializeField] private TMP_Text topSlotLabel;
+
+    private Sequence activeSpinSeq;
 
     public RectTransform DiscRect => discRect;
 
+    private void Awake()
+    {
+        EnsureSegmentLabels();
+        SetTopLabelMode(atRest: true);
+    }
+
     private void OnEnable()
     {
-        if (discRect != null && topSlotLabel != null)
+        EnsureSegmentLabels();
+        SetTopLabelMode(atRest: true);
+    }
+
+    private void OnDisable()
+    {
+        if (activeSpinSeq != null && activeSpinSeq.IsActive())
         {
-            var seg0 = discRect.Find("Seg_0");
-            if (seg0 != null) seg0.gameObject.SetActive(false);
-            topSlotLabel.gameObject.SetActive(true);
+            activeSpinSeq.Kill();
+            activeSpinSeq = null;
+        }
+        AudioManager.Instance?.StopWheelRotating();
+        if (discRect != null) discRect.localRotation = Quaternion.identity;
+        SetTopLabelMode(atRest: true);
+    }
+
+    private void EnsureSegmentLabels()
+    {
+        if (discRect == null) return;
+        if (segmentLabels != null && segmentLabels.Count > 0)
+        {
+            segmentLabels.RemoveAll(l => l == null);
+            if (segmentLabels.Count > 0) return;
+        }
+
+        segmentLabels = new List<TMP_Text>();
+        var indexed = new List<KeyValuePair<int, TMP_Text>>();
+        var fallback = new List<TMP_Text>();
+
+        for (int i = 0; i < discRect.childCount; i++)
+        {
+            var child = discRect.GetChild(i);
+            var tmp = child.GetComponent<TMP_Text>();
+            if (tmp == null) continue;
+
+            if (child.name.StartsWith("Seg_") && int.TryParse(child.name.Substring(4), NumberStyles.Integer, CultureInfo.InvariantCulture, out int segIdx))
+            {
+                indexed.Add(new KeyValuePair<int, TMP_Text>(segIdx, tmp));
+            }
+            else
+            {
+                fallback.Add(tmp);
+            }
+        }
+
+        if (indexed.Count > 0)
+        {
+            indexed.Sort((a, b) => a.Key.CompareTo(b.Key));
+            for (int i = 0; i < indexed.Count; i++)
+            {
+                segmentLabels.Add(indexed[i].Value);
+            }
+        }
+        else
+        {
+            segmentLabels.AddRange(fallback);
+        }
+    }
+
+    private int GetNormalizedTopIndex()
+    {
+        if (segmentLabels == null || segmentLabels.Count == 0) return -1;
+        int n = segmentLabels.Count;
+        return ((topSegmentIndex % n) + n) % n;
+    }
+
+    private void SetTopLabelMode(bool atRest)
+    {
+        EnsureSegmentLabels();
+        int topIdx = GetNormalizedTopIndex();
+        TMP_Text discTopLabel = (topIdx >= 0 && topIdx < segmentLabels.Count) ? segmentLabels[topIdx] : null;
+
+        if (topSlotLabel != null)
+        {
+            if (discTopLabel != null) discTopLabel.gameObject.SetActive(!atRest);
+            topSlotLabel.gameObject.SetActive(atRest);
+        }
+        else if (discTopLabel != null)
+        {
+            discTopLabel.gameObject.SetActive(true);
         }
     }
 
     /// <summary>
-    /// Re-assigns segment label texts so label 0 (top under pointer at rotation 0)
-    /// displays awards[offset], spreads values across segments, and ensures no two
-    /// neighbouring segments (including wrap-around) display equal values.
+    /// Re-assigns existing segment label texts so the top segment displays awards[offset],
+    /// spreads values evenly without adjacent equal neighbours, and enforces single top-label visibility.
     /// </summary>
     public void ApplyCyclicAwards(List<int> awards, int offset = 0)
     {
-        if (discRect == null) return;
+        EnsureSegmentLabels();
+        if (segmentLabels == null || segmentLabels.Count == 0) return;
 
-        int[] values = BuildNonAdjacentValues(awards, segmentCount, offset);
-        for (int k = 0; k < segmentCount; k++)
+        int count = segmentLabels.Count;
+        int topIdx = GetNormalizedTopIndex();
+        int[] values = BuildNonAdjacentValues(awards, count, offset);
+
+        for (int i = 0; i < count; i++)
         {
-            var lbl = discRect.Find("Seg_" + k)?.GetComponent<TMP_Text>();
+            var lbl = segmentLabels[(topIdx + i) % count];
             if (lbl == null) continue;
             lbl.text = values != null
-                ? values[k].ToString(CultureInfo.InvariantCulture)
+                ? values[i].ToString(CultureInfo.InvariantCulture)
                 : "--";
         }
 
         if (topSlotLabel != null)
         {
-            var seg0 = discRect.Find("Seg_0");
-            if (seg0 != null) seg0.gameObject.SetActive(false);
             topSlotLabel.text = values != null
                 ? values[0].ToString(CultureInfo.InvariantCulture)
                 : "--";
-            topSlotLabel.gameObject.SetActive(true);
         }
-        else
-        {
-            var seg0 = discRect.Find("Seg_0");
-            if (seg0 != null) seg0.gameObject.SetActive(true);
-        }
+
+        SetTopLabelMode(atRest: true);
     }
 
     private static int[] BuildNonAdjacentValues(List<int> awards, int count, int offset)
@@ -72,7 +151,6 @@ public class UltraWheelView : MonoBehaviour
         int startIdx = ((offset % n) + n) % n;
         int[] result = new int[count];
 
-        // Fill round-robin passes starting at startIdx, interleaving tail remainder
         int[] rotated = new int[n];
         for (int i = 0; i < n; i++)
         {
@@ -99,7 +177,6 @@ public class UltraWheelView : MonoBehaviour
             }
         }
 
-        // Repair any adjacent equal values (keeping index 0 locked as the awarded top value)
         for (int pass = 0; pass < 3; pass++)
         {
             bool changed = false;
@@ -135,40 +212,37 @@ public class UltraWheelView : MonoBehaviour
     }
 
     /// <summary>
-    /// Spins exact full turns (5 * 360 deg, ease-out + overshoot-settle) so rotation always ends at 0
-    /// and the baked pointer, crown, and hub remain upright at the top.
+    /// Spins exact full turns (5 * 360 deg, ease-out + overshoot-settle) so rotation always ends at 0.
+    /// Shows the rotating disc top label during spin and restores TopSlotLabel once stopped.
     /// </summary>
     public IEnumerator SpinFullTurns(float duration)
     {
         if (discRect == null) yield break;
 
-        if (topSlotLabel != null)
+        if (activeSpinSeq != null && activeSpinSeq.IsActive())
         {
-            topSlotLabel.gameObject.SetActive(false);
-            var seg0 = discRect.Find("Seg_0");
-            if (seg0 != null) seg0.gameObject.SetActive(true);
+            activeSpinSeq.Kill();
+            activeSpinSeq = null;
         }
 
+        SetTopLabelMode(atRest: false);
+
         discRect.localRotation = Quaternion.identity;
-        float fullTurns = -1800f; // 5 * 360 CW
+        float fullTurns = -1800f;
         float mainDur = Mathf.Max(0.4f, duration - 0.35f);
 
         AudioManager.Instance?.PlayWheelRotating();
 
-        Sequence wheelSeq = DOTween.Sequence();
-        wheelSeq.Append(discRect.DORotate(new Vector3(0f, 0f, -180f), 0.2f, RotateMode.FastBeyond360).SetEase(Ease.InQuad));
-        wheelSeq.Append(discRect.DORotate(new Vector3(0f, 0f, fullTurns - 8f), mainDur, RotateMode.FastBeyond360).SetEase(Ease.OutCubic));
-        wheelSeq.Append(discRect.DORotate(new Vector3(0f, 0f, fullTurns), 0.15f, RotateMode.FastBeyond360).SetEase(Ease.InOutSine));
-        yield return wheelSeq.WaitForCompletion();
+        activeSpinSeq = DOTween.Sequence();
+        activeSpinSeq.Append(discRect.DORotate(new Vector3(0f, 0f, -180f), 0.2f, RotateMode.FastBeyond360).SetEase(Ease.InQuad));
+        activeSpinSeq.Append(discRect.DORotate(new Vector3(0f, 0f, fullTurns - 8f), mainDur, RotateMode.FastBeyond360).SetEase(Ease.OutCubic));
+        activeSpinSeq.Append(discRect.DORotate(new Vector3(0f, 0f, fullTurns), 0.15f, RotateMode.FastBeyond360).SetEase(Ease.InOutSine));
+        yield return activeSpinSeq.WaitForCompletion();
+        activeSpinSeq = null;
 
         AudioManager.Instance?.StopWheelRotating();
         discRect.localRotation = Quaternion.identity;
 
-        if (topSlotLabel != null)
-        {
-            var seg0 = discRect.Find("Seg_0");
-            if (seg0 != null) seg0.gameObject.SetActive(false);
-            topSlotLabel.gameObject.SetActive(true);
-        }
+        SetTopLabelMode(atRest: true);
     }
 }

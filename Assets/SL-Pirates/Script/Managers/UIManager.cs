@@ -258,6 +258,7 @@ public class UIManager : MonoBehaviour
     private Tween uwpWinTween;
     private bool isClosingUniversalWinPopup = false;
     [SerializeField] private float uwpAutoCloseDelay = 5f;
+    private readonly System.Collections.Generic.HashSet<string> warnedMissingPortraitFields = new System.Collections.Generic.HashSet<string>();
 
     private void Awake()
     {
@@ -287,6 +288,57 @@ public class UIManager : MonoBehaviour
     private void OnOrientationChangedRefresh(OrientationChange.OrientationMode mode, int w, int h)
     {
         UpdateJackpotDisplay(null);
+        if (gameManager != null)
+        {
+            if (balanceText != null && !string.IsNullOrEmpty(balanceText.text))
+            {
+                SetTMPText(balanceText, balanceTextPortrait, balanceText.text);
+            }
+            else if (gameManager.playerData != null)
+            {
+                UpdateBalanceDisplay();
+            }
+
+            UpdateBetDisplay();
+            UpdateWinDisplay(currentWinDisplayValue);
+
+            bool wasSpinInteractable = spinButton != null && spinButton.interactable;
+            SetSpinButtonState(currentSpinButtonState);
+            SetButtonInteractable(spinButton, spinButtonPortrait, wasSpinInteractable);
+        }
+
+        if (normalSpeedButton != null || turboSpeedButton != null || quickSpeedButton != null)
+        {
+            SpinSpeed activeSpeed = SpinSpeed.Normal;
+            if (turboSpeedButton != null && turboSpeedButton.gameObject.activeSelf) activeSpeed = SpinSpeed.Turbo;
+            else if (quickSpeedButton != null && quickSpeedButton.gameObject.activeSelf) activeSpeed = SpinSpeed.QuickSpin;
+            UpdateSpeedButtonsVisibility(activeSpeed);
+        }
+
+        SetExpandShrinkButtons(isExpanded);
+        SetButtonActive(settingsOpenButton, settingsOpenButtonPortrait, !isSettingsPanelOpen);
+        SetButtonActive(settingsCloseButton, settingsCloseButtonPortrait, isSettingsPanelOpen);
+        SetButtonActive(settingsBgCloseButton, settingsBgCloseButtonPortrait, isSettingsPanelOpen);
+
+        if (universalWinPopup != null && universalWinPopup.activeSelf && universalWinPopupRect != null)
+        {
+            universalWinPopupRect.DOKill();
+            universalWinPopupRect.localScale = Vector3.one * GetWinPopupBaseScale();
+        }
+    }
+
+    private float GetWinPopupBaseScale()
+    {
+        return Screen.height > Screen.width ? 1.18f : 1f;
+    }
+
+    private void WarnMissingPortraitFieldOnce(Object portraitField, string fieldName)
+    {
+        if (portraitField != null) return;
+        if (warnedMissingPortraitFields.Add(fieldName))
+        {
+            Debug.LogWarning($"[UI] Portrait field not assigned: {fieldName}");
+        }
     }
 
 
@@ -666,6 +718,7 @@ public class UIManager : MonoBehaviour
 
     public void OnSpinButtonPressed()
     {
+        AudioManager.Instance?.NotifyUserGesture();
         if (isSpecialWinActive)
         {
             if (isClosingUniversalWinPopup) return;
@@ -841,6 +894,7 @@ public class UIManager : MonoBehaviour
 
     public void OnSpinButtonHeld()
     {
+        AudioManager.Instance?.NotifyUserGesture();
         if (currentSpinButtonState == SpinButtonState.Spin &&
             gameManager != null &&
             gameManager.currentState == GameState.Idle &&
@@ -1265,6 +1319,11 @@ public class UIManager : MonoBehaviour
             cachedJackpotValues = values;
         }
 
+        WarnMissingPortraitFieldOnce(grandJackpotTextPortrait, nameof(grandJackpotTextPortrait));
+        WarnMissingPortraitFieldOnce(majorJackpotTextPortrait, nameof(majorJackpotTextPortrait));
+        WarnMissingPortraitFieldOnce(minorJackpotTextPortrait, nameof(minorJackpotTextPortrait));
+        WarnMissingPortraitFieldOnce(miniJackpotTextPortrait, nameof(miniJackpotTextPortrait));
+
         var source = values ?? cachedJackpotValues;
         if (source == null)
         {
@@ -1474,12 +1533,14 @@ public class UIManager : MonoBehaviour
         SetButtonInteractable(uwpTakeButton, uwpTakeButtonPortrait, true);
 
         universalWinPopup.SetActive(true);
+        float baseScale = GetWinPopupBaseScale();
         if (universalWinPopupRect)
         {
+            universalWinPopupRect.DOKill();
             universalWinPopupRect.localScale = Vector3.zero;
             Sequence openSeq = DOTween.Sequence();
-            openSeq.Append(universalWinPopupRect.DOScale(1.2f, 0.5f).SetEase(Ease.OutCubic));
-            openSeq.Append(universalWinPopupRect.DOScale(1f, 0.3f).SetEase(Ease.InOutSine));
+            openSeq.Append(universalWinPopupRect.DOScale(1.2f * baseScale, 0.5f).SetEase(Ease.OutCubic));
+            openSeq.Append(universalWinPopupRect.DOScale(baseScale, 0.3f).SetEase(Ease.InOutSine));
         }
 
         if (uwpWinAmountText != null && uwpWinAmountText.gameObject.activeSelf && winAmount > 0)
@@ -1490,6 +1551,7 @@ public class UIManager : MonoBehaviour
             uwpWinAmountText.text = (0.0).ToString(formatStr);
 
             float countUpDuration = 1.0f;
+            AudioManager.Instance?.PlayWinCountUp(wheelWin: false);
 
             uwpWinTween = DOVirtual.Float(0f, (float)winAmount, countUpDuration, (val) =>
             {
@@ -1499,11 +1561,15 @@ public class UIManager : MonoBehaviour
                 }
             }).OnComplete(() =>
             {
+                AudioManager.Instance?.StopWinCountUp();
                 if (uwpWinAmountText != null)
                 {
                     uwpWinAmountText.text = FormatAmount(winAmount);
                 }
                 uwpWinTween = null;
+            }).OnKill(() =>
+            {
+                AudioManager.Instance?.StopWinCountUp();
             });
         }
 
@@ -1580,13 +1646,14 @@ public class UIManager : MonoBehaviour
         SetButtonActive(uwpTakeButton, uwpTakeButtonPortrait, false);
 
         universalWinPopup.SetActive(true);
+        float baseScale = GetWinPopupBaseScale();
         if (universalWinPopupRect)
         {
             universalWinPopupRect.DOKill();
-            universalWinPopupRect.localScale = Vector3.one * 0.6f;
+            universalWinPopupRect.localScale = Vector3.one * (0.6f * baseScale);
             Sequence openSeq = DOTween.Sequence();
-            openSeq.Append(universalWinPopupRect.DOScale(1.05f, 0.25f).SetEase(Ease.OutBack));
-            openSeq.Append(universalWinPopupRect.DOScale(1.0f, 0.10f).SetEase(Ease.InOutSine));
+            openSeq.Append(universalWinPopupRect.DOScale(1.05f * baseScale, 0.25f).SetEase(Ease.OutBack));
+            openSeq.Append(universalWinPopupRect.DOScale(baseScale, 0.10f).SetEase(Ease.InOutSine));
         }
 
         if (uwpScatterAmountText != null)
@@ -1594,17 +1661,22 @@ public class UIManager : MonoBehaviour
             uwpScatterAmountText.transform.DOKill();
             uwpScatterAmountText.transform.localScale = Vector3.one;
             uwpScatterAmountText.SetValue(0);
+            if (totalAward > 0) AudioManager.Instance?.PlayWinCountUp(wheelWin: true);
             uwpWinTween = DOVirtual.Float(0f, (float)totalAward, 1.5f, (val) =>
             {
                 if (uwpScatterAmountText != null) uwpScatterAmountText.SetValue(val);
             }).OnComplete(() =>
             {
+                AudioManager.Instance?.StopWinCountUp();
                 if (uwpScatterAmountText != null)
                 {
                     uwpScatterAmountText.SetValue(totalAward);
                     uwpScatterAmountText.transform.DOPunchScale(Vector3.one * 0.15f, 0.25f, 5, 0.5f);
                 }
                 uwpWinTween = null;
+            }).OnKill(() =>
+            {
+                AudioManager.Instance?.StopWinCountUp();
             });
         }
 
@@ -1674,13 +1746,14 @@ public class UIManager : MonoBehaviour
         SetButtonActive(uwpTakeButton, uwpTakeButtonPortrait, false);
 
         universalWinPopup.SetActive(true);
+        float baseScale = GetWinPopupBaseScale();
         if (universalWinPopupRect)
         {
             universalWinPopupRect.DOKill();
-            universalWinPopupRect.localScale = Vector3.one * 0.6f;
+            universalWinPopupRect.localScale = Vector3.one * (0.6f * baseScale);
             Sequence openSeq = DOTween.Sequence();
-            openSeq.Append(universalWinPopupRect.DOScale(1.05f, 0.25f).SetEase(Ease.OutBack));
-            openSeq.Append(universalWinPopupRect.DOScale(1.0f, 0.10f).SetEase(Ease.InOutSine));
+            openSeq.Append(universalWinPopupRect.DOScale(1.05f * baseScale, 0.25f).SetEase(Ease.OutBack));
+            openSeq.Append(universalWinPopupRect.DOScale(baseScale, 0.10f).SetEase(Ease.InOutSine));
         }
     }
 
@@ -1773,13 +1846,14 @@ public class UIManager : MonoBehaviour
         SetButtonActive(uwpTakeButton, uwpTakeButtonPortrait, false);
 
         universalWinPopup.SetActive(true);
+        float baseScale = GetWinPopupBaseScale();
         if (universalWinPopupRect)
         {
             universalWinPopupRect.DOKill();
-            universalWinPopupRect.localScale = Vector3.one * 0.6f;
+            universalWinPopupRect.localScale = Vector3.one * (0.6f * baseScale);
             Sequence openSeq = DOTween.Sequence();
-            openSeq.Append(universalWinPopupRect.DOScale(1.05f, 0.25f).SetEase(Ease.OutBack));
-            openSeq.Append(universalWinPopupRect.DOScale(1.0f, 0.10f).SetEase(Ease.InOutSine));
+            openSeq.Append(universalWinPopupRect.DOScale(1.05f * baseScale, 0.25f).SetEase(Ease.OutBack));
+            openSeq.Append(universalWinPopupRect.DOScale(baseScale, 0.10f).SetEase(Ease.InOutSine));
         }
 
         if (uwpUltraAmountText != null)
@@ -1788,12 +1862,14 @@ public class UIManager : MonoBehaviour
             uwpUltraAmountText.transform.localScale = Vector3.one;
             uwpUltraAmountText.SetValue(0);
             UpdateWinDisplay(0);
+            if (totalAward > 0) AudioManager.Instance?.PlayWinCountUp(wheelWin: true);
             uwpWinTween = DOVirtual.Float(0f, (float)totalAward, 1.5f, (val) =>
             {
                 if (uwpUltraAmountText != null) uwpUltraAmountText.SetValue(val);
                 UpdateWinDisplay(val);
             }).OnComplete(() =>
             {
+                AudioManager.Instance?.StopWinCountUp();
                 if (uwpUltraAmountText != null)
                 {
                     uwpUltraAmountText.SetValue(totalAward);
@@ -1801,6 +1877,9 @@ public class UIManager : MonoBehaviour
                 }
                 UpdateWinDisplay(totalAward);
                 uwpWinTween = null;
+            }).OnKill(() =>
+            {
+                AudioManager.Instance?.StopWinCountUp();
             });
         }
     }
@@ -1901,7 +1980,8 @@ public class UIManager : MonoBehaviour
             {
                 isClosingUniversalWinPopup = false;
                 universalWinPopupRect.anchoredPosition = Vector2.zero;
-                universalWinPopupRect.localScale = Vector3.one;
+                universalWinPopupRect.localScale = Vector3.one * GetWinPopupBaseScale();
+                AudioManager.Instance?.StopWinCountUp();
                 if (uwpScatterBackdrop != null) uwpScatterBackdrop.gameObject.SetActive(false);
                 if (uwpScatterCanvasGroup != null) uwpScatterCanvasGroup.alpha = 1f;
                 if (uwpUltraCanvasGroup != null) uwpUltraCanvasGroup.alpha = 1f;
@@ -1955,6 +2035,7 @@ public class UIManager : MonoBehaviour
     {
         AudioManager.Instance?.StopPressButtonPopup();
         AudioManager.Instance?.StopWheelStopWin();
+        AudioManager.Instance?.StopWinCountUp();
         uwpWinTween?.Kill();
         uwpWinTween = null;
         uwpPressPulseTween?.Kill();
@@ -1968,7 +2049,7 @@ public class UIManager : MonoBehaviour
         {
             universalWinPopupRect.DOKill();
             universalWinPopupRect.anchoredPosition = Vector2.zero;
-            universalWinPopupRect.localScale = Vector3.one;
+            universalWinPopupRect.localScale = Vector3.one * GetWinPopupBaseScale();
         }
         if (uwpScatterBackdrop != null)
         {

@@ -401,6 +401,7 @@ public class GameManager : MonoBehaviour
         uiManager?.ForceCloseBonusPopupsImmediate();
         slotView?.RestoreAllSymbolColors(killTweens: true);
         AudioManager.Instance?.StopAllSfxLoops();
+        AudioManager.Instance?.ExitBonusMusic();
         isBonusFlowRunning = false;
 
         if (lastResult != null)
@@ -590,6 +591,7 @@ public class GameManager : MonoBehaviour
         ultraBonusController?.ForceStop();
         uiManager?.ForceCloseBonusPopupsImmediate();
         AudioManager.Instance?.StopAllSfxLoops();
+        AudioManager.Instance?.ExitBonusMusic();
 
         if (isAutoPlaying)
         {

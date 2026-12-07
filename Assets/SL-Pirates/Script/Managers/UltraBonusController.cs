@@ -59,6 +59,7 @@ public class UltraBonusController : MonoBehaviour
 
         IsActive = true;
         EnsureCells();
+        AudioManager.Instance?.EnterBonusMusic();
 
         // Transition
         if (ultraTransitionRoot != null)
@@ -500,11 +501,17 @@ public class UltraBonusController : MonoBehaviour
         AudioManager.Instance?.StopUltraBonusReelsSpin();
         AudioManager.Instance?.StopWheelRotating();
         AudioManager.Instance?.StopWheelStopWin();
+        AudioManager.Instance?.ExitBonusMusic();
         pressPulseTween?.Kill();
         pressPulseTween = null;
         foreach (var tw in activeTweens) tw?.Kill();
         activeTweens.Clear();
         ClearAllLanes();
+    }
+
+    private void OnDestroy()
+    {
+        CleanupAll();
     }
 
     private void EnsureCells()

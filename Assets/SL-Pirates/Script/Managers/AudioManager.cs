@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using UnityEngine;
+using DG.Tweening;
 
 public class AudioManager : MonoBehaviour
 {
@@ -19,7 +21,7 @@ public class AudioManager : MonoBehaviour
         _musicVolume  = PlayerPrefs.GetFloat(PrefKeyMusicVol, 0.5f);
         _sfxVolume    = PlayerPrefs.GetFloat(PrefKeySfxVol,   1.0f);
 
-        EnsureExtraSfxSources();
+        EnsureExtraSources();
         ApplyMusicVolume();
         ApplySfxVolume();
     }
@@ -28,6 +30,8 @@ public class AudioManager : MonoBehaviour
     private const string PrefKeysfx      = "audio_sfx_enabled";
     private const string PrefKeyMusicVol = "audio_music_volume";
     private const string PrefKeySfxVol   = "audio_sfx_volume";
+    private const float MinClipRetriggerInterval = 0.05f;
+    private const float BonusBaseDuckFactor = 0.15f;
 
     [Header("Audio Sources")]
     [SerializeField] private AudioSource bgMusicSource;
@@ -37,6 +41,7 @@ public class AudioManager : MonoBehaviour
 
     [Header("Pirates Audio Clips")]
     [SerializeField] private AudioClip clipGameMainBg;          // bg .mp3
+    [SerializeField] private AudioClip clipBonusMusic;          // optional dedicated bonus music
     [SerializeField] private AudioClip clipButtonPressed;       // button pressed.mp3
     [SerializeField] private AudioClip clipSpinStart;           // swoosh slot machine down.mp3
     [SerializeField] private AudioClip clipReelSpinLoop;        // reel spinibng.mp3
@@ -52,23 +57,66 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip clipWheelStop;           // wheel stop.mp3
     [SerializeField] private AudioClip clipWheelStopWin;        // wheel stop onany win.mp3
 
+    private AudioSource bonusMusicSource;
     private AudioSource sfxLoopSource;
     private AudioSource teaserLoopSource;
+    private AudioSource dedicatedOneShotSource;
+    private AudioSource winCountUpSource;
+
+    private readonly Dictionary<AudioClip, float> _lastClipTimes = new Dictionary<AudioClip, float>();
 
     private bool _musicEnabled = true;
     private bool _sfxEnabled   = true;
     private float _musicVolume = 0.5f;
     private float _sfxVolume   = 1.0f;
+    private bool _inBonusMusic = false;
+    private bool _wantsBgMusic = false;
+    private bool _userGestureReceived = false;
+    private bool _isForceMuted = false;
+
+    private Tween _bgFadeTween;
+    private Tween _bonusFadeTween;
 
     internal bool MusicEnabled => _musicEnabled;
     internal bool SfxEnabled   => _sfxEnabled;
     internal float MusicVolume => _musicVolume;
     internal float SfxVolume   => _sfxVolume;
 
-    private void EnsureExtraSfxSources()
+    private void Update()
     {
+        if (!_userGestureReceived &&
+            (Input.GetMouseButtonDown(0) || Input.touchCount > 0 || Input.anyKeyDown))
+        {
+            NotifyUserGesture();
+        }
+    }
+
+    internal void NotifyUserGesture()
+    {
+        if (_userGestureReceived) return;
+        _userGestureReceived = true;
+
+        if (_wantsBgMusic && !_inBonusMusic && bgMusicSource != null && clipGameMainBg != null)
+        {
+            if (bgMusicSource.clip != clipGameMainBg) bgMusicSource.clip = clipGameMainBg;
+            bgMusicSource.loop = true;
+            ApplyMusicVolume();
+#if UNITY_WEBGL && !UNITY_EDITOR
+            bgMusicSource.Stop();
+            bgMusicSource.Play();
+#else
+            if (!bgMusicSource.isPlaying) bgMusicSource.Play();
+#endif
+        }
+    }
+
+    private void EnsureExtraSources()
+    {
+        if (bonusMusicSource == null) bonusMusicSource = CreateChildAudioSource("BonusMusic");
         if (sfxLoopSource == null) sfxLoopSource = CreateChildAudioSource("SfxLoop");
         if (teaserLoopSource == null) teaserLoopSource = CreateChildAudioSource("TeaserLoop");
+        if (dedicatedOneShotSource == null) dedicatedOneShotSource = CreateChildAudioSource("DedicatedOneShot");
+        if (winCountUpSource == null) winCountUpSource = CreateChildAudioSource("WinCountUp");
     }
 
     private AudioSource CreateChildAudioSource(string childName)
@@ -84,11 +132,18 @@ public class AudioManager : MonoBehaviour
         return src;
     }
 
+    internal void SetAllAudioEnabled(bool on)
+    {
+        SetMusicEnabled(on);
+        SetSfxEnabled(on);
+    }
+
     internal void SetMusicEnabled(bool on)
     {
         _musicEnabled = on;
         PlayerPrefs.SetInt(PrefKeyMusic, on ? 1 : 0);
         PlayerPrefs.Save();
+        KillMusicFadeTweens();
         ApplyMusicVolume();
     }
 
@@ -105,6 +160,7 @@ public class AudioManager : MonoBehaviour
         _musicVolume = Mathf.Clamp01(volume);
         PlayerPrefs.SetFloat(PrefKeyMusicVol, _musicVolume);
         PlayerPrefs.Save();
+        KillMusicFadeTweens();
         ApplyMusicVolume();
     }
 
@@ -116,28 +172,69 @@ public class AudioManager : MonoBehaviour
         ApplySfxVolume();
     }
 
+    private void KillMusicFadeTweens()
+    {
+        _bgFadeTween?.Kill();
+        _bgFadeTween = null;
+        _bonusFadeTween?.Kill();
+        _bonusFadeTween = null;
+    }
+
+    private float GetTargetMusicVolume()
+    {
+        return (_musicEnabled && !_isForceMuted) ? _musicVolume : 0f;
+    }
+
     private void ApplyMusicVolume()
     {
-        if (bgMusicSource == null) return;
-        bgMusicSource.volume = _musicEnabled ? _musicVolume : 0f;
+        float target = GetTargetMusicVolume();
+        if (_inBonusMusic)
+        {
+            if (clipBonusMusic != null)
+            {
+                if (bgMusicSource != null) bgMusicSource.volume = 0f;
+                if (bonusMusicSource != null) bonusMusicSource.volume = target;
+            }
+            else
+            {
+                if (bgMusicSource != null) bgMusicSource.volume = target * BonusBaseDuckFactor;
+                if (bonusMusicSource != null) bonusMusicSource.volume = 0f;
+            }
+        }
+        else
+        {
+            if (bgMusicSource != null) bgMusicSource.volume = target;
+            if (bonusMusicSource != null) bonusMusicSource.volume = 0f;
+        }
     }
 
     private void ApplySfxVolume()
     {
-        float v = _sfxEnabled ? _sfxVolume : 0f;
-        if (uiSource           != null) uiSource.volume           = v;
-        if (wheelSegmentSource != null) wheelSegmentSource.volume = v;
-        if (reserveSource      != null) reserveSource.volume      = v;
-        if (sfxLoopSource      != null) sfxLoopSource.volume      = v;
-        if (teaserLoopSource   != null) teaserLoopSource.volume   = v;
+        float v = (_sfxEnabled && !_isForceMuted) ? _sfxVolume : 0f;
+        if (uiSource               != null) uiSource.volume               = v;
+        if (wheelSegmentSource     != null) wheelSegmentSource.volume     = v;
+        if (reserveSource          != null) reserveSource.volume          = v;
+        if (sfxLoopSource          != null) sfxLoopSource.volume          = v;
+        if (teaserLoopSource       != null) teaserLoopSource.volume       = v;
+        if (dedicatedOneShotSource != null) dedicatedOneShotSource.volume = v;
+        if (winCountUpSource       != null) winCountUpSource.volume       = v;
     }
 
-    /// <summary>
-    /// Uses UI source (AudioSource 2). If busy/playing, falls back to reserve source (AudioSource 4).
-    /// </summary>
+    private bool CanTriggerClip(AudioClip clip, float minInterval = MinClipRetriggerInterval)
+    {
+        if (clip == null) return false;
+        float now = Time.unscaledTime;
+        if (_lastClipTimes.TryGetValue(clip, out float prev) && (now - prev) < minInterval)
+        {
+            return false;
+        }
+        _lastClipTimes[clip] = now;
+        return true;
+    }
+
     private void PlayUISound(AudioClip clip)
     {
-        if (!_sfxEnabled || clip == null) return;
+        if (!_sfxEnabled || _isForceMuted || !CanTriggerClip(clip)) return;
 
         if (uiSource != null && !uiSource.isPlaying)
         {
@@ -153,12 +250,22 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+    private void PlayNoStackClip(AudioSource source, AudioClip clip)
+    {
+        if (!_sfxEnabled || _isForceMuted || source == null || clip == null) return;
+        source.Stop();
+        source.clip = clip;
+        source.loop = false;
+        source.volume = _sfxVolume;
+        source.Play();
+    }
+
     private void PlaySfxClip(AudioSource source, AudioClip clip, bool loop)
     {
         if (source == null || clip == null) return;
         source.clip   = clip;
         source.loop   = loop;
-        source.volume = _sfxEnabled ? _sfxVolume : 0f;
+        source.volume = (_sfxEnabled && !_isForceMuted) ? _sfxVolume : 0f;
         source.Play();
     }
 
@@ -178,15 +285,16 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    // Base Music
+    // Base & Bonus Music
     internal void PlayBgMusic()
     {
+        _wantsBgMusic = true;
         if (bgMusicSource == null || clipGameMainBg == null) return;
         if (bgMusicSource.isPlaying && bgMusicSource.clip == clipGameMainBg) return;
 
         bgMusicSource.clip   = clipGameMainBg;
         bgMusicSource.loop   = true;
-        bgMusicSource.volume = _musicEnabled ? _musicVolume : 0f;
+        ApplyMusicVolume();
         bgMusicSource.Play();
     }
 
@@ -194,11 +302,69 @@ public class AudioManager : MonoBehaviour
 
     internal void StopBgMusic()
     {
+        _wantsBgMusic = false;
+        KillMusicFadeTweens();
         StopSource(bgMusicSource);
+        StopSource(bonusMusicSource);
+    }
+
+    internal void EnterBonusMusic(float fadeDuration = 0.4f)
+    {
+        _inBonusMusic = true;
+        EnsureExtraSources();
+        KillMusicFadeTweens();
+
+        float target = GetTargetMusicVolume();
+        if (clipBonusMusic != null && bonusMusicSource != null)
+        {
+            if (bgMusicSource != null)
+            {
+                _bgFadeTween = bgMusicSource.DOFade(0f, fadeDuration).SetUpdate(true);
+            }
+            if (bonusMusicSource.clip != clipBonusMusic || !bonusMusicSource.isPlaying)
+            {
+                bonusMusicSource.clip = clipBonusMusic;
+                bonusMusicSource.loop = true;
+                bonusMusicSource.volume = 0f;
+                bonusMusicSource.Play();
+            }
+            _bonusFadeTween = bonusMusicSource.DOFade(target, fadeDuration).SetUpdate(true);
+        }
+        else if (bgMusicSource != null && bgMusicSource.isPlaying)
+        {
+            _bgFadeTween = bgMusicSource.DOFade(target * BonusBaseDuckFactor, fadeDuration).SetUpdate(true);
+        }
+    }
+
+    internal void ExitBonusMusic(float fadeDuration = 0.5f)
+    {
+        if (!_inBonusMusic) return;
+        _inBonusMusic = false;
+        KillMusicFadeTweens();
+
+        float target = GetTargetMusicVolume();
+        if (bonusMusicSource != null && bonusMusicSource.isPlaying)
+        {
+            _bonusFadeTween = bonusMusicSource.DOFade(0f, fadeDuration).SetUpdate(true).OnComplete(() =>
+            {
+                StopSource(bonusMusicSource);
+            });
+        }
+        if (bgMusicSource != null && clipGameMainBg != null)
+        {
+            if (!bgMusicSource.isPlaying)
+            {
+                bgMusicSource.clip = clipGameMainBg;
+                bgMusicSource.loop = true;
+                bgMusicSource.volume = 0f;
+                bgMusicSource.Play();
+            }
+            _bgFadeTween = bgMusicSource.DOFade(target, fadeDuration).SetUpdate(true);
+        }
     }
 
     // Buttons & UI Popups
-    internal void PlayButton()              => PlayUISound(clipButtonPressed);
+    internal void PlayButton()              { NotifyUserGesture(); PlayUISound(clipButtonPressed); }
     internal void PlayGeneralButtonClick()  => PlayButton();
     internal void PlayBetPlusMinus()        => PlayButton();
     internal void PlayBetPlus()             => PlayButton();
@@ -217,13 +383,15 @@ public class AudioManager : MonoBehaviour
     // Base Spin
     internal void PlaySpinStart()
     {
-        PlayUISound(clipSpinStart);
+        NotifyUserGesture();
+        EnsureExtraSources();
+        PlayNoStackClip(dedicatedOneShotSource, clipSpinStart);
     }
 
     internal void PlayReelSpinLoop()
     {
-        if (!_sfxEnabled || clipReelSpinLoop == null) return;
-        EnsureExtraSfxSources();
+        if (!_sfxEnabled || _isForceMuted || clipReelSpinLoop == null) return;
+        EnsureExtraSources();
         if (sfxLoopSource.isPlaying && sfxLoopSource.clip == clipReelSpinLoop) return;
         PlaySfxClip(sfxLoopSource, clipReelSpinLoop, loop: true);
     }
@@ -235,7 +403,7 @@ public class AudioManager : MonoBehaviour
 
     internal void PlayReelStop()
     {
-        if (!_sfxEnabled || clipReelStop == null) return;
+        if (!_sfxEnabled || _isForceMuted || !CanTriggerClip(clipReelStop)) return;
 
         if (wheelSegmentSource != null)
             wheelSegmentSource.PlayOneShot(clipReelStop);
@@ -250,14 +418,16 @@ public class AudioManager : MonoBehaviour
 
     internal void PlayUltraLand()
     {
-        PlayUISound(clipUltraLand);
+        if (!_sfxEnabled || _isForceMuted || clipUltraLand == null || !CanTriggerClip(clipUltraLand, 0.1f)) return;
+        EnsureExtraSources();
+        PlayNoStackClip(dedicatedOneShotSource, clipUltraLand);
     }
 
     // Teaser Waterfall
     internal void PlayReelTeaser()
     {
-        if (!_sfxEnabled || clipReelTeaser == null) return;
-        EnsureExtraSfxSources();
+        if (!_sfxEnabled || _isForceMuted || clipReelTeaser == null) return;
+        EnsureExtraSources();
         if (teaserLoopSource.isPlaying && teaserLoopSource.clip == clipReelTeaser) return;
         PlaySfxClip(teaserLoopSource, clipReelTeaser, loop: true);
     }
@@ -267,17 +437,34 @@ public class AudioManager : MonoBehaviour
         StopSource(teaserLoopSource);
     }
 
-    // Base Line Win
+    // Base Line Win & Count-Up
     internal void PlayWinLinePhase1Start()
     {
-        PlayUISound(clipLineWin);
+        if (!_sfxEnabled || _isForceMuted || !CanTriggerClip(clipLineWin)) return;
+        EnsureExtraSources();
+        PlayNoStackClip(winCountUpSource, clipLineWin);
+    }
+
+    internal void PlayWinCountUp(bool wheelWin = true)
+    {
+        if (!_sfxEnabled || _isForceMuted) return;
+        EnsureExtraSources();
+        AudioClip clip = wheelWin ? clipWheelStopWin : clipLineWin;
+        if (clip == null) return;
+        PlayNoStackClip(winCountUpSource, clip);
+    }
+
+    internal void StopWinCountUp()
+    {
+        StopSource(winCountUpSource);
+        StopSfxLoopIfClip(clipWheelStopWin);
     }
 
     // Ultra Bonus Flow
     internal void PlayUltraTransition()
     {
-        if (!_sfxEnabled || clipUltraTransition == null) return;
-        EnsureExtraSfxSources();
+        if (!_sfxEnabled || _isForceMuted || clipUltraTransition == null) return;
+        EnsureExtraSources();
         PlaySfxClip(sfxLoopSource, clipUltraTransition, loop: false);
     }
 
@@ -288,8 +475,8 @@ public class AudioManager : MonoBehaviour
 
     internal void PlayPressButtonPopup()
     {
-        if (!_sfxEnabled || clipPressButtonPopup == null) return;
-        EnsureExtraSfxSources();
+        if (!_sfxEnabled || _isForceMuted || clipPressButtonPopup == null) return;
+        EnsureExtraSources();
         if (sfxLoopSource.isPlaying && sfxLoopSource.clip == clipPressButtonPopup) return;
         PlaySfxClip(sfxLoopSource, clipPressButtonPopup, loop: true);
     }
@@ -301,8 +488,8 @@ public class AudioManager : MonoBehaviour
 
     internal void PlayUltraBonusReelsSpin()
     {
-        if (!_sfxEnabled || clipUltraBonusReelsSpin == null) return;
-        EnsureExtraSfxSources();
+        if (!_sfxEnabled || _isForceMuted || clipUltraBonusReelsSpin == null) return;
+        EnsureExtraSources();
         if (sfxLoopSource.isPlaying && sfxLoopSource.clip == clipUltraBonusReelsSpin) return;
         PlaySfxClip(sfxLoopSource, clipUltraBonusReelsSpin, loop: true);
     }
@@ -315,8 +502,8 @@ public class AudioManager : MonoBehaviour
     // Wheel Spin + Stop + Win Popup (Scatter + Ultra)
     internal void PlayWheelRotating()
     {
-        if (!_sfxEnabled || clipWheelRotating == null) return;
-        EnsureExtraSfxSources();
+        if (!_sfxEnabled || _isForceMuted || clipWheelRotating == null) return;
+        EnsureExtraSources();
         if (sfxLoopSource.isPlaying && sfxLoopSource.clip == clipWheelRotating) return;
         PlaySfxClip(sfxLoopSource, clipWheelRotating, loop: true);
     }
@@ -330,7 +517,7 @@ public class AudioManager : MonoBehaviour
 
     internal void PlayWheelStop()
     {
-        if (!_sfxEnabled || clipWheelStop == null) return;
+        if (!_sfxEnabled || _isForceMuted || !CanTriggerClip(clipWheelStop)) return;
 
         if (wheelSegmentSource != null)
             wheelSegmentSource.PlayOneShot(clipWheelStop);
@@ -338,20 +525,11 @@ public class AudioManager : MonoBehaviour
             PlayUISound(clipWheelStop);
     }
 
-    internal void PlayWheelStopWin()
-    {
-        if (!_sfxEnabled || clipWheelStopWin == null) return;
-        EnsureExtraSfxSources();
-        PlaySfxClip(sfxLoopSource, clipWheelStopWin, loop: false);
-    }
+    internal void PlayWheelStopWin() => PlayWinCountUp(wheelWin: true);
+    internal void StopWheelStopWin() => StopWinCountUp();
 
-    internal void StopWheelStopWin()
-    {
-        StopSfxLoopIfClip(clipWheelStopWin);
-    }
-
-    internal void PlayWinObjectBg() => PlayWheelStopWin();
-    internal void StopWinObjectBg() => StopWheelStopWin();
+    internal void PlayWinObjectBg() => PlayWinCountUp(wheelWin: true);
+    internal void StopWinObjectBg() => StopWinCountUp();
 
     internal void PlayWheelAppear() => PlayScatterLand();
 
@@ -359,16 +537,17 @@ public class AudioManager : MonoBehaviour
     {
         StopSource(sfxLoopSource);
         StopSource(teaserLoopSource);
+        StopSource(winCountUpSource);
     }
-
-    private bool isForceMuted = false;
 
     internal void SetMuteAll(bool forceMute)
     {
-        if (forceMute == isForceMuted) return;
-        isForceMuted = forceMute;
+        if (forceMute == _isForceMuted) return;
+        _isForceMuted = forceMute;
 
         AudioListener.volume = forceMute ? 0f : 1f;
+        ApplyMusicVolume();
+        ApplySfxVolume();
     }
 
     private void OnApplicationFocus(bool hasFocus)

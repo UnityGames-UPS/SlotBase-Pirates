@@ -586,7 +586,8 @@ public class SlotView : MonoBehaviour
             for (int col = 0; col < 5; col++)
             {
                 float delay = col * stagger;
-                StartCoroutine(StopSingleReel(col, resultMatrix[col], delay, true));
+                bool playSound = (col == 0);
+                StartCoroutine(StopSingleReel(col, resultMatrix[col], delay, true, playSound));
             }
             float spinLoopWait = 4 * stagger;
             if (spinLoopWait > 0f) yield return new WaitForSeconds(spinLoopWait);
@@ -597,6 +598,7 @@ public class SlotView : MonoBehaviour
         {
             int scatterCount = 0;
             int ultraCount = 0;
+            bool quickStopSoundPlayed = false;
             for (int col = 0; col < 5; col++)
             {
                 if (col > 0 && !quickStopRequested)
@@ -620,7 +622,9 @@ public class SlotView : MonoBehaviour
                     StopWaterfall(col);
                 }
 
-                StartCoroutine(StopSingleReel(col, resultMatrix[col], 0f, quickStopRequested));
+                bool playSound = !quickStopRequested || !quickStopSoundPlayed;
+                if (quickStopRequested) quickStopSoundPlayed = true;
+                StartCoroutine(StopSingleReel(col, resultMatrix[col], 0f, quickStopRequested, playSound));
                 if (col == 4)
                 {
                     AudioManager.Instance?.StopReelSpinLoop();
@@ -640,13 +644,14 @@ public class SlotView : MonoBehaviour
             yield return new WaitForSeconds(settleWait);
         }
 
+        AudioManager.Instance?.StopReelSpinLoop();
         StopAllWaterfalls();
         isSpinning = false;
 
         onComplete?.Invoke();
     }
 
-    private IEnumerator StopSingleReel(int columnIndex, List<int> targetSymbols, float delay, bool isQuickStop)
+    private IEnumerator StopSingleReel(int columnIndex, List<int> targetSymbols, float delay, bool isQuickStop, bool playStopSound = true)
     {
         if (delay > 0)
         {
@@ -674,10 +679,13 @@ public class SlotView : MonoBehaviour
         );
 
         // ── Play reel-stop sound immediately when symbols lock in ──────────
-        AudioManager.Instance?.PlayReelStop();
+        if (playStopSound)
+        {
+            AudioManager.Instance?.PlayReelStop();
+        }
 
         // Detect Scatter / Ultra symbols landing in this column
-        if (currentDisplayMatrix != null && columnIndex < currentDisplayMatrix.Count)
+        if (playStopSound && currentDisplayMatrix != null && columnIndex < currentDisplayMatrix.Count)
         {
             int scatterId = gameManager?.gameConfig != null ? gameManager.gameConfig.scatterSymbolId : PiratesSymbols.ScatterWheel;
             bool hasScatter = false;

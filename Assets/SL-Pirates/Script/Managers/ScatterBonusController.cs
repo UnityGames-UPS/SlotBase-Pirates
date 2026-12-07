@@ -53,6 +53,7 @@ public class ScatterBonusController : MonoBehaviour
 
         EnsureCellWheels();
         IsActive = true;
+        AudioManager.Instance?.EnterBonusMusic();
 
         // 1. Dim all non-scatter cells and hide scatter symbols/animations in scatter cells
         var scatterFlatPositions = new List<int>(pairCount);
@@ -184,6 +185,7 @@ public class ScatterBonusController : MonoBehaviour
     private void CleanupWheelsAndRestore()
     {
         AudioManager.Instance?.StopWheelRotating();
+        AudioManager.Instance?.ExitBonusMusic();
         foreach (var tw in activeTweens)
         {
             tw?.Kill();
@@ -209,6 +211,11 @@ public class ScatterBonusController : MonoBehaviour
         {
             slotView.RestoreAllSymbolColors(killTweens: true);
         }
+    }
+
+    private void OnDestroy()
+    {
+        CleanupWheelsAndRestore();
     }
 
     private void EnsureCellWheels()

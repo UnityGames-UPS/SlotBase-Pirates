@@ -17888,7 +17888,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UltraWheelView
   discRect: {fileID: 458570765}
-  segmentCount: 22
+  topSegmentIndex: 0
+  segmentLabels: []
   topSlotLabel: {fileID: 0}
 --- !u!1 &278231246
 GameObject:
@@ -29156,7 +29157,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UltraWheelView
   discRect: {fileID: 661543534}
-  segmentCount: 22
+  topSegmentIndex: 0
+  segmentLabels: []
   topSlotLabel: {fileID: 1574621503}
 --- !u!1 &445968967
 GameObject:
@@ -87130,6 +87132,7 @@ MonoBehaviour:
   wheelSegmentSource: {fileID: 723936146}
   reserveSource: {fileID: 126421844}
   clipGameMainBg: {fileID: 8300000, guid: 3ef70085d9a4fc94d97f1ea598d1a558, type: 3}
+  clipBonusMusic: {fileID: 0}
   clipButtonPressed: {fileID: 8300000, guid: 85dec574358ac61449df72050e88cabb, type: 3}
   clipSpinStart: {fileID: 8300000, guid: 2dbe7cabdbc43e2469b7ffd863f1cfd4, type: 3}
   clipReelSpinLoop: {fileID: 8300000, guid: 389d1a75025e19d48af9a2d1a3d21483, type: 3}
@@ -111633,7 +111636,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UltraWheelView
   discRect: {fileID: 1053581463}
-  segmentCount: 22
+  topSegmentIndex: 0
+  segmentLabels: []
   topSlotLabel: {fileID: 1891122577}
 --- !u!1 &1707963339
 GameObject:
