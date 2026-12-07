@@ -137,6 +137,7 @@ public class PopupManager : MonoBehaviour
             disconnectionMessageText.text = message;
         }
 
+        if (disconnectionOkButton != null) disconnectionOkButton.interactable = true;
         currentActivePopup = disconnectionPopup;
         disconnectionPopup.SetActive(true);
 
@@ -145,6 +146,7 @@ public class PopupManager : MonoBehaviour
 
     private void OnDisconnectionOkClicked()
     {
+        if (disconnectionOkButton != null) disconnectionOkButton.interactable = false;
         AnimatePopupClose(disconnectionPopupRect, () =>
         {
             disconnectionPopup.SetActive(false);
@@ -227,6 +229,7 @@ public class PopupManager : MonoBehaviour
         }
 
         isErrorCritical = isCritical;
+        if (errorOkButton != null) errorOkButton.interactable = true;
 
         currentActivePopup = errorPopup;
         errorPopup.SetActive(true);
@@ -236,6 +239,7 @@ public class PopupManager : MonoBehaviour
 
     private void OnErrorOkClicked()
     {
+        if (errorOkButton != null) errorOkButton.interactable = false;
         AnimatePopupClose(errorPopupRect, () =>
         {
             errorPopup.SetActive(false);
@@ -296,14 +300,12 @@ public class PopupManager : MonoBehaviour
         if (reconnectionPopup == null || !reconnectionPopup.activeSelf) return;
 
         StopRotation();
+        if (currentActivePopup == reconnectionPopup) currentActivePopup = null;
 
         AnimatePopupClose(reconnectionPopupRect, () =>
         {
+            if (currentActivePopup == reconnectionPopup) return; // re-opened while closing
             reconnectionPopup.SetActive(false);
-            if (currentActivePopup == reconnectionPopup)
-            {
-                currentActivePopup = null;
-            }
             UpdatePopupParentState();
         });
     }
@@ -457,6 +459,7 @@ public class PopupManager : MonoBehaviour
 
         if (popupParent != null) popupParent.SetActive(true);
 
+        SetExitButtonsInteractable(true);
         currentActivePopup = exitGamePopup;
         exitGamePopup.SetActive(true);
 
@@ -465,6 +468,7 @@ public class PopupManager : MonoBehaviour
 
     private void OnExitGameYesClicked()
     {
+        SetExitButtonsInteractable(false);
         AnimatePopupClose(exitGamePopupRect, () =>
         {
             exitGamePopup.SetActive(false);
@@ -476,12 +480,20 @@ public class PopupManager : MonoBehaviour
 
     private void OnExitGameNoClicked()
     {
+        SetExitButtonsInteractable(false);
         AnimatePopupClose(exitGamePopupRect, () =>
         {
+            SetExitButtonsInteractable(true);
             exitGamePopup.SetActive(false);
             if (currentActivePopup == exitGamePopup) currentActivePopup = null;
             UpdatePopupParentState();
         });
+    }
+
+    private void SetExitButtonsInteractable(bool value)
+    {
+        if (exitGameYesButton != null) exitGameYesButton.interactable = value;
+        if (exitGameNoButton != null) exitGameNoButton.interactable = value;
     }
 
     #endregion
@@ -496,6 +508,7 @@ public class PopupManager : MonoBehaviour
         AudioManager.Instance?.PlayPopupOpenClose();
         if (popupRect == null) return;
 
+        popupRect.DOKill();
         popupRect.localScale = Vector3.zero;
         popupRect.DOScale(1f, popupScaleInDuration).SetEase(Ease.OutBack);
     }
@@ -512,7 +525,8 @@ public class PopupManager : MonoBehaviour
             return;
         }
 
-        Sequence closeSeq = DOTween.Sequence();
+        popupRect.DOKill();
+        Sequence closeSeq = DOTween.Sequence().SetTarget(popupRect);
         closeSeq.Append(popupRect.DOScale(1.1f, 0.1f));
         closeSeq.Append(popupRect.DOScale(0f, popupScaleOutDuration).SetEase(Ease.InBack));
         closeSeq.OnComplete(() =>
