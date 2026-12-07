@@ -998,7 +998,6 @@ public class SlotView : MonoBehaviour
             if (wildBadgeImages != null && wildBadgeImages[col, row] != null && wildBadgeImages[col, row].gameObject.activeSelf)
             {
                 PlayFallbackWinAnim(wildBadgeImages[col, row]);
-                continue;
             }
 
             List<Sprite> animSprites = (symbolId >= 0 && symbolId < animationSpriteArrays.Length)

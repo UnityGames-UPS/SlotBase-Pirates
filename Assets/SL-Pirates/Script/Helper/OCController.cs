@@ -42,6 +42,14 @@ public class OCController : MonoBehaviour
     [SerializeField] private RectTransform infoPageScrollObject;
     [SerializeField] private RectTransform guideScrollObject;
 
+    [Header("Bonus Portrait Adaptation")]
+    [SerializeField] private RectTransform wheelStageRect;
+    [SerializeField] private RectTransform wheelStageCharacterRect;
+    [SerializeField] private RectTransform bonusViewportRect;
+    [SerializeField] private RectTransform bonusWoodFrameRect;
+    [SerializeField] private RectTransform winPanelRect;
+    [SerializeField] private RectTransform scatterBackdropRect;
+
     [Header("Animation Settings")]
     [SerializeField] private float transitionDuration = 0.2f;
 
@@ -206,6 +214,34 @@ public class OCController : MonoBehaviour
             {
                 guideScrollObject.sizeDelta = targetScrollSize;
             }
+        }
+
+        // 9. Adapt Bonus UI for Portrait vs Landscape
+        if (wheelStageRect != null)
+        {
+            wheelStageRect.localScale = isMobilePortrait ? new Vector3(0.75f, 0.75f, 1f) : Vector3.one;
+            wheelStageRect.anchoredPosition = isMobilePortrait ? new Vector2(0f, 180f) : Vector2.zero;
+        }
+        if (wheelStageCharacterRect != null)
+        {
+            wheelStageCharacterRect.anchoredPosition = isMobilePortrait ? new Vector2(-580f, -110f) : new Vector2(-790f, -110f);
+            wheelStageCharacterRect.localScale = isMobilePortrait ? new Vector3(0.75f, 0.75f, 1f) : Vector3.one;
+        }
+        if (bonusViewportRect != null)
+        {
+            bonusViewportRect.sizeDelta = isMobilePortrait ? new Vector2(1560f, 845f) : new Vector2(1920f, 845f);
+        }
+        if (bonusWoodFrameRect != null)
+        {
+            bonusWoodFrameRect.localScale = isMobilePortrait ? new Vector3(1.0f, 1.16f, 1f) : new Vector3(1.16f, 1.16f, 1f);
+        }
+        if (winPanelRect != null)
+        {
+            winPanelRect.localScale = isMobilePortrait ? new Vector3(1.18f, 1.18f, 1f) : Vector3.one;
+        }
+        if (scatterBackdropRect != null)
+        {
+            scatterBackdropRect.sizeDelta = isMobilePortrait ? new Vector2(1800f, 3200f) : new Vector2(1920f, 1080f);
         }
     }
 

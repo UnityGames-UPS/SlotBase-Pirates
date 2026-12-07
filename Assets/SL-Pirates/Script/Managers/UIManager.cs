@@ -264,10 +264,27 @@ public class UIManager : MonoBehaviour
         if (spinButtonPortrait != null && spinButtonPortrait.image != null)
             spinButtonPortraitDefaultSprite = spinButtonPortrait.image.sprite;
 
+        UpdateJackpotDisplay(null);
+
         if (jsFunctCalls != null)
         {
             jsFunctCalls.RegisterVisibilityListener(gameObject.name);
         }
+    }
+
+    private void OnEnable()
+    {
+        OrientationChange.OnOrientationChanged += OnOrientationChangedRefresh;
+    }
+
+    private void OnDisable()
+    {
+        OrientationChange.OnOrientationChanged -= OnOrientationChangedRefresh;
+    }
+
+    private void OnOrientationChangedRefresh(OrientationChange.OrientationMode mode, int w, int h)
+    {
+        UpdateJackpotDisplay(null);
     }
 
 
