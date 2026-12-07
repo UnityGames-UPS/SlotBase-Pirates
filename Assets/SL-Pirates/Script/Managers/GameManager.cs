@@ -794,6 +794,19 @@ public class GameManager : MonoBehaviour
         RunDebugSpinResult(json);
     }
 
+    [ContextMenu("Debug: Live Ultra Sample")]
+    private void DebugLiveUltraSample() { RunLiveSample("live_ultra_1.json"); }
+
+    [ContextMenu("Debug: Live Scatter Sample (6+ scatters)")]
+    private void DebugLiveScatterSample() { RunLiveSample("live_scatter_2.json"); }
+
+    private void RunLiveSample(string fileName)
+    {
+        string path = System.IO.Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.UserProfile), "Downloads", "Pirates Reff", "_check", fileName);
+        if (!System.IO.File.Exists(path)) { Debug.LogWarning("[Debug] Live sample not found: " + path); return; }
+        RunDebugSpinResult(System.IO.File.ReadAllText(path));
+    }
+
     [ContextMenu("Debug: Broken Ultra")]
     private void DebugBrokenUltra()
     {

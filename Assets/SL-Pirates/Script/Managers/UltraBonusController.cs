@@ -228,6 +228,25 @@ public class UltraBonusController : MonoBehaviour
         var uw = gameManager?.gameConfig?.piratesFeatures?.ultraWheel;
         List<int>[] awardLists = new List<int>[] { uw?.wheel1Awards, uw?.wheel2Awards, uw?.wheel3Awards };
 
+        // Dim wheels that are not in this round's activeWheels; full colour for the ones that spin
+        for (int wi = 0; wi < 3; wi++)
+        {
+            bool spinsThisRound = false;
+            if (result.wheelSpins != null)
+                foreach (var s in result.wheelSpins) if (s != null && s.wheelId - 1 == wi) { spinsThisRound = true; break; }
+            RectTransform d = (wheelDiscs != null && wi < wheelDiscs.Length) ? wheelDiscs[wi] : null;
+            if (d == null) continue;
+            var view = d.GetComponentInParent<UltraWheelView>();
+            Transform wheelRoot = view != null ? view.transform : d.parent;
+            if (wheelRoot == null) continue;
+            float c = spinsThisRound ? 1f : 0.6f;
+            foreach (var g in wheelRoot.GetComponentsInChildren<UnityEngine.UI.Graphic>(true))
+            {
+                if (g is TMPro.TMP_Text) continue;
+                g.color = new Color(c, c, c, g.color.a);
+            }
+        }
+
         if (result.wheelSpins != null)
         {
             foreach (var spin in result.wheelSpins)

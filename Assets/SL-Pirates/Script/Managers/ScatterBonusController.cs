@@ -42,22 +42,24 @@ public class ScatterBonusController : MonoBehaviour
 
         var triggers = bonus.triggerPositions;
         var spins = bonus.wheelSpins;
-        if (triggers == null || spins == null || triggers.Count == 0 || spins.Count == 0 || triggers.Count != spins.Count)
+        if (triggers == null || spins == null || triggers.Count == 0 || spins.Count == 0)
         {
-            Debug.LogWarning($"[SCATTER RAW] Inconsistent scatter data (triggers={triggers?.Count ?? 0}, spins={spins?.Count ?? 0}). Skipping Scatter wheels.");
+            Debug.LogWarning($"[SCATTER RAW] Missing scatter data (triggers={triggers?.Count ?? 0}, spins={spins?.Count ?? 0}). Skipping Scatter wheels.");
             IsActive = false;
             onComplete?.Invoke();
             yield break;
         }
-        int pairCount = spins.Count;
+        // Valid server data can have more scatter symbols than wheels (max one wheel per wheel type).
+        // Pair positions with wheels in server order; extra scatter cells keep their normal symbol.
+        int pairCount = Mathf.Min(triggers.Count, spins.Count);
 
         EnsureCellWheels();
         IsActive = true;
         AudioManager.Instance?.EnterBonusMusic();
 
         // 1. Dim all non-scatter cells and hide scatter symbols/animations in scatter cells
-        var scatterFlatPositions = new List<int>(pairCount);
-        for (int i = 0; i < pairCount; i++)
+        var scatterFlatPositions = new List<int>(triggers.Count);
+        for (int i = 0; i < triggers.Count; i++)
         {
             var pos = triggers[i];
             if (pos != null)

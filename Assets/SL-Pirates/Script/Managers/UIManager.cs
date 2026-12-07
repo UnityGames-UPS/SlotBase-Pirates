@@ -1818,6 +1818,15 @@ public class UIManager : MonoBehaviour
                 if (uwpUltraWheelPlateTexts[i] == null) continue;
                 int val = (wheelPlateValues != null && i < wheelPlateValues.Length) ? wheelPlateValues[i] : 0;
                 uwpUltraWheelPlateTexts[i].text = val > 0 ? val.ToString() : "0";
+                // Only show the icon + plate of wheels that actually spun this round
+                bool won = val > 0;
+                Transform plate = uwpUltraWheelPlateTexts[i].transform.parent;
+                if (plate != null)
+                {
+                    plate.gameObject.SetActive(won);
+                    Transform icon = plate.parent != null ? plate.parent.Find("Icon_" + (i + 1)) : null;
+                    if (icon != null) icon.gameObject.SetActive(won);
+                }
             }
         }
 
