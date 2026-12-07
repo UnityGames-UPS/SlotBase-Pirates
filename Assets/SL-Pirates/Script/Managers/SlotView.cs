@@ -69,7 +69,7 @@ public class SlotView : MonoBehaviour
     [Header("Reel Teaser (Big Waterfall)")]
     [SerializeField] private List<Sprite> waterfallSprites;
     [SerializeField] private float teaserExtraDelay = 1.2f;
-    private ImageAnimation[] reelWaterfalls;
+    [System.NonSerialized] private ImageAnimation[] reelWaterfalls;
     private bool quickStopRequested;
 
     [Header("Reel Containers")]
@@ -1110,7 +1110,7 @@ public class SlotView : MonoBehaviour
             var tmpText = textTransform.GetComponent<TMPro.TMP_Text>();
             if (tmpText != null)
             {
-                string amountStr = winAmount.ToString("0.###");
+                string amountStr = winAmount.ToString("0.00");
                 tmpText.text = templeRichesMultiplier > 1 ? $"{amountStr} x{templeRichesMultiplier}" : amountStr;
             }
             AnimateTextScaleAppear(textTransform);
@@ -1145,7 +1145,7 @@ public class SlotView : MonoBehaviour
     {
         if (phase1TotalWinText != null)
         {
-            phase1TotalWinText.text = totalWinAmount.ToString("0.###");
+            phase1TotalWinText.text = totalWinAmount.ToString("0.00");
             AnimateTextScaleAppear(phase1TotalWinText.transform);
         }
     }
@@ -1428,7 +1428,7 @@ public class SlotView : MonoBehaviour
 
     private void EnsureReelWaterfalls()
     {
-        if (reelWaterfalls != null) return;
+        if (reelWaterfalls != null && reelWaterfalls.Length == 5) return;
         reelWaterfalls = new ImageAnimation[5];
         if (reelTransforms == null) return;
 
@@ -1455,6 +1455,8 @@ public class SlotView : MonoBehaviour
         if (ia == null || waterfallSprites == null || waterfallSprites.Count == 0) return;
 
         ia.textureArray = waterfallSprites;
+        var wfImage = ia.GetComponent<Image>();
+        if (wfImage != null) wfImage.preserveAspect = false; // fill the whole reel like the reference teaser
         ia.doLoopAnimation = true;
         ia.gameObject.SetActive(true);
         ia.StartAnimation();

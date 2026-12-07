@@ -1373,7 +1373,7 @@ public class UIManager : MonoBehaviour
 
     private string FormatAmount(double amount)
     {
-        return amount.ToString("0.###");
+        return amount.ToString("0.00");
     }
 
     private void SetBetControlsEnabled(bool enabled)
