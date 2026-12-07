@@ -1101,6 +1101,7 @@ public class UIManager : MonoBehaviour
 
     private void OpenGameRulesPanel()
     {
+        AudioManager.Instance?.PlayButton();
         if (isSettingsPanelOpen)
         {
             CloseSettingsPanelImmediate();
@@ -1126,6 +1127,7 @@ public class UIManager : MonoBehaviour
 
     private void OpenGuidePanel()
     {
+        AudioManager.Instance?.PlayButton();
         if (isSettingsPanelOpen)
         {
             CloseSettingsPanelImmediate();
@@ -1403,7 +1405,7 @@ public class UIManager : MonoBehaviour
     {
         if (universalWinPopup == null) return;
 
-        AudioManager.Instance?.PlayWinObjectBg();
+        AudioManager.Instance?.PlayWinLinePhase1Start();
         isSpecialWinActive = true;
         universalWinPopupCallback = onTakePressed;
 
@@ -1492,7 +1494,7 @@ public class UIManager : MonoBehaviour
             return;
         }
 
-        AudioManager.Instance?.PlayWinObjectBg();
+        AudioManager.Instance?.PlayWheelStopWin();
         isSpecialWinActive = true;
         universalWinPopupCallback = onTakePressed;
 
@@ -1588,6 +1590,7 @@ public class UIManager : MonoBehaviour
     {
         if (universalWinPopup == null) return;
 
+        AudioManager.Instance?.PlayPressButtonPopup();
         isSpecialWinActive = true;
         uwpRequireTakeOnly = true;
         universalWinPopupCallback = null;
@@ -1654,6 +1657,7 @@ public class UIManager : MonoBehaviour
 
     internal void CloseUltraPressButtonPopup()
     {
+        AudioManager.Instance?.StopPressButtonPopup();
         uwpPressPulseTween?.Kill();
         uwpPressPulseTween = null;
         if (uwpPressFrameAnim != null) uwpPressFrameAnim.StopAnimation();
@@ -1676,7 +1680,7 @@ public class UIManager : MonoBehaviour
             return;
         }
 
-        AudioManager.Instance?.PlayWinObjectBg();
+        AudioManager.Instance?.PlayWheelStopWin();
         isSpecialWinActive = true;
         uwpRequireTakeOnly = true;
         universalWinPopupCallback = onTakePressed;
@@ -1794,7 +1798,7 @@ public class UIManager : MonoBehaviour
 
     private void OnUniversalWinTakeButtonClicked()
     {
-        AudioManager.Instance?.StopWinObjectBg();
+        AudioManager.Instance?.StopWheelStopWin();
         AudioManager.Instance?.PlayTakeButton();
         CloseUniversalWinPopup();
     }
@@ -1803,7 +1807,7 @@ public class UIManager : MonoBehaviour
     {
         if (universalWinPopup == null || !universalWinPopup.activeSelf) return;
 
-        AudioManager.Instance?.StopWinObjectBg();
+        AudioManager.Instance?.StopWheelStopWin();
 
         if (uwpWinTween != null)
         {

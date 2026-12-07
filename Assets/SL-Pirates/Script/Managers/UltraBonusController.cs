@@ -77,6 +77,7 @@ public class UltraBonusController : MonoBehaviour
                 waterfallAnim.gameObject.SetActive(true);
                 waterfallAnim.StartAnimation();
             }
+            AudioManager.Instance?.PlayUltraTransition();
 
             yield return new WaitForSeconds(1.5f);
 
@@ -150,6 +151,7 @@ public class UltraBonusController : MonoBehaviour
         }
 
         // Spin 3 lanes vertically and stop staggered 0.3s
+        AudioManager.Instance?.PlayUltraBonusReelsSpin();
         bool[] laneStopped = new bool[3];
         Coroutine[] spinCoroutines = new Coroutine[3];
         for (int lane = 0; lane < 3; lane++)
@@ -170,6 +172,7 @@ public class UltraBonusController : MonoBehaviour
             SetLandedLane(lane, wheelType);
             AudioManager.Instance?.PlayReelStop();
         }
+        AudioManager.Instance?.StopUltraBonusReelsSpin();
 
         yield return new WaitForSeconds(1.0f);
         yield return StartCoroutine(OnBonusReelsComplete(result, onComplete));
@@ -213,7 +216,6 @@ public class UltraBonusController : MonoBehaviour
             if (wheelStageGroup != null)
             {
                 wheelStageGroup.alpha = 0f;
-                AudioManager.Instance?.PlayWheelAppear();
                 yield return wheelStageGroup.DOFade(1f, 0.25f).WaitForCompletion();
             }
         }
@@ -252,7 +254,7 @@ public class UltraBonusController : MonoBehaviour
                     }
                 }
 
-                AudioManager.Instance?.PlayReelStop();
+                AudioManager.Instance?.PlayWheelStop();
 
                 if (awardSNT != null)
                 {
@@ -310,13 +312,14 @@ public class UltraBonusController : MonoBehaviour
         float finalZ = targetAngle - 1440f;
         float mainDur = Mathf.Max(0.4f, duration - 0.35f);
 
-        AudioManager.Instance?.PlayWheelSegmentTick();
+        AudioManager.Instance?.PlayWheelRotating();
 
         Sequence wheelSeq = DOTween.Sequence();
         wheelSeq.Append(disc.DORotate(new Vector3(0f, 0f, spinStartZ), 0.2f, RotateMode.FastBeyond360).SetEase(Ease.InQuad));
         wheelSeq.Append(disc.DORotate(new Vector3(0f, 0f, overshootZ), mainDur, RotateMode.FastBeyond360).SetEase(Ease.OutCubic));
         wheelSeq.Append(disc.DORotate(new Vector3(0f, 0f, finalZ), 0.15f, RotateMode.FastBeyond360).SetEase(Ease.InOutSine));
         yield return wheelSeq.WaitForCompletion();
+        AudioManager.Instance?.StopWheelRotating();
     }
 
     public void PopulateWheelStageAwards()
@@ -461,6 +464,11 @@ public class UltraBonusController : MonoBehaviour
 
     private void CleanupAll()
     {
+        AudioManager.Instance?.StopUltraTransition();
+        AudioManager.Instance?.StopPressButtonPopup();
+        AudioManager.Instance?.StopUltraBonusReelsSpin();
+        AudioManager.Instance?.StopWheelRotating();
+        AudioManager.Instance?.StopWheelStopWin();
         pressPulseTween?.Kill();
         pressPulseTween = null;
         foreach (var tw in activeTweens) tw?.Kill();

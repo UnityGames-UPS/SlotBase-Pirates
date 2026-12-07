@@ -76,9 +76,8 @@ public class ScatterBonusController : MonoBehaviour
 
         // 2. Show ScatterWheel with Disc only on each scatter cell, appear scale 0->1.1->1.0 (0.25s, staggered 0.1s),
         // then spin Disc (0.2s ease-in -> ease-out + overshoot settle)
-        AudioManager.Instance?.PlayWheelAppear();
-
         int stoppedCount = 0;
+        bool spinAudioStarted = false;
         for (int i = 0; i < pairCount; i++)
         {
             var pos = triggers[i];
@@ -131,13 +130,17 @@ public class ScatterBonusController : MonoBehaviour
                 float mainSpinDur = Mathf.Max(0.4f, wheelSpinDuration - 0.35f);
                 Sequence spinSeq = DOTween.Sequence();
                 spinSeq.SetDelay(startDelay);
-                spinSeq.AppendCallback(() => AudioManager.Instance?.PlayWheelSegmentTick());
+                if (!spinAudioStarted)
+                {
+                    spinAudioStarted = true;
+                    spinSeq.AppendCallback(() => AudioManager.Instance?.PlayWheelRotating());
+                }
                 spinSeq.Append(cell.disc.DORotate(new Vector3(0f, 0f, -180f), 0.2f, RotateMode.FastBeyond360).SetEase(Ease.InQuad));
                 spinSeq.Append(cell.disc.DORotate(new Vector3(0f, 0f, targetZ - 8f), mainSpinDur, RotateMode.FastBeyond360).SetEase(Ease.OutCubic));
                 spinSeq.Append(cell.disc.DORotate(new Vector3(0f, 0f, targetZ), 0.15f, RotateMode.FastBeyond360).SetEase(Ease.InOutSine));
                 spinSeq.OnComplete(() =>
                 {
-                    AudioManager.Instance?.PlayReelStop();
+                    AudioManager.Instance?.PlayWheelStop();
                     stoppedCount++;
                 });
                 activeTweens.Add(spinSeq);
@@ -152,6 +155,7 @@ public class ScatterBonusController : MonoBehaviour
         {
             yield return null;
         }
+        AudioManager.Instance?.StopWheelRotating();
 
         // 3. Wait 1.0s after last stop
         yield return new WaitForSeconds(postStopDelay);
@@ -185,6 +189,7 @@ public class ScatterBonusController : MonoBehaviour
 
     private void CleanupWheelsAndRestore()
     {
+        AudioManager.Instance?.StopWheelRotating();
         foreach (var tw in activeTweens)
         {
             tw?.Kill();

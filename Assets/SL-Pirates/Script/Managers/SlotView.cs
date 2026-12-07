@@ -142,6 +142,7 @@ public class SlotView : MonoBehaviour
             BuildSymbolSpriteArray();
         }
         DisableAllOverlays();
+        AudioManager.Instance?.PlayReelSpinLoop();
         SetupSymbolButtons();
     }
 
@@ -430,6 +431,7 @@ public class SlotView : MonoBehaviour
         HideAllWildBadges();
 
         DisableAllOverlays();
+        AudioManager.Instance?.PlayReelSpinLoop();
 
         for (int i = 0; i < reelCycleCount.Count; i++)
         {
@@ -586,7 +588,10 @@ public class SlotView : MonoBehaviour
                 float delay = col * stagger;
                 StartCoroutine(StopSingleReel(col, resultMatrix[col], delay, true));
             }
-            yield return new WaitForSeconds((4 * stagger) + quickStopDuration);
+            float spinLoopWait = 4 * stagger;
+            if (spinLoopWait > 0f) yield return new WaitForSeconds(spinLoopWait);
+            AudioManager.Instance?.StopReelSpinLoop();
+            yield return new WaitForSeconds(quickStopDuration);
         }
         else
         {
@@ -616,6 +621,10 @@ public class SlotView : MonoBehaviour
                 }
 
                 StartCoroutine(StopSingleReel(col, resultMatrix[col], 0f, quickStopRequested));
+                if (col == 4)
+                {
+                    AudioManager.Instance?.StopReelSpinLoop();
+                }
 
                 if (col < resultMatrix.Count && resultMatrix[col] != null)
                 {
@@ -667,16 +676,19 @@ public class SlotView : MonoBehaviour
         // ── Play reel-stop sound immediately when symbols lock in ──────────
         AudioManager.Instance?.PlayReelStop();
 
-        // Detect wild symbols in this column for hit sounds
+        // Detect Scatter / Ultra symbols landing in this column
         if (currentDisplayMatrix != null && columnIndex < currentDisplayMatrix.Count)
         {
-            bool hasWild = false;
-            int wildId = gameManager?.gameConfig != null ? gameManager.gameConfig.wildSymbolId : PiratesSymbols.Wild;
+            int scatterId = gameManager?.gameConfig != null ? gameManager.gameConfig.scatterSymbolId : PiratesSymbols.ScatterWheel;
+            bool hasScatter = false;
+            bool hasUltra = false;
             foreach (int sym in currentDisplayMatrix[columnIndex])
             {
-                if (sym == wildId) hasWild = true;
+                if (sym == scatterId) hasScatter = true;
+                else if (sym == PiratesSymbols.UltraWheel) hasUltra = true;
             }
-            if (hasWild) AudioManager.Instance?.PlayReelStop();
+            if (hasScatter) AudioManager.Instance?.PlayScatterLand();
+            if (hasUltra) AudioManager.Instance?.PlayUltraLand();
         }
         // ──────────────────────────────────────────────────────────────────
 
@@ -728,6 +740,7 @@ public class SlotView : MonoBehaviour
         StopAllWaterfalls();
         if (!isSpinning)
         {
+            AudioManager.Instance?.StopReelSpinLoop();
             currentDisplayMatrix = resultMatrix;
             for (int col = 0; col < 5; col++)
             {
@@ -1493,6 +1506,7 @@ public class SlotView : MonoBehaviour
         ia.doLoopAnimation = true;
         ia.gameObject.SetActive(true);
         ia.StartAnimation();
+        AudioManager.Instance?.PlayReelTeaser();
     }
 
     private void StopWaterfall(int col)
@@ -1501,11 +1515,16 @@ public class SlotView : MonoBehaviour
         var ia = reelWaterfalls[col];
         if (ia == null) return;
         ia.StopAnimation();
-        if (ia.gameObject.activeSelf) ia.gameObject.SetActive(false);
+        if (ia.gameObject.activeSelf)
+        {
+            ia.gameObject.SetActive(false);
+            AudioManager.Instance?.StopReelTeaser();
+        }
     }
 
     private void StopAllWaterfalls()
     {
+        AudioManager.Instance?.StopReelTeaser();
         if (reelWaterfalls == null) return;
         for (int c = 0; c < reelWaterfalls.Length; c++)
         {
@@ -1774,6 +1793,8 @@ public class SlotView : MonoBehaviour
 
     private void KillAllTweens()
     {
+        AudioManager.Instance?.StopReelSpinLoop();
+        AudioManager.Instance?.StopReelTeaser();
         foreach (var tween in spinTweens)
         {
             tween?.Kill();

@@ -53,7 +53,7 @@ public class UltraWheelView : MonoBehaviour
         float fullTurns = -1800f; // 5 * 360 CW
         float mainDur = Mathf.Max(0.4f, duration - 0.35f);
 
-        AudioManager.Instance?.PlayWheelSegmentTick();
+        AudioManager.Instance?.PlayWheelRotating();
 
         Sequence wheelSeq = DOTween.Sequence();
         wheelSeq.Append(discRect.DORotate(new Vector3(0f, 0f, -180f), 0.2f, RotateMode.FastBeyond360).SetEase(Ease.InQuad));
@@ -61,6 +61,7 @@ public class UltraWheelView : MonoBehaviour
         wheelSeq.Append(discRect.DORotate(new Vector3(0f, 0f, fullTurns), 0.15f, RotateMode.FastBeyond360).SetEase(Ease.InOutSine));
         yield return wheelSeq.WaitForCompletion();
 
+        AudioManager.Instance?.StopWheelRotating();
         discRect.localRotation = Quaternion.identity;
     }
 }

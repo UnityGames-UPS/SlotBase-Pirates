@@ -4990,11 +4990,11 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 0ce78e686230d4365926b8a4e24e9b30, type: 3}
-  m_PlayOnAwake: 1
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
   m_Volume: 0.5
   m_Pitch: 1
-  Loop: 1
+  Loop: 0
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
@@ -8228,7 +8228,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -47242,7 +47242,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -80019,7 +80019,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -87124,19 +87124,21 @@ MonoBehaviour:
   uiSource: {fileID: 72827552}
   wheelSegmentSource: {fileID: 723936146}
   reserveSource: {fileID: 126421844}
-  clipGameMainBg: {fileID: 8300000, guid: 25ddf52ed6b6d4ae4aea89c0a56e2203, type: 3}
-  clipBetPlusMinus: {fileID: 8300000, guid: 2f2b2ed50e5fe4c05bde643bb826e4c2, type: 3}
-  clipMaxBetReached: {fileID: 8300000, guid: b556940f8a085479cbf7662d579f648c, type: 3}
-  clip3UspinWinLineLoop: {fileID: 8300000, guid: a873c67d75600477baf32901e789e032, type: 3}
-  clipWinObjectBg: {fileID: 8300000, guid: 0ce78e686230d4365926b8a4e24e9b30, type: 3}
-  clipPrimaryActionButton: {fileID: 8300000, guid: cdc28904abf8f482a86f75b5b1087cd1, type: 3}
-  clipGeneralButtonClick: {fileID: 8300000, guid: 50ff95a09cccb499d80af8f5e75f73c2, type: 3}
-  clipPopupOpenClose: {fileID: 8300000, guid: c2ed94ff9b16b4493b05db8e783049c7, type: 3}
-  clipAutoplayPanelOpen: {fileID: 8300000, guid: b5fa0e1081b524a02aa50b9b2088ef61, type: 3}
-  clipFeatureOpenLoop: {fileID: 8300000, guid: 9cdc1ff86a873487d97ad4eec7849cc7, type: 3}
-  clipWheelSegmentTick: {fileID: 8300000, guid: 839489cb9eafa495989ee5a0b651a1f3, type: 3}
-  clipWinLinePhase1Start: {fileID: 8300000, guid: c494e35d645f344e1a65ed0687a532cf, type: 3}
-  clipReelStop: {fileID: 8300000, guid: 16f2d8d30f748472c96c56f3a63797e0, type: 3}
+  clipGameMainBg: {fileID: 8300000, guid: 3ef70085d9a4fc94d97f1ea598d1a558, type: 3}
+  clipButtonPressed: {fileID: 8300000, guid: 85dec574358ac61449df72050e88cabb, type: 3}
+  clipSpinStart: {fileID: 8300000, guid: 2dbe7cabdbc43e2469b7ffd863f1cfd4, type: 3}
+  clipReelSpinLoop: {fileID: 8300000, guid: 389d1a75025e19d48af9a2d1a3d21483, type: 3}
+  clipReelStop: {fileID: 8300000, guid: 0b49719a18e0b9a4cab6dff0090922b7, type: 3}
+  clipLineWin: {fileID: 8300000, guid: 4cb62b0503644e54c9066fd69747ebb0, type: 3}
+  clipScatterLand: {fileID: 8300000, guid: d4293cfc0ba53bc43ac9cd7aa51e5054, type: 3}
+  clipUltraLand: {fileID: 8300000, guid: 6e5e0a60a036160428145356497b9f01, type: 3}
+  clipReelTeaser: {fileID: 8300000, guid: 520dd8f794f54a9448fbf5e6a40251e9, type: 3}
+  clipUltraTransition: {fileID: 8300000, guid: 50eab08eed286d84880183b307dcc3ac, type: 3}
+  clipPressButtonPopup: {fileID: 8300000, guid: 61e61abba8ba90d4eaefc300a8c14620, type: 3}
+  clipUltraBonusReelsSpin: {fileID: 8300000, guid: a916caf563388bc49beca683a0e38bcd, type: 3}
+  clipWheelRotating: {fileID: 8300000, guid: 102284d9ab64fb74da6cf2adc676bbce, type: 3}
+  clipWheelStop: {fileID: 8300000, guid: 048179bfc68a6df47992cd4f11191c4f, type: 3}
+  clipWheelStopWin: {fileID: 8300000, guid: 2410e3c2eb76e8a428d65234c435693a, type: 3}
 --- !u!4 &1330086577
 Transform:
   m_ObjectHideFlags: 0
