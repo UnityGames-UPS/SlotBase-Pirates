@@ -19,6 +19,16 @@ public class UltraWheelView : MonoBehaviour
 
     public RectTransform DiscRect => discRect;
 
+    private void OnEnable()
+    {
+        if (discRect != null && topSlotLabel != null)
+        {
+            var seg0 = discRect.Find("Seg_0");
+            if (seg0 != null) seg0.gameObject.SetActive(false);
+            topSlotLabel.gameObject.SetActive(true);
+        }
+    }
+
     /// <summary>
     /// Re-assigns segment label texts so label 0 (top under pointer at rotation 0)
     /// displays awards[offset], spreads values across segments, and ensures no two
@@ -46,6 +56,11 @@ public class UltraWheelView : MonoBehaviour
                 ? values[0].ToString(CultureInfo.InvariantCulture)
                 : "--";
             topSlotLabel.gameObject.SetActive(true);
+        }
+        else
+        {
+            var seg0 = discRect.Find("Seg_0");
+            if (seg0 != null) seg0.gameObject.SetActive(true);
         }
     }
 
