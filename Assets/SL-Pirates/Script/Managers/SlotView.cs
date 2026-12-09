@@ -1102,15 +1102,9 @@ public class SlotView : MonoBehaviour
     // Sprite assets follow one rule: sprites named "0".."9" and "dot".
     private string FormatWinAmount(double value)
     {
-        string plain = value.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
-        if (!useSpriteNumbers || phase1TotalWinText == null || phase1TotalWinText.spriteAsset == null) return plain;
-        var sb = new System.Text.StringBuilder(plain.Length * 18);
-        foreach (char ch in plain)
-        {
-            if (ch >= '0' && ch <= '9') sb.Append("<sprite name=\"").Append(ch).Append("\">");
-            else if (ch == '.') sb.Append("<sprite name=\"dot\">");
-        }
-        return sb.ToString();
+        if (!useSpriteNumbers || phase1TotalWinText == null || phase1TotalWinText.spriteAsset == null)
+            return value.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
+        return SpriteFontNumber.ToTags(value);
     }
 
     private void ShowPhase1TotalWin(double totalWinAmount)
