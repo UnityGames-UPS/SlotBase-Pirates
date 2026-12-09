@@ -24,6 +24,7 @@ public class ScatterBonusController : MonoBehaviour
         public GameObject wheel;
         public RectTransform plate;
         public SpriteNumberText numberText;
+        public TMP_Text numberTMP;
         public TextMeshProUGUI[] segLabels;
     }
 
@@ -118,6 +119,7 @@ public class ScatterBonusController : MonoBehaviour
             {
                 cell.plate.gameObject.SetActive(false);
                 cell.plate.localScale = Vector3.one;
+                if (cell.numberTMP != null) SpriteFontNumber.Set(cell.numberTMP, spin.awardValue);
             }
 
             float startDelay = i * wheelStaggerDelay;
@@ -247,6 +249,11 @@ public class ScatterBonusController : MonoBehaviour
                 if (refs.plate != null)
                 {
                     refs.numberText = refs.plate.GetComponentInChildren<SpriteNumberText>(true);
+                    refs.numberTMP = refs.plate.Find("AmountText")?.GetComponent<TMP_Text>();
+                    if (refs.numberTMP != null && refs.numberText != null)
+                    {
+                        refs.numberText.gameObject.SetActive(false);
+                    }
                 }
                 cellWheels[c, r] = refs;
             }
