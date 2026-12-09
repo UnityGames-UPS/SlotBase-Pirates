@@ -72,8 +72,6 @@ public class UIManager : MonoBehaviour
     [SerializeField] private ImageAnimation uwpUltraFrameAnim;
     [SerializeField] private SpriteNumberText uwpUltraAmountText;
     [SerializeField] private TMP_Text[] uwpUltraWheelPlateTexts = new TMP_Text[3];
-    private float uwpUltraTitleRestY = 380f;
-    private bool uwpUltraTitleRestCached = false;
     private bool uwpRequireTakeOnly = false;
 
     [Header("Universal Win Popup - Press A Button Variant")]
@@ -222,20 +220,11 @@ public class UIManager : MonoBehaviour
     private bool isExpanded = false;
     private bool isSettingsPanelOpen = false;
 
-    private Tween balanceTween;
-    private Tween winTween;
-
-    // Optimistic balance: the locally-deducted balance shown while the spin is in flight
-    private double optimisticBalance = 0;
-    private bool hasOptimisticBalance = false;
-
     [Header("Rapid Stop Cooldown")]
     [Tooltip("Seconds the player must wait before pressing Stop again after an immediate stop.")]
     [SerializeField] private float rapidStopCooldown = 1f;
     private float lastRapidStopTime = -99f;
 
-    private int currentRulesPage = 0;
-    private bool isPageAnimating;
     [Header("UI State")]
     private double currentWinDisplayValue = 0;
     private bool isSpecialWinActive = false;
@@ -492,7 +481,7 @@ public class UIManager : MonoBehaviour
         {
             autoSpinStopButton.onClick.AddListener(() =>
             {
-                AudioManager.Instance?.PlayAutoplayStop();
+                AudioManager.Instance?.PlayButton();
                 gameManager.StopAutoPlay();
             });
         }
@@ -500,7 +489,7 @@ public class UIManager : MonoBehaviour
         {
             autoSpinStopButtonPortrait.onClick.AddListener(() =>
             {
-                AudioManager.Instance?.PlayAutoplayStop();
+                AudioManager.Instance?.PlayButton();
                 gameManager.StopAutoPlay();
             });
         }
@@ -606,7 +595,7 @@ public class UIManager : MonoBehaviour
         if (gameRulesOpenButton) gameRulesOpenButton.onClick.AddListener(OpenGameRulesPanel);
         if (gameRulesOpenButtonPortrait) gameRulesOpenButtonPortrait.onClick.AddListener(OpenGameRulesPanel);
 
-        if (gameRulesBackButton) gameRulesBackButton.onClick.AddListener(() => { AudioManager.Instance?.PlayPopupClose(); CloseGameRulesPanel(); });
+        if (gameRulesBackButton) gameRulesBackButton.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); CloseGameRulesPanel(); });
     }
 
     private void SetupGuidePanel()
@@ -614,7 +603,7 @@ public class UIManager : MonoBehaviour
         if (guideOpenButton) guideOpenButton.onClick.AddListener(OpenGuidePanel);
         if (guideOpenButtonPortrait) guideOpenButtonPortrait.onClick.AddListener(OpenGuidePanel);
 
-        if (guideBackButton) guideBackButton.onClick.AddListener(() => { AudioManager.Instance?.PlayPopupClose(); CloseGuidePanel(); });
+        if (guideBackButton) guideBackButton.onClick.AddListener(() => { AudioManager.Instance?.PlayButton(); CloseGuidePanel(); });
     }
 
     #endregion
@@ -741,7 +730,7 @@ public class UIManager : MonoBehaviour
 
         if (gameManager.isAutoPlaying)
         {
-            AudioManager.Instance?.PlayAutoplayStop();
+            AudioManager.Instance?.PlayButton();
             gameManager.StopAutoPlay();
             return;
         }
@@ -756,7 +745,7 @@ public class UIManager : MonoBehaviour
     {
         if (gameManager.isAutoPlaying)
         {
-            AudioManager.Instance?.PlayAutoplayStop();
+            AudioManager.Instance?.PlayButton();
             gameManager.StopAutoPlay();
             return;
         }
@@ -768,7 +757,7 @@ public class UIManager : MonoBehaviour
                 return;
 
             lastRapidStopTime = Time.unscaledTime;
-            AudioManager.Instance?.PlaySpinStop();
+            AudioManager.Instance?.PlayButton();
             gameManager.RequestStop();
         }
     }
@@ -901,7 +890,7 @@ public class UIManager : MonoBehaviour
     private void OpenAutoPlayPanel()
     {
         if (isSpecialWinActive || (gameManager != null && gameManager.IsBonusActive)) return;
-        AudioManager.Instance?.PlayAutoplayPanelOpen();
+        AudioManager.Instance?.PlayButton();
         if (isSettingsPanelOpen)
             CloseSettingsPanelImmediate();
 
@@ -920,7 +909,7 @@ public class UIManager : MonoBehaviour
 
     private void CloseAutoPlayPanel()
     {
-        AudioManager.Instance?.PlayPopupClose();
+        AudioManager.Instance?.PlayButton();
 
         if (autoPlayPanelRect)
         {
@@ -1277,7 +1266,7 @@ public class UIManager : MonoBehaviour
     {
         if (!popupRect) return;
 
-        AudioManager.Instance?.PlayPopupClose();
+        AudioManager.Instance?.PlayButton();
 
         Sequence closeSeq = DOTween.Sequence();
         closeSeq.Append(popupRect.DOScale(1.1f, 0.1f));
@@ -1373,7 +1362,7 @@ public class UIManager : MonoBehaviour
 
     private string FormatAmount(double amount)
     {
-        return amount.ToString("0.00");
+        return amount.ToString("0.###");
     }
 
     private void SetBetControlsEnabled(bool enabled)
@@ -1417,8 +1406,8 @@ public class UIManager : MonoBehaviour
                     for (int m = 0; m < symbol.multipliers.Count; m++)
                     {
                         double win = symbol.multipliers[m];
-                        string line = $"{currentMatch}<pos=58>X<pos=126><mspace=32>{win.ToString("0.###").PadLeft(3)}</mspace>"; // same columns as the reference paytable
-                        if (m == 0) fullText = "<line-height=60>" + line;
+                        string line = $"{currentMatch}     {win.ToString("0.###")}";
+                        if (m == 0) fullText = line;
                         else fullText += $"\n{line}";
                         
                         currentMatch--;
@@ -1436,8 +1425,6 @@ public class UIManager : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (balanceTween != null) balanceTween.Kill();
-        if (winTween != null) winTween.Kill();
         DOTween.KillAll();
     }
 
@@ -1469,7 +1456,7 @@ public class UIManager : MonoBehaviour
             return;
         }
 
-        AudioManager.Instance?.PlayWheelStopWin();
+        AudioManager.Instance?.PlayWinCountUp(wheelWin: true);
         isClosingUniversalWinPopup = false;
         isSpecialWinActive = true;
         universalWinPopupCallback = onTakePressed;
@@ -1651,7 +1638,7 @@ public class UIManager : MonoBehaviour
             return;
         }
 
-        AudioManager.Instance?.PlayWheelStopWin();
+        AudioManager.Instance?.PlayWinCountUp(wheelWin: true);
         isClosingUniversalWinPopup = false;
         isSpecialWinActive = true;
         uwpRequireTakeOnly = true;
@@ -1779,8 +1766,8 @@ public class UIManager : MonoBehaviour
 
     private void OnUniversalWinTakeButtonClicked()
     {
-        AudioManager.Instance?.StopWheelStopWin();
-        AudioManager.Instance?.PlayTakeButton();
+        AudioManager.Instance?.StopWinCountUp();
+        AudioManager.Instance?.PlayButton();
         CloseUniversalWinPopup();
     }
 
@@ -1789,7 +1776,7 @@ public class UIManager : MonoBehaviour
         if (universalWinPopup == null || !universalWinPopup.activeSelf || isClosingUniversalWinPopup) return;
         isClosingUniversalWinPopup = true;
 
-        AudioManager.Instance?.StopWheelStopWin();
+        AudioManager.Instance?.StopWinCountUp();
 
         if (uwpWinTween != null)
         {
@@ -1891,7 +1878,6 @@ public class UIManager : MonoBehaviour
     internal void ForceCloseBonusPopupsImmediate()
     {
         AudioManager.Instance?.StopPressButtonPopup();
-        AudioManager.Instance?.StopWheelStopWin();
         AudioManager.Instance?.StopWinCountUp();
         uwpWinTween?.Kill();
         uwpWinTween = null;

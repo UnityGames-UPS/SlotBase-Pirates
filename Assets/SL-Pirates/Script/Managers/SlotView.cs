@@ -69,7 +69,7 @@ public class SlotView : MonoBehaviour
     [Header("Reel Teaser (Big Waterfall)")]
     [SerializeField] private List<Sprite> waterfallSprites;
     [SerializeField] private float teaserExtraDelay = 1.2f;
-    [System.NonSerialized] private ImageAnimation[] reelWaterfalls;
+    private ImageAnimation[] reelWaterfalls;
     private bool quickStopRequested;
 
     [Header("Reel Containers")]
@@ -108,8 +108,6 @@ public class SlotView : MonoBehaviour
 
     [Header("Phase 1 Total Win Presentation")]
     [SerializeField] private TMPro.TMP_Text phase1TotalWinText;
-    [Tooltip("Draw the win amount with the sprite asset assigned on the central win text (digits named 0-9 and dot). Off = normal font.")]
-    [SerializeField] private bool useSpriteNumbers = true;
 
     [Header("Win Box Overlays — Col 0..4  (each has 3 rows: 0=top .. 2=bottom)")]
     [SerializeField] private ColumnOverlays[] winBoxColumns = new ColumnOverlays[5];
@@ -152,6 +150,7 @@ public class SlotView : MonoBehaviour
             BuildSymbolSpriteArray();
         }
         DisableAllOverlays();
+        AudioManager.Instance?.PlayReelSpinLoop();
         SetupSymbolButtons();
     }
 
@@ -926,7 +925,6 @@ public class SlotView : MonoBehaviour
         yield return StartCoroutine(AnimateWinPositions(allWinPositions));
 
         KillWinTweens(false);
-        HideAllWinLineTexts();
         HidePhase1TotalWinText();
 
         // Invoke onComplete immediately after Phase 1 so game logic (Autoplay / Win complete) can proceed
@@ -947,9 +945,11 @@ public class SlotView : MonoBehaviour
             if (winLine.positions == null || winLine.positions.Count == 0) continue;
 
             KillWinTweens(false);
-            HideAllWinLineTexts();
 
-            ShowLineWinAmount(winLine.winAmount, winLine.templeRichesMultiplier);
+            int firstFlatIndex = winLine.positions[0];
+            int firstRow = firstFlatIndex / 5;
+            int firstCol = firstFlatIndex % 5;
+            ShowWinLineTextOnIcon(firstCol, firstRow, winLine.winAmount, winLine.templeRichesMultiplier);
 
             yield return StartCoroutine(AnimateWinPositions(winLine.positions, 1));
         }
@@ -1091,51 +1091,27 @@ public class SlotView : MonoBehaviour
         }
     }
 
-    // Phase 2: each line's amount is shown in the single central win text (no per-icon texts).
-    private void ShowLineWinAmount(double winAmount, int templeRichesMultiplier = 1)
+    private void ShowWinLineTextOnIcon(int col, int row, double winAmount, int templeRichesMultiplier = 1)
     {
-        if (phase1TotalWinText == null) return;
-        string amount = FormatWinAmount(winAmount);
-        phase1TotalWinText.text = templeRichesMultiplier > 1 ? amount + " x" + templeRichesMultiplier : amount;
-        AnimateTextScaleAppear(phase1TotalWinText.transform);
-    }
+        if (col < 0 || col >= reelImagesList.Count) return;
+        var reel = reelImagesList[col];
+        if (reel.images == null) return;
+        int imageIndex = 2 + row;
+        if (imageIndex >= reel.images.Count) return;
 
-    // Writes the amount as sprite tags when the central text has a sprite asset (Inspector: Use Sprite Numbers).
-    // Sprite assets follow one rule: sprites named "0".."9" and "dot".
-    private string FormatWinAmount(double value)
-    {
-        string plain = value.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
-        if (!useSpriteNumbers || phase1TotalWinText == null || phase1TotalWinText.spriteAsset == null) return plain;
-        var sb = new System.Text.StringBuilder(plain.Length * 18);
-        foreach (char ch in plain)
-        {
-            if (ch >= '0' && ch <= '9') sb.Append("<sprite name=\"").Append(ch).Append("\">");
-            else if (ch == '.') sb.Append("<sprite name=\"dot\">");
-        }
-        return sb.ToString();
-    }
+        Image symbolImage = reel.images[imageIndex];
+        if (symbolImage == null) return;
 
-    private void HideAllWinLineTexts()
-    {
-        if (reelImagesList == null) return;
-        foreach (var reel in reelImagesList)
+        Transform textTransform = symbolImage.transform.Find("WinLineText");
+        if (textTransform != null)
         {
-            if (reel.images != null)
+            var tmpText = textTransform.GetComponent<TMPro.TMP_Text>();
+            if (tmpText != null)
             {
-                foreach (var image in reel.images)
-                {
-                    if (image != null)
-                    {
-                        Transform textTransform = image.transform.Find("WinLineText");
-                        if (textTransform != null)
-                        {
-                            textTransform.DOKill();
-                            textTransform.localScale = Vector3.one;
-                            textTransform.gameObject.SetActive(false);
-                        }
-                    }
-                }
+                string amountStr = winAmount.ToString("0.###");
+                tmpText.text = templeRichesMultiplier > 1 ? $"{amountStr} x{templeRichesMultiplier}" : amountStr;
             }
+            AnimateTextScaleAppear(textTransform);
         }
     }
 
@@ -1143,7 +1119,7 @@ public class SlotView : MonoBehaviour
     {
         if (phase1TotalWinText != null)
         {
-            phase1TotalWinText.text = FormatWinAmount(totalWinAmount);
+            phase1TotalWinText.text = totalWinAmount.ToString("0.###");
             AnimateTextScaleAppear(phase1TotalWinText.transform);
         }
     }
@@ -1170,22 +1146,6 @@ public class SlotView : MonoBehaviour
         seq.Append(textTransform.DOScale(1.0f, durationDown).SetEase(Ease.InQuad));
         winTweens.Add(seq);
     }
-    // Teal win boxes on given cells (used by the Scatter bonus).
-    internal void ShowWinBoxes(IEnumerable<int> flatPositions)
-    {
-        if (flatPositions == null) return;
-        foreach (int flatIndex in flatPositions)
-        {
-            int row = flatIndex / 5, col = flatIndex % 5;
-            if (col >= 0 && col < 5 && row >= 0 && row < 3) EnableWinBox(col, row);
-        }
-    }
-
-    internal void HideWinBoxes()
-    {
-        DisableColumns(winBoxColumns);
-    }
-
     private void EnableWinBox(int col, int row)
     {
         var go = WinBox(winBoxColumns, col, row);
@@ -1397,7 +1357,6 @@ public class SlotView : MonoBehaviour
 
         StopAllWaterfalls();
         DisableColumns(winBoxColumns);
-        HideAllWinLineTexts();
         HidePhase1TotalWinText();
 
         // Restore all symbol image colors, scales, and opacities
@@ -1442,7 +1401,7 @@ public class SlotView : MonoBehaviour
 
     private void EnsureReelWaterfalls()
     {
-        if (reelWaterfalls != null && reelWaterfalls.Length == 5) return;
+        if (reelWaterfalls != null) return;
         reelWaterfalls = new ImageAnimation[5];
         if (reelTransforms == null) return;
 
@@ -1469,8 +1428,6 @@ public class SlotView : MonoBehaviour
         if (ia == null || waterfallSprites == null || waterfallSprites.Count == 0) return;
 
         ia.textureArray = waterfallSprites;
-        var wfImage = ia.GetComponent<Image>();
-        if (wfImage != null) wfImage.preserveAspect = false; // fill the whole reel like the reference teaser
         ia.doLoopAnimation = true;
         ia.gameObject.SetActive(true);
         ia.StartAnimation();
@@ -1483,8 +1440,11 @@ public class SlotView : MonoBehaviour
         var ia = reelWaterfalls[col];
         if (ia == null) return;
         ia.StopAnimation();
-        // Sound keeps running while the teaser moves to the next reel; StopAllWaterfalls ends it.
-        if (ia.gameObject.activeSelf) ia.gameObject.SetActive(false);
+        if (ia.gameObject.activeSelf)
+        {
+            ia.gameObject.SetActive(false);
+            AudioManager.Instance?.StopReelTeaser();
+        }
     }
 
     private void StopAllWaterfalls()
@@ -1677,7 +1637,7 @@ public class SlotView : MonoBehaviour
         }
 
         EnsureWildBadgeImages();
-        Color dimColor = new Color(0.3f, 0.3f, 0.3f, 1f); // dark layer like the reference
+        Color dimColor = new Color(0.45f, 0.45f, 0.45f, 1f);
         for (int col = 0; col < 5 && col < reelImagesList.Count; col++)
         {
             var reel = reelImagesList[col];

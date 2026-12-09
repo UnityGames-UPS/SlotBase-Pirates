@@ -352,15 +352,6 @@ public class AudioManager : MonoBehaviour
 
     // Buttons & UI Popups
     internal void PlayButton()              { NotifyUserGesture(); PlayUISound(clipButtonPressed); }
-    internal void PlayBetPlusMinus()        => PlayButton();
-    internal void PlayMaxBetReached()       => PlayButton();
-    internal void PlayPopupOpenClose()      => PlayButton();
-    internal void PlayPopupClose()          => PlayButton();
-    internal void PlayAutoplayPanelOpen()   => PlayButton();
-    internal void PlayPrimaryActionButton() => PlayButton();
-    internal void PlaySpinStop()            => PlayButton();
-    internal void PlayTakeButton()          => PlayButton();
-    internal void PlayAutoplayStop()        => PlayButton();
 
     // Base Spin
     internal void PlaySpinStart()
@@ -506,9 +497,6 @@ public class AudioManager : MonoBehaviour
         else
             PlayUISound(clipWheelStop);
     }
-
-    internal void PlayWheelStopWin() => PlayWinCountUp(wheelWin: true);
-    internal void StopWheelStopWin() => StopWinCountUp();
 
     internal void StopAllSfxLoops()
     {

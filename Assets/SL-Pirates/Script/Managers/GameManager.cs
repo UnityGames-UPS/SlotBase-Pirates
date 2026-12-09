@@ -95,11 +95,11 @@ public class GameManager : MonoBehaviour
 
         if (nextIndex == maxIndex)
         {
-            AudioManager.Instance?.PlayMaxBetReached();
+            AudioManager.Instance?.PlayButton();
         }
         else
         {
-            AudioManager.Instance?.PlayBetPlusMinus();
+            AudioManager.Instance?.PlayButton();
         }
 
         SetBetIndex(nextIndex);
@@ -119,11 +119,11 @@ public class GameManager : MonoBehaviour
 
         if (nextIndex == maxIndex)
         {
-            AudioManager.Instance?.PlayMaxBetReached();
+            AudioManager.Instance?.PlayButton();
         }
         else
         {
-            AudioManager.Instance?.PlayBetPlusMinus();
+            AudioManager.Instance?.PlayButton();
         }
 
         SetBetIndex(nextIndex);

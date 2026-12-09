@@ -184,7 +184,7 @@ public class UltraBonusController : MonoBehaviour
     public void OnStartPressed()
     {
         if (!IsActive || startPressed) return;
-        AudioManager.Instance?.PlayPrimaryActionButton();
+        AudioManager.Instance?.PlayButton();
         startPressed = true;
     }
 
@@ -518,7 +518,7 @@ public class UltraBonusController : MonoBehaviour
         AudioManager.Instance?.StopPressButtonPopup();
         AudioManager.Instance?.StopUltraBonusReelsSpin();
         AudioManager.Instance?.StopWheelRotating();
-        AudioManager.Instance?.StopWheelStopWin();
+        AudioManager.Instance?.StopWinCountUp();
         AudioManager.Instance?.ExitBonusMusic();
         pressPulseTween?.Kill();
         pressPulseTween = null;

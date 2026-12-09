@@ -505,7 +505,7 @@ public class PopupManager : MonoBehaviour
     /// </summary>
     private void AnimatePopupOpen(RectTransform popupRect)
     {
-        AudioManager.Instance?.PlayPopupOpenClose();
+        AudioManager.Instance?.PlayButton();
         if (popupRect == null) return;
 
         popupRect.DOKill();
@@ -518,7 +518,7 @@ public class PopupManager : MonoBehaviour
     /// </summary>
     private void AnimatePopupClose(RectTransform popupRect, System.Action onComplete)
     {
-        AudioManager.Instance?.PlayPopupOpenClose();
+        AudioManager.Instance?.PlayButton();
         if (popupRect == null)
         {
             onComplete?.Invoke();
