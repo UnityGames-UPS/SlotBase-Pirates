@@ -1362,7 +1362,7 @@ public class UIManager : MonoBehaviour
 
     private string FormatAmount(double amount)
     {
-        return amount.ToString("0.###");
+        return amount.ToString("0.00");
     }
 
     private void SetBetControlsEnabled(bool enabled)
@@ -1406,8 +1406,8 @@ public class UIManager : MonoBehaviour
                     for (int m = 0; m < symbol.multipliers.Count; m++)
                     {
                         double win = symbol.multipliers[m];
-                        string line = $"{currentMatch}     {win.ToString("0.###")}";
-                        if (m == 0) fullText = line;
+                        string line = $"{currentMatch}<pos=58>X<pos=126><mspace=32>{win.ToString("0.###").PadLeft(3)}</mspace>"; // same columns as the reference paytable
+                        if (m == 0) fullText = "<line-height=60>" + line;
                         else fullText += $"\n{line}";
                         
                         currentMatch--;
