@@ -38,6 +38,8 @@ public class UltraBonusController : MonoBehaviour
     [SerializeField] private CanvasGroup wheelStageGroup;
     [SerializeField] private RectTransform[] wheelDiscs = new RectTransform[3];
     [SerializeField] private SpriteNumberText[] wheelAwardNumbers = new SpriteNumberText[3];
+    [Tooltip("TMP text with a number sprite asset. When assigned it is used instead of the old SpriteNumberText above.")]
+    [SerializeField] private TMP_Text[] wheelAwardTMP = new TMP_Text[3];
 
     private Image[,] laneSlotIcons;
     private Image[,] laneSlotBadges;
@@ -215,6 +217,7 @@ public class UltraBonusController : MonoBehaviour
             {
                 if (wheelDiscs[i] != null) wheelDiscs[i].localRotation = Quaternion.identity;
                 if (wheelAwardNumbers[i] != null) wheelAwardNumbers[i].gameObject.SetActive(false);
+                if (wheelAwardTMP != null && i < wheelAwardTMP.Length && wheelAwardTMP[i] != null) wheelAwardTMP[i].gameObject.SetActive(false);
             }
             if (wheelStageGroup != null)
             {
@@ -254,6 +257,7 @@ public class UltraBonusController : MonoBehaviour
                 int wIdx = Mathf.Clamp(spin.wheelId - 1, 0, 2);
                 RectTransform disc = wheelDiscs != null && wIdx < wheelDiscs.Length ? wheelDiscs[wIdx] : null;
                 SpriteNumberText awardSNT = wheelAwardNumbers != null && wIdx < wheelAwardNumbers.Length ? wheelAwardNumbers[wIdx] : null;
+                TMP_Text awardTMP = wheelAwardTMP != null && wIdx < wheelAwardTMP.Length ? wheelAwardTMP[wIdx] : null;
 
                 var list = awardLists[wIdx];
                 if (list != null && list.Count > 0)
@@ -278,7 +282,15 @@ public class UltraBonusController : MonoBehaviour
 
                 AudioManager.Instance?.PlayWheelStop();
 
-                if (awardSNT != null)
+                if (awardTMP != null)
+                {
+                    awardTMP.gameObject.SetActive(true);
+                    SpriteFontNumber.Set(awardTMP, spin.awardValue);
+                    awardTMP.transform.DOKill();
+                    awardTMP.transform.localScale = Vector3.one;
+                    awardTMP.transform.DOPunchScale(Vector3.one * 0.15f, 0.25f, 5, 0.5f);
+                }
+                else if (awardSNT != null)
                 {
                     awardSNT.gameObject.SetActive(true);
                     awardSNT.SetValue(spin.awardValue);
