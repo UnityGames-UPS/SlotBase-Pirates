@@ -71,6 +71,7 @@ public class ScatterBonusController : MonoBehaviour
         if (slotView != null)
         {
             slotView.DimOnlyCells(scatterFlatPositions);
+            slotView.ShowWinBoxes(scatterFlatPositions);
         }
 
         // 2. Show ScatterWheel with Disc only on each scatter cell, appear scale 0->1.1->1.0 (0.25s, staggered 0.1s),
@@ -211,6 +212,7 @@ public class ScatterBonusController : MonoBehaviour
 
         if (slotView != null)
         {
+            slotView.HideWinBoxes();
             slotView.RestoreAllSymbolColors(killTweens: true);
         }
     }
