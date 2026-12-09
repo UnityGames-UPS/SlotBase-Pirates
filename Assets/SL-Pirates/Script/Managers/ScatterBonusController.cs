@@ -25,11 +25,12 @@ public class ScatterBonusController : MonoBehaviour
         public RectTransform plate;
         public SpriteNumberText numberText;
         public TMP_Text numberTMP;
-        public TextMeshProUGUI[] segLabels;
+        public TMP_Text[] segLabels;
     }
 
     private CellWheelRefs[,] cellWheels;
     private readonly List<Tween> activeTweens = new List<Tween>();
+    private bool warnedMissingSegLabels;
 
     public bool IsActive { get; private set; }
 
@@ -234,26 +235,26 @@ public class ScatterBonusController : MonoBehaviour
         {
             for (int r = 0; r < 3; r++)
             {
-                Transform cellParent = slotView.GetCellOverlayParent(c, r);
-                if (cellParent == null) continue;
-                Transform sw = cellParent.Find("ScatterWheel");
-                if (sw == null) continue;
+                var cellComp = slotView.GetCellOverlayParent(c, r)?.GetComponent<ScatterWheelCell>();
+                if (cellComp == null || cellComp.Disc == null)
+                {
+                    Debug.LogWarning($"[ScatterBonusController] Missing ScatterWheelCell or Disc on cell ({c},{r}).");
+                    continue;
+                }
 
                 var refs = new CellWheelRefs
                 {
-                    root = sw.gameObject,
-                    disc = sw.Find("Disc") as RectTransform,
-                    wheel = sw.Find("Wheel")?.gameObject,
-                    plate = sw.Find("Plate") as RectTransform
+                    root = cellComp.Disc.parent != null ? cellComp.Disc.parent.gameObject : null,
+                    disc = cellComp.Disc,
+                    wheel = cellComp.Wheel,
+                    plate = cellComp.Plate,
+                    numberTMP = cellComp.AmountText,
+                    numberText = cellComp.LegacyAmount,
+                    segLabels = cellComp.SegLabels
                 };
-                if (refs.plate != null)
+                if (refs.numberTMP != null && refs.numberText != null)
                 {
-                    refs.numberText = refs.plate.GetComponentInChildren<SpriteNumberText>(true);
-                    refs.numberTMP = refs.plate.Find("AmountText")?.GetComponent<TMP_Text>();
-                    if (refs.numberTMP != null && refs.numberText != null)
-                    {
-                        refs.numberText.gameObject.SetActive(false);
-                    }
+                    refs.numberText.gameObject.SetActive(false);
                 }
                 cellWheels[c, r] = refs;
             }
@@ -262,47 +263,17 @@ public class ScatterBonusController : MonoBehaviour
 
     private void PopulateDiscSegments(CellWheelRefs cell, int wheelIndex)
     {
-        if (cell == null || cell.disc == null) return;
-        if (gameManager == null) gameManager = FindFirstObjectByType<GameManager>();
-
-        float discSize = Mathf.Min(cell.disc.rect.width, cell.disc.rect.height);
-        if (discSize < 10f) discSize = 210f;
-        float radius = discSize * 0.34f;
-
-        if (cell.segLabels == null || cell.segLabels.Length != 8)
+        if (cell == null) return;
+        if (cell.segLabels == null || cell.segLabels.Length < 8)
         {
-            cell.segLabels = new TextMeshProUGUI[8];
-            for (int s = 0; s < 8; s++)
+            if (!warnedMissingSegLabels)
             {
-                string segName = "Seg_" + s;
-                Transform existing = cell.disc.Find(segName);
-                GameObject go = existing != null ? existing.gameObject : new GameObject(segName, typeof(RectTransform));
-                if (existing == null)
-                {
-                    go.transform.SetParent(cell.disc, false);
-                }
-                var rt = go.GetComponent<RectTransform>();
-                rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
-                rt.pivot = new Vector2(0.5f, 0.5f);
-                rt.sizeDelta = new Vector2(72f, 34f);
-
-                var tmp = go.GetComponent<TextMeshProUGUI>();
-                if (tmp == null) tmp = go.AddComponent<TextMeshProUGUI>();
-                if (tmp.font == null) tmp.font = TMP_Settings.defaultFontAsset;
-                tmp.alignment = TextAlignmentOptions.Center;
-                tmp.fontSize = 24f;
-                tmp.fontStyle = FontStyles.Bold;
-                tmp.color = Color.white;
-                if (tmp.font != null)
-                {
-                    tmp.outlineWidth = 0.28f;
-                    tmp.outlineColor = new Color32(0, 0, 0, 255);
-                }
-                tmp.raycastTarget = false;
-                tmp.enableWordWrapping = false;
-                cell.segLabels[s] = tmp;
+                warnedMissingSegLabels = true;
+                Debug.LogWarning("[ScatterBonusController] segLabels missing or shorter than 8 on ScatterWheelCell.");
             }
+            return;
         }
+        if (gameManager == null) gameManager = FindFirstObjectByType<GameManager>();
 
         List<int> awards = null;
         var swFeature = gameManager?.gameConfig?.piratesFeatures?.scatterWheel;
@@ -320,11 +291,6 @@ public class ScatterBonusController : MonoBehaviour
         {
             var tmp = cell.segLabels[s];
             if (tmp == null) continue;
-            float cwDeg = s * 45f;
-            float rad = cwDeg * Mathf.Deg2Rad;
-            var rt = tmp.rectTransform;
-            rt.anchoredPosition = new Vector2(Mathf.Sin(rad) * radius, Mathf.Cos(rad) * radius);
-            rt.localEulerAngles = new Vector3(0f, 0f, -cwDeg);
 
             if (awards != null && s < awards.Count)
             {
