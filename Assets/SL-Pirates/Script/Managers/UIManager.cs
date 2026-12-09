@@ -49,9 +49,6 @@ public class UIManager : MonoBehaviour
     [Header("Universal Win Popup")]
     [SerializeField] private GameObject universalWinPopup;
     [SerializeField] private RectTransform universalWinPopupRect;
-    [SerializeField] private GameObject uwpCongratulationsTitle;
-    [SerializeField] private GameObject uwpYouWonSubtitle;
-    [SerializeField] private TMP_Text uwpWinAmountText;
     [SerializeField] private Button uwpTakeButton;
     [Header("Universal Win Popup - Portrait")]
     [SerializeField] private Button uwpTakeButtonPortrait;
@@ -62,6 +59,8 @@ public class UIManager : MonoBehaviour
     [SerializeField] private RectTransform uwpScatterTitleRect;
     [SerializeField] private ImageAnimation uwpScatterFrameAnim;
     [SerializeField] private SpriteNumberText uwpScatterAmountText;
+    [Tooltip("TMP text with a number sprite asset. When assigned it is used instead of the old SpriteNumberText above.")]
+    [SerializeField] private TMP_Text uwpScatterAmountTMP;
     [SerializeField] private List<Sprite> uwpScatterFrameSprites = new List<Sprite>();
     private float uwpScatterTitleRestY = 380f;
     private bool uwpScatterTitleRestCached = false;
@@ -1365,6 +1364,15 @@ public class UIManager : MonoBehaviour
         return amount.ToString("0.00");
     }
 
+    // Scatter popup amount: TMP sprite font when assigned, old SpriteNumberText as fallback.
+    private Transform ScatterAmountTransform => uwpScatterAmountTMP != null ? uwpScatterAmountTMP.transform : (uwpScatterAmountText != null ? uwpScatterAmountText.transform : null);
+
+    private void SetScatterAmount(double value)
+    {
+        if (uwpScatterAmountTMP != null) SpriteFontNumber.Set(uwpScatterAmountTMP, value);
+        else if (uwpScatterAmountText != null) uwpScatterAmountText.SetValue(value);
+    }
+
     private void SetBetControlsEnabled(bool enabled)
     {
         SetButtonInteractable(betPlusButton, betPlusButtonPortrait, enabled);
@@ -1519,23 +1527,22 @@ public class UIManager : MonoBehaviour
             openSeq.Append(universalWinPopupRect.DOScale(baseScale, 0.10f).SetEase(Ease.InOutSine));
         }
 
-        if (uwpScatterAmountText != null)
+        Transform scatterAmount = ScatterAmountTransform;
+        if (scatterAmount != null)
         {
-            uwpScatterAmountText.transform.DOKill();
-            uwpScatterAmountText.transform.localScale = Vector3.one;
-            uwpScatterAmountText.SetValue(0);
+            scatterAmount.DOKill();
+            scatterAmount.localScale = Vector3.one;
+            SetScatterAmount(0);
             if (totalAward > 0) AudioManager.Instance?.PlayWinCountUp(wheelWin: true);
             uwpWinTween = DOVirtual.Float(0f, (float)totalAward, 1.5f, (val) =>
             {
-                if (uwpScatterAmountText != null) uwpScatterAmountText.SetValue(val);
+                SetScatterAmount(val);
             }).OnComplete(() =>
             {
                 AudioManager.Instance?.StopWinCountUp();
-                if (uwpScatterAmountText != null)
-                {
-                    uwpScatterAmountText.SetValue(totalAward);
-                    uwpScatterAmountText.transform.DOPunchScale(Vector3.one * 0.15f, 0.25f, 5, 0.5f);
-                }
+                SetScatterAmount(totalAward);
+                if (ScatterAmountTransform != null)
+                    ScatterAmountTransform.DOPunchScale(Vector3.one * 0.15f, 0.25f, 5, 0.5f);
                 uwpWinTween = null;
             }).OnKill(() =>
             {
