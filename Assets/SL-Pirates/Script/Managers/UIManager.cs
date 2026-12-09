@@ -70,6 +70,8 @@ public class UIManager : MonoBehaviour
     [SerializeField] private CanvasGroup uwpUltraCanvasGroup;
     [SerializeField] private ImageAnimation uwpUltraFrameAnim;
     [SerializeField] private SpriteNumberText uwpUltraAmountText;
+    [Tooltip("TMP text with a number sprite asset. When assigned it is used instead of the old SpriteNumberText above.")]
+    [SerializeField] private TMP_Text uwpUltraAmountTMP;
     [SerializeField] private TMP_Text[] uwpUltraWheelPlateTexts = new TMP_Text[3];
     private bool uwpRequireTakeOnly = false;
 
@@ -1373,6 +1375,14 @@ public class UIManager : MonoBehaviour
         else if (uwpScatterAmountText != null) uwpScatterAmountText.SetValue(value);
     }
 
+    private Transform UltraAmountTransform => uwpUltraAmountTMP != null ? uwpUltraAmountTMP.transform : (uwpUltraAmountText != null ? uwpUltraAmountText.transform : null);
+
+    private void SetUltraAmount(double value)
+    {
+        if (uwpUltraAmountTMP != null) SpriteFontNumber.Set(uwpUltraAmountTMP, value);
+        else if (uwpUltraAmountText != null) uwpUltraAmountText.SetValue(value);
+    }
+
     private void SetBetControlsEnabled(bool enabled)
     {
         SetButtonInteractable(betPlusButton, betPlusButtonPortrait, enabled);
@@ -1721,25 +1731,24 @@ public class UIManager : MonoBehaviour
             openSeq.Append(universalWinPopupRect.DOScale(baseScale, 0.10f).SetEase(Ease.InOutSine));
         }
 
-        if (uwpUltraAmountText != null)
+        Transform ultraAmount = UltraAmountTransform;
+        if (ultraAmount != null)
         {
-            uwpUltraAmountText.transform.DOKill();
-            uwpUltraAmountText.transform.localScale = Vector3.one;
-            uwpUltraAmountText.SetValue(0);
+            ultraAmount.DOKill();
+            ultraAmount.localScale = Vector3.one;
+            SetUltraAmount(0);
             UpdateWinDisplay(0);
             if (totalAward > 0) AudioManager.Instance?.PlayWinCountUp(wheelWin: true);
             uwpWinTween = DOVirtual.Float(0f, (float)totalAward, 1.5f, (val) =>
             {
-                if (uwpUltraAmountText != null) uwpUltraAmountText.SetValue(val);
+                SetUltraAmount(val);
                 UpdateWinDisplay(val);
             }).OnComplete(() =>
             {
                 AudioManager.Instance?.StopWinCountUp();
-                if (uwpUltraAmountText != null)
-                {
-                    uwpUltraAmountText.SetValue(totalAward);
-                    uwpUltraAmountText.transform.DOPunchScale(Vector3.one * 0.15f, 0.25f, 5, 0.5f);
-                }
+                SetUltraAmount(totalAward);
+                if (UltraAmountTransform != null)
+                    UltraAmountTransform.DOPunchScale(Vector3.one * 0.15f, 0.25f, 5, 0.5f);
                 UpdateWinDisplay(totalAward);
                 uwpWinTween = null;
             }).OnKill(() =>
