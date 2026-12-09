@@ -62,6 +62,7 @@ public class AudioManager : MonoBehaviour
     private AudioSource teaserLoopSource;
     private AudioSource dedicatedOneShotSource;
     private AudioSource winCountUpSource;
+    private AudioSource bonusLoopSource;
 
     private readonly Dictionary<AudioClip, float> _lastClipTimes = new Dictionary<AudioClip, float>();
 
@@ -117,6 +118,7 @@ public class AudioManager : MonoBehaviour
         if (teaserLoopSource == null) teaserLoopSource = CreateChildAudioSource("TeaserLoop");
         if (dedicatedOneShotSource == null) dedicatedOneShotSource = CreateChildAudioSource("DedicatedOneShot");
         if (winCountUpSource == null) winCountUpSource = CreateChildAudioSource("WinCountUp");
+        if (bonusLoopSource == null) bonusLoopSource = CreateChildAudioSource("BonusLoop");
     }
 
     private AudioSource CreateChildAudioSource(string childName)
@@ -212,6 +214,7 @@ public class AudioManager : MonoBehaviour
         if (teaserLoopSource       != null) teaserLoopSource.volume       = v;
         if (dedicatedOneShotSource != null) dedicatedOneShotSource.volume = v;
         if (winCountUpSource       != null) winCountUpSource.volume       = v;
+        if (bonusLoopSource        != null) bonusLoopSource.volume        = v;
     }
 
     private bool CanTriggerClip(AudioClip clip, float minInterval = MinClipRetriggerInterval)
@@ -399,7 +402,7 @@ public class AudioManager : MonoBehaviour
     {
         if (!_sfxEnabled || _isForceMuted || clipUltraLand == null || !CanTriggerClip(clipUltraLand, 0.1f)) return;
         EnsureExtraSources();
-        PlayNoStackClip(dedicatedOneShotSource, clipUltraLand);
+        dedicatedOneShotSource.PlayOneShot(clipUltraLand); // layer hits, don't restart the previous one
     }
 
     // Teaser Waterfall
@@ -456,12 +459,13 @@ public class AudioManager : MonoBehaviour
     {
         if (!_sfxEnabled || _isForceMuted || clipPressButtonPopup == null) return;
         EnsureExtraSources();
-        if (sfxLoopSource.isPlaying && sfxLoopSource.clip == clipPressButtonPopup) return;
-        PlaySfxClip(sfxLoopSource, clipPressButtonPopup, loop: true);
+        if (bonusLoopSource.isPlaying && bonusLoopSource.clip == clipPressButtonPopup) return;
+        PlaySfxClip(bonusLoopSource, clipPressButtonPopup, loop: true);
     }
 
     internal void StopPressButtonPopup()
     {
+        if (bonusLoopSource != null && bonusLoopSource.clip == clipPressButtonPopup) StopSource(bonusLoopSource);
         StopSfxLoopIfClip(clipPressButtonPopup);
     }
 
@@ -469,6 +473,7 @@ public class AudioManager : MonoBehaviour
     {
         if (!_sfxEnabled || _isForceMuted || clipUltraBonusReelsSpin == null) return;
         EnsureExtraSources();
+        StopPressButtonPopup();
         if (sfxLoopSource.isPlaying && sfxLoopSource.clip == clipUltraBonusReelsSpin) return;
         PlaySfxClip(sfxLoopSource, clipUltraBonusReelsSpin, loop: true);
     }
@@ -510,6 +515,7 @@ public class AudioManager : MonoBehaviour
         StopSource(sfxLoopSource);
         StopSource(teaserLoopSource);
         StopSource(winCountUpSource);
+        StopSource(bonusLoopSource);
     }
 
     internal void SetMuteAll(bool forceMute)
