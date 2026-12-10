@@ -233,10 +233,13 @@ public class UltraWheelView : MonoBehaviour
 
         AudioManager.Instance?.PlayWheelRotating();
 
+        // Drive one unwrapped angle (DORotate + FastBeyond360 reads the wrapped start angle and adds extra turns at the end).
+        float angle = 0f;
+        System.Action<float> apply = a => { angle = a; discRect.localEulerAngles = new Vector3(0f, 0f, a); };
         activeSpinSeq = DOTween.Sequence();
-        activeSpinSeq.Append(discRect.DORotate(new Vector3(0f, 0f, -180f), 0.2f, RotateMode.FastBeyond360).SetEase(Ease.InQuad));
-        activeSpinSeq.Append(discRect.DORotate(new Vector3(0f, 0f, fullTurns - 8f), mainDur, RotateMode.FastBeyond360).SetEase(Ease.OutCubic));
-        activeSpinSeq.Append(discRect.DORotate(new Vector3(0f, 0f, fullTurns), 0.15f, RotateMode.FastBeyond360).SetEase(Ease.InOutSine));
+        activeSpinSeq.Append(DOTween.To(() => angle, x => apply(x), -180f, 0.2f).SetEase(Ease.InQuad));
+        activeSpinSeq.Append(DOTween.To(() => angle, x => apply(x), fullTurns - 8f, mainDur).SetEase(Ease.OutCubic));
+        activeSpinSeq.Append(DOTween.To(() => angle, x => apply(x), fullTurns, 0.15f).SetEase(Ease.InOutSine));
         yield return activeSpinSeq.WaitForCompletion();
         activeSpinSeq = null;
 

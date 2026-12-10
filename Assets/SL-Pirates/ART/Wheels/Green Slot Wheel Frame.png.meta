@@ -1,0 +1,767 @@
+fileFormatVersion: 2
+guid: 8b3c7c97bc8fd1544999986ee9f1ab95
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3460542450780349085
+    second: Green Slot Wheel Frame_0
+  - first:
+      213: 5434535574827993985
+    second: Green Slot Wheel Frame_1
+  - first:
+      213: -2967062225463566387
+    second: Green Slot Wheel Frame_2
+  - first:
+      213: -6451659573500534943
+    second: Green Slot Wheel Frame_3
+  - first:
+      213: 6461858315795455700
+    second: Green Slot Wheel Frame_4
+  - first:
+      213: 1781757032066365973
+    second: Green Slot Wheel Frame_5
+  - first:
+      213: 5836257805379676304
+    second: Green Slot Wheel Frame_6
+  - first:
+      213: -6957684744893262780
+    second: Green Slot Wheel Frame_7
+  - first:
+      213: 5938208595431961063
+    second: Green Slot Wheel Frame_8
+  - first:
+      213: -8267884738912131139
+    second: Green Slot Wheel Frame_9
+  - first:
+      213: 9022673456105167925
+    second: Green Slot Wheel Frame_10
+  - first:
+      213: -7521603250916384946
+    second: Green Slot Wheel Frame_11
+  - first:
+      213: -7101576398760021452
+    second: Green Slot Wheel Frame_12
+  - first:
+      213: 6282438533552086633
+    second: Green Slot Wheel Frame_13
+  - first:
+      213: 6534630952837921527
+    second: Green Slot Wheel Frame_14
+  - first:
+      213: 6155500524813064673
+    second: Green Slot Wheel Frame_15
+  - first:
+      213: -6221508899607139025
+    second: Green Slot Wheel Frame_16
+  - first:
+      213: 6040096208048320017
+    second: Green Slot Wheel Frame_17
+  - first:
+      213: 8003896844128313300
+    second: Green Slot Wheel Frame_18
+  - first:
+      213: 2113658357649259021
+    second: Green Slot Wheel Frame_19
+  - first:
+      213: -5137039963217996438
+    second: Green Slot Wheel Frame_20
+  - first:
+      213: 5880781170531036500
+    second: Green Slot Wheel Frame_21
+  - first:
+      213: -8379054117429254638
+    second: Green Slot Wheel Frame_22
+  - first:
+      213: 6929463312646545688
+    second: Green Slot Wheel Frame_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Green Slot Wheel Frame_0
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 0
+        width: 906
+        height: 1012
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d922ce43601560030800000000000000
+      internalID: 3460542450780349085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green Slot Wheel Frame_1
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 777
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18b88d8df495b6b40800000000000000
+      internalID: 5434535574827993985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green Slot Wheel Frame_2
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 716
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcf93c840a0e2d6d0800000000000000
+      internalID: -2967062225463566387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green Slot Wheel Frame_3
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 686
+        width: 22
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16f90cddcc91776a0800000000000000
+      internalID: -6451659573500534943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green Slot Wheel Frame_4
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 705
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4de54edd6e12da950800000000000000
+      internalID: 6461858315795455700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green Slot Wheel Frame_5
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 697
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51abe5c94921ab810800000000000000
+      internalID: 1781757032066365973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green Slot Wheel Frame_6
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 661
+        width: 27
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 098a14b5d8d8ef050800000000000000
+      internalID: 5836257805379676304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green Slot Wheel Frame_7
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 687
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4449b718696517f90800000000000000
+      internalID: -6957684744893262780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green Slot Wheel Frame_8
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 646
+        width: 22
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e1b4ec6141c86250800000000000000
+      internalID: 5938208595431961063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green Slot Wheel Frame_9
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 659
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db7e44592a2924d80800000000000000
+      internalID: -8267884738912131139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green Slot Wheel Frame_10
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 417
+        width: 8
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53c9e7344b9f63d70800000000000000
+      internalID: 9022673456105167925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green Slot Wheel Frame_11
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 385
+        width: 12
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4f94b7c1b5ed9790800000000000000
+      internalID: -7521603250916384946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green Slot Wheel Frame_12
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 157
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4327c9e14e1227d90800000000000000
+      internalID: -7101576398760021452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green Slot Wheel Frame_13
+      rect:
+        serializedVersion: 2
+        x: 941
+        y: 173
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96e199b7f84bf2750800000000000000
+      internalID: 6282438533552086633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green Slot Wheel Frame_14
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 171
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fa3d2aca3cafaa50800000000000000
+      internalID: 6534630952837921527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green Slot Wheel Frame_15
+      rect:
+        serializedVersion: 2
+        x: 959
+        y: 129
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e996343d1bbc6550800000000000000
+      internalID: 6155500524813064673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green Slot Wheel Frame_16
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 33
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2d2cf76e92c8a9a0800000000000000
+      internalID: -6221508899607139025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green Slot Wheel Frame_17
+      rect:
+        serializedVersion: 2
+        x: 455
+        y: 25
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11e67e9df7bb2d350800000000000000
+      internalID: 6040096208048320017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green Slot Wheel Frame_18
+      rect:
+        serializedVersion: 2
+        x: 472
+        y: 13
+        width: 75
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4df5325f5cd831f60800000000000000
+      internalID: 8003896844128313300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green Slot Wheel Frame_19
+      rect:
+        serializedVersion: 2
+        x: 813
+        y: 25
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0a3830e319355d10800000000000000
+      internalID: 2113658357649259021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green Slot Wheel Frame_20
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 13
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a65d763ee5195b8b0800000000000000
+      internalID: -5137039963217996438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green Slot Wheel Frame_21
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 13
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45dee4f115bbc9150800000000000000
+      internalID: 5880781170531036500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green Slot Wheel Frame_22
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 20
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 216ead0acae97bb80800000000000000
+      internalID: -8379054117429254638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Green Slot Wheel Frame_23
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 7
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81126624b266a2060800000000000000
+      internalID: 6929463312646545688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Green Slot Wheel Frame_0: 3460542450780349085
+      Green Slot Wheel Frame_1: 5434535574827993985
+      Green Slot Wheel Frame_10: 9022673456105167925
+      Green Slot Wheel Frame_11: -7521603250916384946
+      Green Slot Wheel Frame_12: -7101576398760021452
+      Green Slot Wheel Frame_13: 6282438533552086633
+      Green Slot Wheel Frame_14: 6534630952837921527
+      Green Slot Wheel Frame_15: 6155500524813064673
+      Green Slot Wheel Frame_16: -6221508899607139025
+      Green Slot Wheel Frame_17: 6040096208048320017
+      Green Slot Wheel Frame_18: 8003896844128313300
+      Green Slot Wheel Frame_19: 2113658357649259021
+      Green Slot Wheel Frame_2: -2967062225463566387
+      Green Slot Wheel Frame_20: -5137039963217996438
+      Green Slot Wheel Frame_21: 5880781170531036500
+      Green Slot Wheel Frame_22: -8379054117429254638
+      Green Slot Wheel Frame_23: 6929463312646545688
+      Green Slot Wheel Frame_3: -6451659573500534943
+      Green Slot Wheel Frame_4: 6461858315795455700
+      Green Slot Wheel Frame_5: 1781757032066365973
+      Green Slot Wheel Frame_6: 5836257805379676304
+      Green Slot Wheel Frame_7: -6957684744893262780
+      Green Slot Wheel Frame_8: 5938208595431961063
+      Green Slot Wheel Frame_9: -8267884738912131139
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

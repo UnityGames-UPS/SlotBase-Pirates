@@ -70,10 +70,10 @@ public class SlotView : MonoBehaviour
     [SerializeField] private Sprite wildBadge5x;
     private Image[,] wildBadgeImages;
 
-    [Header("Reel Teaser (Big Waterfall)")]
-    [SerializeField] private List<Sprite> waterfallSprites;
+    [Header("Reel Teaser (Waterfall)")]
+    [Tooltip("Reel 0..4: ReelWaterfall_N. Each one plays its own frames (set on its ImageAnimation); code only starts and stops it.")]
+    [SerializeField] private ImageAnimation[] reelWaterfalls = new ImageAnimation[5];
     [SerializeField] private float teaserExtraDelay = 1.2f;
-    [System.NonSerialized] private ImageAnimation[] reelWaterfalls;
     private bool quickStopRequested;
 
     [Header("Reel Containers")]
@@ -1395,43 +1395,21 @@ public class SlotView : MonoBehaviour
         DimNonWinningSymbols(nonDimmedFlatPositions);
     }
 
-    private void EnsureReelWaterfalls()
-    {
-        if (reelWaterfalls != null && reelWaterfalls.Length == 5) return;
-        reelWaterfalls = new ImageAnimation[5];
-        if (reelTransforms == null) return;
-
-        for (int col = 0; col < 5 && col < reelTransforms.Length; col++)
-        {
-            if (reelTransforms[col] == null) continue;
-            var wf = reelTransforms[col].Find("ReelWaterfall");
-            if (wf == null && reelTransforms[col].parent != null)
-            {
-                wf = reelTransforms[col].parent.Find($"ReelWaterfall_{col}");
-            }
-            if (wf != null)
-            {
-                reelWaterfalls[col] = wf.GetComponent<ImageAnimation>();
-            }
-        }
-    }
-
     private void PlayWaterfall(int col)
     {
-        EnsureReelWaterfalls();
         if (reelWaterfalls == null || col < 0 || col >= reelWaterfalls.Length) return;
         var ia = reelWaterfalls[col];
-        if (ia == null || waterfallSprites == null || waterfallSprites.Count == 0) return;
+        if (ia == null)
+        {
+            Debug.LogWarning($"[SlotView] reelWaterfalls[{col}] is not assigned in the Inspector.");
+            return;
+        }
 
-        ia.textureArray = waterfallSprites;
-        var wfImage = ia.GetComponent<Image>();
-        if (wfImage != null) wfImage.preserveAspect = false; // fill the whole reel like the reference teaser
         ia.doLoopAnimation = true;
         ia.gameObject.SetActive(true);
         ia.StartAnimation();
         AudioManager.Instance?.PlayReelTeaser();
     }
-
     private void StopWaterfall(int col)
     {
         if (reelWaterfalls == null || col < 0 || col >= reelWaterfalls.Length) return;
