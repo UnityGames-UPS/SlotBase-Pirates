@@ -49,6 +49,8 @@ public class UIManager : MonoBehaviour
     [Header("Universal Win Popup")]
     [SerializeField] private GameObject universalWinPopup;
     [SerializeField] private RectTransform universalWinPopupRect;
+    [Tooltip("WinPanel scale (x base scale) at the moment a win popup opens. 0 = pops up from nothing.")]
+    [SerializeField] private float winPanelOpenStartScale = 0f;
     [SerializeField] private Button uwpTakeButton;
     [Header("Universal Win Popup - Portrait")]
     [SerializeField] private Button uwpTakeButtonPortrait;
@@ -61,7 +63,6 @@ public class UIManager : MonoBehaviour
     [SerializeField] private SpriteNumberText uwpScatterAmountText;
     [Tooltip("TMP text with a number sprite asset. When assigned it is used instead of the old SpriteNumberText above.")]
     [SerializeField] private TMP_Text uwpScatterAmountTMP;
-    [SerializeField] private List<Sprite> uwpScatterFrameSprites = new List<Sprite>();
     private float uwpScatterTitleRestY = 380f;
     private bool uwpScatterTitleRestCached = false;
 
@@ -1515,9 +1516,8 @@ public class UIManager : MonoBehaviour
             uwpScatterTitleRect.anchoredPosition = p;
             uwpScatterTitleRect.DOAnchorPosY(uwpScatterTitleRestY, 0.3f).SetDelay(0.1f).SetEase(Ease.OutCubic);
         }
-        if (uwpScatterFrameAnim != null && uwpScatterFrameSprites != null && uwpScatterFrameSprites.Count > 0)
+        if (uwpScatterFrameAnim != null)
         {
-            uwpScatterFrameAnim.textureArray = uwpScatterFrameSprites;
             uwpScatterFrameAnim.doLoopAnimation = true;
             uwpScatterFrameAnim.StartAnimation();
         }
@@ -1531,7 +1531,7 @@ public class UIManager : MonoBehaviour
         if (universalWinPopupRect)
         {
             universalWinPopupRect.DOKill();
-            universalWinPopupRect.localScale = Vector3.one * (0.6f * baseScale);
+            universalWinPopupRect.localScale = Vector3.one * (winPanelOpenStartScale * baseScale);
             Sequence openSeq = DOTween.Sequence();
             openSeq.Append(universalWinPopupRect.DOScale(1.05f * baseScale, 0.25f).SetEase(Ease.OutBack));
             openSeq.Append(universalWinPopupRect.DOScale(baseScale, 0.10f).SetEase(Ease.InOutSine));
@@ -1607,9 +1607,8 @@ public class UIManager : MonoBehaviour
                 .SetEase(Ease.InOutSine)
                 .SetLoops(-1, LoopType.Yoyo);
         }
-        if (uwpPressFrameAnim != null && uwpScatterFrameSprites != null && uwpScatterFrameSprites.Count > 0)
+        if (uwpPressFrameAnim != null)
         {
-            uwpPressFrameAnim.textureArray = uwpScatterFrameSprites;
             uwpPressFrameAnim.doLoopAnimation = true;
             uwpPressFrameAnim.StartAnimation();
         }
@@ -1623,7 +1622,7 @@ public class UIManager : MonoBehaviour
         if (universalWinPopupRect)
         {
             universalWinPopupRect.DOKill();
-            universalWinPopupRect.localScale = Vector3.one * (0.6f * baseScale);
+            universalWinPopupRect.localScale = Vector3.one * (winPanelOpenStartScale * baseScale);
             Sequence openSeq = DOTween.Sequence();
             openSeq.Append(universalWinPopupRect.DOScale(1.05f * baseScale, 0.25f).SetEase(Ease.OutBack));
             openSeq.Append(universalWinPopupRect.DOScale(baseScale, 0.10f).SetEase(Ease.InOutSine));
@@ -1709,9 +1708,8 @@ public class UIManager : MonoBehaviour
             uwpUltraCanvasGroup.alpha = 0f;
             uwpUltraCanvasGroup.DOFade(1f, 0.25f);
         }
-        if (uwpUltraFrameAnim != null && uwpScatterFrameSprites != null && uwpScatterFrameSprites.Count > 0)
+        if (uwpUltraFrameAnim != null)
         {
-            uwpUltraFrameAnim.textureArray = uwpScatterFrameSprites;
             uwpUltraFrameAnim.doLoopAnimation = true;
             uwpUltraFrameAnim.StartAnimation();
         }
@@ -1725,7 +1723,7 @@ public class UIManager : MonoBehaviour
         if (universalWinPopupRect)
         {
             universalWinPopupRect.DOKill();
-            universalWinPopupRect.localScale = Vector3.one * (0.6f * baseScale);
+            universalWinPopupRect.localScale = Vector3.one * (winPanelOpenStartScale * baseScale);
             Sequence openSeq = DOTween.Sequence();
             openSeq.Append(universalWinPopupRect.DOScale(1.05f * baseScale, 0.25f).SetEase(Ease.OutBack));
             openSeq.Append(universalWinPopupRect.DOScale(baseScale, 0.10f).SetEase(Ease.InOutSine));

@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>
 /// Holds static Inspector references for a single cell's ScatterWheel.
@@ -15,6 +16,7 @@ public class ScatterWheelCell : MonoBehaviour
     [SerializeField] private SpriteNumberText legacyAmount;   // old "Amount" under Plate, keep for fallback
     [SerializeField] private TMP_Text[] segLabels = new TMP_Text[8]; // Seg_0..Seg_7 in stop order
     [SerializeField] private ImageAnimation particle;
+    [SerializeField] private Image coverDisc;
 
     public RectTransform Disc => disc;
     public GameObject Wheel => wheel;
@@ -23,4 +25,5 @@ public class ScatterWheelCell : MonoBehaviour
     public SpriteNumberText LegacyAmount => legacyAmount;
     public TMP_Text[] SegLabels => segLabels;
     public ImageAnimation Particle => particle;
+    public Image CoverDisc => coverDisc;
 }

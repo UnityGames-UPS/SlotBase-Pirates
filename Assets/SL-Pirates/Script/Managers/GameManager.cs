@@ -197,12 +197,11 @@ public class GameManager : MonoBehaviour
 
         uiManager.OnSpinStarted();
 
-        scatterBonusController?.ClearScatterWheels();
-
         if (slotView != null)
         {
             slotView.StartSpin();
         }
+        scatterBonusController?.BeginExitWithReels();
 
         socketManager.SendSpinRequest(currentBetIndex);
 
@@ -240,6 +239,7 @@ public class GameManager : MonoBehaviour
         {
             if (currentSpinSpeed == SpinSpeed.QuickSpin || stopRequested)
             {
+                scatterBonusController?.ClearScatterWheels();
                 slotView.QuickStop(lastResult.resultMatrix);
 
                 // Wait for the snap animation to settle before processing result
@@ -250,6 +250,7 @@ public class GameManager : MonoBehaviour
             }
             else
             {
+                scatterBonusController?.ClearScatterWheels();
                 slotView.StopSpin(lastResult.resultMatrix, OnReelsStoppedComplete);
             }
         }
@@ -261,6 +262,7 @@ public class GameManager : MonoBehaviour
 
     private void OnReelsStoppedComplete()
     {
+        scatterBonusController?.ClearScatterWheels();
         if (lastResult != null)
         {
             double featureDeferredWin = lastResult.GetTotalFeatureDeferredWins();
@@ -642,8 +644,8 @@ public class GameManager : MonoBehaviour
         stopRequested = false;
 
         uiManager.OnSpinStarted();
-        scatterBonusController?.ClearScatterWheels();
         slotView.StartSpin();
+        scatterBonusController?.BeginExitWithReels();
 
         if (spinCoroutine != null) StopCoroutine(spinCoroutine);
         spinCoroutine = StartCoroutine(SpinRoutine());

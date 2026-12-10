@@ -57,6 +57,10 @@ public class SlotView : MonoBehaviour
 
     [Header("Spine Win Animations")]
     [SerializeField] private SkeletonDataAsset[] spineWinAssets = new SkeletonDataAsset[13];
+    [Tooltip("Per symbol ID. 0 = auto-fit the whole skeleton into the cell. Above 0 = use this scale.")]
+    [SerializeField] private float[] spineWinScales = new float[13];
+    [Tooltip("Per symbol ID. Extra nudge added after centering, in UI units.")]
+    [SerializeField] private Vector2[] spineWinOffsets = new Vector2[13];
     private SkeletonGraphic[,] spineWinGraphics;
 
     [Header("Wild Multiplier Badges")]
@@ -81,7 +85,7 @@ public class SlotView : MonoBehaviour
     [Header("Spin Settings")]
     [SerializeField] private float symbolHeight = 100f;
     [SerializeField] private float spinSpeed = 2000f;
-    [SerializeField] private float reelStartStagger = 0.08f;
+    [SerializeField] private float reelStartGap = 0f;
     [SerializeField] private float reelStopStagger = 0.12f;
 
     [Header("Animation Settings - Casino Style")]
@@ -422,6 +426,8 @@ public class SlotView : MonoBehaviour
 
     #region Spin Animation
 
+    internal event System.Action<int> OnReelCycled;
+
     internal void StartSpin()
     {
         if (isSpinning) return;
@@ -444,7 +450,7 @@ public class SlotView : MonoBehaviour
 
         for (int col = 0; col < 5; col++)
         {
-            StartReelCycleWithDelay(col, col * reelStartStagger);
+            StartReelCycleWithDelay(col, col * reelStartGap);
         }
     }
 
@@ -539,6 +545,7 @@ public class SlotView : MonoBehaviour
         }
 
         reel.images[0].sprite = GetSymbolSprite(Random.Range(0, 9));
+        OnReelCycled?.Invoke(columnIndex);
     }
 
     #endregion
@@ -922,40 +929,26 @@ public class SlotView : MonoBehaviour
 
         AudioManager.Instance?.PlayWinLinePhase1Start();
 
-        // Animate all winning symbols and wait for their ImageAnimation loops to complete
-        yield return StartCoroutine(AnimateWinPositions(allWinPositions));
+        // Animate all winning symbols. They keep looping until the next spin
+        // (StartSpin -> KillAllTweens -> KillWinTweens clears boxes, text, dim and animations).
+        yield return StartCoroutine(AnimateWinPositions(allWinPositions, -1, true));
 
-        KillWinTweens(false);
-        HidePhase1TotalWinText();
-
-        // Invoke onComplete immediately after Phase 1 so game logic (Autoplay / Win complete) can proceed
-        onComplete?.Invoke();
-
-        // Skip Phase 2 if in Autoplay or only 1 win line
-        bool skipPhase2 = (gameManager != null && gameManager.isAutoPlaying) || winLines.Count <= 1;
-        if (skipPhase2)
+        // A bonus needs a clean board, so stop the line win display before handing over.
+        var res = gameManager != null ? gameManager.lastResult : null;
+        bool bonusNext = res != null &&
+            ((res.scatterBonus != null && res.scatterBonus.isTriggered) ||
+             (res.ultraWheel != null && res.ultraWheel.isTriggered));
+        if (bonusNext)
         {
-            yield break;
-        }
-
-        // ==========================================
-        // PHASE 2: Individual Win Line presentation (once per line)
-        // ==========================================
-        foreach (var winLine in winLines)
-        {
-            if (winLine.positions == null || winLine.positions.Count == 0) continue;
-
             KillWinTweens(false);
-
-            ShowLineWinAmount(winLine.winAmount, winLine.templeRichesMultiplier);
-
-            yield return StartCoroutine(AnimateWinPositions(winLine.positions, 1));
+            HidePhase1TotalWinText();
         }
 
-        KillWinTweens();
+        // Game flow (autoplay / bonus / controls) continues after the first full loop.
+        onComplete?.Invoke();
     }
 
-    private IEnumerator AnimateWinPositions(IEnumerable<int> flatPositions, int loopCountOverride = -1)
+    private IEnumerator AnimateWinPositions(IEnumerable<int> flatPositions, int loopCountOverride = -1, bool keepLooping = false)
     {
         if (flatPositions == null) yield break;
 
@@ -969,12 +962,13 @@ public class SlotView : MonoBehaviour
         List<ImageAnimation> activeAnims = new List<ImageAnimation>();
         int completedCount = 0;
         bool isCompleted = false;
+        Debug.Log("Start Animation");
 
         foreach (int flatIndex in flatPositions)
         {
             int row = flatIndex / 5;
             int col = flatIndex % 5;
-
+            Debug.Log("Animation playing for position: " + flatIndex);
             if (col < 0 || col >= 5 || row < 0 || row >= rowLimit) continue;
 
             EnableWinBox(col, row);
@@ -1051,13 +1045,16 @@ public class SlotView : MonoBehaviour
                 if (currentLoop >= loopCountTarget)
                 {
                     imageAnim.onLoopComplete = null;
-                    imageAnim.StopAnimation();
-                    if (animGO != null) animGO.SetActive(false);
-
-                    if (symbolImage != null)
+                    if (!keepLooping)
                     {
-                        symbolImage.DOKill();
-                        symbolImage.DOFade(1f, 0.2f);
+                        imageAnim.StopAnimation();
+                        if (animGO != null) animGO.SetActive(false);
+
+                        if (symbolImage != null)
+                        {
+                            symbolImage.DOKill();
+                            symbolImage.DOFade(1f, 0.2f);
+                        }
                     }
 
                     completedCount++;
@@ -1087,15 +1084,6 @@ public class SlotView : MonoBehaviour
         {
             yield return new WaitForSeconds(winSymbolLoopDuration);
         }
-    }
-
-    // Phase 2: each line's amount is shown in the single central win text (no per-icon texts).
-    private void ShowLineWinAmount(double winAmount, int templeRichesMultiplier = 1)
-    {
-        if (phase1TotalWinText == null) return;
-        string amount = FormatWinAmount(winAmount);
-        phase1TotalWinText.text = templeRichesMultiplier > 1 ? amount + " x" + templeRichesMultiplier : amount;
-        AnimateTextScaleAppear(phase1TotalWinText.transform);
     }
 
     // Writes the amount as sprite tags when the central text has a sprite asset (Inspector: Use Sprite Numbers).
@@ -1585,11 +1573,14 @@ public class SlotView : MonoBehaviour
         var sd = sg.SkeletonData;
         if (sd != null && sd.Width > 0f && sd.Height > 0f)
         {
-            float scale = Mathf.Min(250f / sd.Width, 225f / sd.Height);
+            float scale = (spineWinScales != null && symbolId < spineWinScales.Length && spineWinScales[symbolId] > 0f)
+                ? spineWinScales[symbolId]
+                : Mathf.Min(250f / sd.Width, 225f / sd.Height);
+            Vector2 offset = (spineWinOffsets != null && symbolId < spineWinOffsets.Length) ? spineWinOffsets[symbolId] : Vector2.zero;
             sg.rectTransform.localScale = new Vector3(scale, scale, 1f);
             float cx = sd.X + sd.Width * 0.5f;
             float cy = sd.Y + sd.Height * 0.5f;
-            sg.rectTransform.anchoredPosition = new Vector2(-cx * scale, -cy * scale);
+            sg.rectTransform.anchoredPosition = new Vector2(-cx * scale, -cy * scale) + offset;
         }
 
         sg.AnimationState?.SetAnimation(0, "animation", true);
