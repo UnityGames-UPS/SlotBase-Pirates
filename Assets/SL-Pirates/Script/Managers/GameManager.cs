@@ -197,6 +197,8 @@ public class GameManager : MonoBehaviour
 
         uiManager.OnSpinStarted();
 
+        scatterBonusController?.ClearScatterWheels();
+
         if (slotView != null)
         {
             slotView.StartSpin();
@@ -640,6 +642,7 @@ public class GameManager : MonoBehaviour
         stopRequested = false;
 
         uiManager.OnSpinStarted();
+        scatterBonusController?.ClearScatterWheels();
         slotView.StartSpin();
 
         if (spinCoroutine != null) StopCoroutine(spinCoroutine);

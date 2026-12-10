@@ -14,14 +14,20 @@ public class ScatterBonusController : MonoBehaviour
 
     [Header("Timing")]
     [SerializeField] private float wheelSpinDuration = 2.0f;
-    [SerializeField] private float wheelStaggerDelay = 0.3f;
-    [SerializeField] private float postStopDelay = 1.0f;
+    [SerializeField] private float wheelStaggerDelay = 0.5f;
+    [SerializeField] private float appearDuration = 0.25f;
+    [SerializeField] private float coverHold = 0.3f;
+    [SerializeField] private float coverFadeDuration = 0.2f;
+    [SerializeField] private float stopOvershootDeg = 12f;
+    [SerializeField] private float stopSettleDuration = 0.3f;
+    [SerializeField] private float popupDelay = 0.5f;
 
     [Header("Selected Number Animation")]
     [SerializeField] private float amountStartTop = 27f;
     [SerializeField] private float amountEndTop = 185f;
     [SerializeField] private float amountPopDuration = 0.2f;
     [SerializeField] private float amountSlideDuration = 0.35f;
+    [SerializeField] private float amountBlinkLow = 0.3f;
     [SerializeField] private float amountBlinkHalf = 0.25f;
 
     private class CellWheelRefs
@@ -41,6 +47,7 @@ public class ScatterBonusController : MonoBehaviour
     private CellWheelRefs[,] cellWheels;
     private readonly List<Tween> activeTweens = new List<Tween>();
     private bool warnedMissingSegLabels;
+    private bool hasActiveScatterDisplay;
 
     public bool IsActive { get; private set; }
 
@@ -67,9 +74,10 @@ public class ScatterBonusController : MonoBehaviour
 
         EnsureCellWheels();
         IsActive = true;
+        hasActiveScatterDisplay = true;
         AudioManager.Instance?.EnterBonusMusic();
 
-        // 1. Dim all non-scatter cells and hide scatter symbols/animations in scatter cells
+        // 1. Dim all non-scatter cells and show win boxes on scatter cells
         var scatterFlatPositions = new List<int>(triggers.Count);
         for (int i = 0; i < triggers.Count; i++)
         {
@@ -86,127 +94,62 @@ public class ScatterBonusController : MonoBehaviour
             slotView.ShowWinBoxes(scatterFlatPositions);
         }
 
-        // 2. Show ScatterWheel with Disc only on each scatter cell, appear scale 0->1.1->1.0 (0.25s, staggered 0.1s),
-        // then spin Disc (0.2s ease-in -> ease-out + overshoot settle)
-        int stoppedCount = 0;
-        bool spinAudioStarted = false;
+        // Pair and sort triggered wheel cells by column (left -> right), then row (top -> bottom)
+        var orderedPairs = new List<(ServerPosition pos, ScatterWheelSpin spin)>(pairCount);
         for (int i = 0; i < pairCount; i++)
         {
-            var pos = triggers[i];
-            var spin = spins[i];
-            if (pos == null || spin == null || pos.col < 0 || pos.col >= 5 || pos.row < 0 || pos.row >= 3)
-            {
-                stoppedCount++;
-                continue;
-            }
+            orderedPairs.Add((triggers[i], spins[i]));
+        }
+        orderedPairs.Sort((a, b) =>
+        {
+            int colA = a.pos != null ? a.pos.col : int.MaxValue;
+            int colB = b.pos != null ? b.pos.col : int.MaxValue;
+            int cmp = colA.CompareTo(colB);
+            if (cmp != 0) return cmp;
+            int rowA = a.pos != null ? a.pos.row : int.MaxValue;
+            int rowB = b.pos != null ? b.pos.row : int.MaxValue;
+            return rowA.CompareTo(rowB);
+        });
 
-            if (slotView != null)
-            {
-                slotView.SetCellSymbolHidden(pos.col, pos.row, true);
-            }
-
-            var cell = cellWheels[pos.col, pos.row];
-            if (cell == null || cell.root == null)
-            {
-                stoppedCount++;
-                continue;
-            }
-
-            cell.root.SetActive(true);
-            cell.root.transform.localScale = Vector3.one * 0.8f;
-            Sequence appearSeq = DOTween.Sequence();
-            appearSeq.Append(cell.root.transform.DOScale(1.08f, 0.15f).SetEase(Ease.OutQuad));
-            appearSeq.Append(cell.root.transform.DOScale(1.0f, 0.10f).SetEase(Ease.InOutSine));
-            activeTweens.Add(appearSeq);
-
-            if (cell.particle != null)
-            {
-                cell.particle.doLoopAnimation = true;
-                cell.particle.gameObject.SetActive(true);
-                cell.particle.StartAnimation();
-            }
-
-            if (cell.disc != null)
-            {
-                cell.disc.gameObject.SetActive(true);
-                cell.disc.localRotation = Quaternion.identity;
-                PopulateDiscSegments(cell, spin.wheelIndex);
-            }
-            if (cell.wheel != null) cell.wheel.SetActive(false);
-            if (cell.plate != null)
-            {
-                cell.plate.gameObject.SetActive(false);
-                cell.plate.localScale = Vector3.one;
-            }
-            if (cell.numberTMP != null)
-            {
-                cell.numberTMP.DOKill();
-                cell.numberTMP.rectTransform.DOKill();
-                var c = cell.numberTMP.color;
-                c.a = 1f;
-                cell.numberTMP.color = c;
-                cell.numberTMP.gameObject.SetActive(false);
-            }
-
+        int completedCount = 0;
+        int spinningCount = 0;
+        for (int i = 0; i < orderedPairs.Count; i++)
+        {
+            var pair = orderedPairs[i];
             float startDelay = i * wheelStaggerDelay;
-            if (cell.disc != null)
-            {
-                int stopIdx = Mathf.Clamp(spin.stopIndex, 0, 7);
-                float targetZ = -1800f + stopIdx * 45f;
-                float mainSpinDur = Mathf.Max(0.4f, wheelSpinDuration - 0.35f);
-                Sequence spinSeq = DOTween.Sequence();
-                spinSeq.SetDelay(startDelay);
-                if (!spinAudioStarted)
+            StartCoroutine(PlaySingleWheelRoutine(pair.pos, pair.spin, startDelay,
+                onSpinStart: () =>
                 {
-                    spinAudioStarted = true;
-                    spinSeq.AppendCallback(() => AudioManager.Instance?.PlayWheelRotating());
-                }
-                spinSeq.Append(cell.disc.DORotate(new Vector3(0f, 0f, -180f), 0.2f, RotateMode.FastBeyond360).SetEase(Ease.InQuad));
-                spinSeq.Append(cell.disc.DORotate(new Vector3(0f, 0f, targetZ - 8f), mainSpinDur, RotateMode.FastBeyond360).SetEase(Ease.OutCubic));
-                spinSeq.Append(cell.disc.DORotate(new Vector3(0f, 0f, targetZ), 0.15f, RotateMode.FastBeyond360).SetEase(Ease.InOutSine));
-                spinSeq.OnComplete(() =>
+                    if (spinningCount == 0)
+                        AudioManager.Instance?.PlayWheelRotating();
+                    spinningCount++;
+                },
+                onSpinStop: () =>
                 {
                     AudioManager.Instance?.PlayWheelStop();
-                    if (cell.numberTMP != null)
+                    spinningCount--;
+                    if (spinningCount <= 0)
                     {
-                        SpriteFontNumber.Set(cell.numberTMP, spin.awardValue);
-                        var amtRt = cell.numberTMP.rectTransform;
-                        cell.numberTMP.DOKill();
-                        amtRt.DOKill();
-                        var col = cell.numberTMP.color;
-                        col.a = 1f;
-                        cell.numberTMP.color = col;
-                        SetRectTop(amtRt, amountStartTop);
-                        amtRt.localScale = Vector3.one * 0.6f;
-                        cell.numberTMP.gameObject.SetActive(true);
-
-                        float topVal = amountStartTop;
-                        Sequence amtSeq = DOTween.Sequence();
-                        amtSeq.Append(amtRt.DOScale(1f, amountPopDuration).SetEase(Ease.OutBack));
-                        amtSeq.Append(DOTween.To(() => topVal, t => { topVal = t; SetRectTop(amtRt, t); }, amountEndTop, amountSlideDuration).SetEase(Ease.OutQuad));
-                        amtSeq.Append(cell.numberTMP.DOFade(0f, amountBlinkHalf).SetEase(Ease.Linear).SetLoops(-1, LoopType.Yoyo));
-                        activeTweens.Add(amtSeq);
+                        spinningCount = 0;
+                        AudioManager.Instance?.StopWheelRotating();
                     }
-                    stoppedCount++;
-                });
-                activeTweens.Add(spinSeq);
-            }
-            else
-            {
-                stoppedCount++;
-            }
+                },
+                onSlideDone: () =>
+                {
+                    completedCount++;
+                }));
         }
 
-        while (stoppedCount < pairCount)
+        while (completedCount < orderedPairs.Count)
         {
             yield return null;
         }
         AudioManager.Instance?.StopWheelRotating();
 
-        // 3. Wait 1.0s after last stop
-        yield return new WaitForSeconds(postStopDelay);
+        // Wait popupDelay after the last wheel's number finishes sliding
+        yield return new WaitForSeconds(popupDelay);
 
-        // 4. Show Congratulations popup with totalAward and wait for close
+        // Show Congratulations popup with totalAward and wait for close
         bool popupClosed = false;
         if (uiManager != null)
         {
@@ -220,23 +163,167 @@ public class ScatterBonusController : MonoBehaviour
             }
         }
 
-        // 5. Cleanup: hide all ScatterWheels, restore symbols/colours
-        CleanupWheelsAndRestore();
+        // Wheels, blinking numbers, particles, win boxes, and dim stay until the next spin (ClearScatterWheels).
+        AudioManager.Instance?.StopWheelRotating();
+        AudioManager.Instance?.ExitBonusMusic();
         IsActive = false;
         onComplete?.Invoke();
+    }
+
+    private IEnumerator PlaySingleWheelRoutine(
+        ServerPosition pos,
+        ScatterWheelSpin spin,
+        float startDelay,
+        System.Action onSpinStart,
+        System.Action onSpinStop,
+        System.Action onSlideDone)
+    {
+        if (startDelay > 0f)
+        {
+            yield return new WaitForSeconds(startDelay);
+        }
+
+        if (pos == null || spin == null || pos.col < 0 || pos.col >= 5 || pos.row < 0 || pos.row >= 3)
+        {
+            onSlideDone?.Invoke();
+            yield break;
+        }
+
+        var cell = cellWheels[pos.col, pos.row];
+        if (cell == null || cell.root == null)
+        {
+            onSlideDone?.Invoke();
+            yield break;
+        }
+
+        if (slotView != null)
+        {
+            slotView.SetCellSymbolHidden(pos.col, pos.row, true);
+        }
+
+        cell.root.SetActive(true);
+        cell.root.transform.DOKill();
+        cell.root.transform.localScale = Vector3.zero;
+
+        Image coverImg = cell.wheel != null ? cell.wheel.GetComponent<Image>() : null;
+        if (cell.wheel != null)
+        {
+            cell.wheel.SetActive(true);
+            if (coverImg != null)
+            {
+                coverImg.DOKill();
+                var cc = coverImg.color;
+                cc.a = 1f;
+                coverImg.color = cc;
+            }
+        }
+
+        if (cell.disc != null)
+        {
+            cell.disc.DOKill();
+            cell.disc.gameObject.SetActive(true);
+            cell.disc.localRotation = Quaternion.identity;
+            PopulateDiscSegments(cell, spin.wheelIndex);
+        }
+
+        if (cell.plate != null)
+        {
+            cell.plate.gameObject.SetActive(false);
+            cell.plate.localScale = Vector3.one;
+        }
+
+        if (cell.numberTMP != null)
+        {
+            cell.numberTMP.DOKill();
+            cell.numberTMP.rectTransform.DOKill();
+            var ac = cell.numberTMP.color;
+            ac.a = 1f;
+            cell.numberTMP.color = ac;
+            cell.numberTMP.gameObject.SetActive(false);
+        }
+
+        if (cell.particle != null)
+        {
+            cell.particle.doLoopAnimation = true;
+            cell.particle.gameObject.SetActive(true);
+            cell.particle.StartAnimation();
+        }
+
+        Sequence seq = DOTween.Sequence();
+        // 1. Appear: root scale 0 -> 1 over appearDuration (Ease.OutBack)
+        seq.Append(cell.root.transform.DOScale(1f, appearDuration).SetEase(Ease.OutBack));
+
+        // 2. Cover hold & fade out (leave GameObject active)
+        seq.AppendInterval(coverHold);
+        if (coverImg != null)
+        {
+            seq.Append(coverImg.DOFade(0f, coverFadeDuration));
+        }
+
+        // 3. Spin (wind-up + main spin + overshoot settle)
+        if (cell.disc != null)
+        {
+            int stopIdx = Mathf.Clamp(spin.stopIndex, 0, 7);
+            float targetZ = -1800f + stopIdx * 45f;
+            float mainSpinDur = Mathf.Max(0.4f, wheelSpinDuration - 0.35f);
+            seq.AppendCallback(() => onSpinStart?.Invoke());
+            seq.Append(cell.disc.DORotate(new Vector3(0f, 0f, -180f), 0.2f, RotateMode.FastBeyond360).SetEase(Ease.InQuad));
+            seq.Append(cell.disc.DORotate(new Vector3(0f, 0f, targetZ - stopOvershootDeg), mainSpinDur, RotateMode.FastBeyond360).SetEase(Ease.OutCubic));
+            seq.Append(cell.disc.DORotate(new Vector3(0f, 0f, targetZ), stopSettleDuration, RotateMode.FastBeyond360).SetEase(Ease.OutBack));
+            seq.AppendCallback(() => onSpinStop?.Invoke());
+        }
+
+        // 4. Number pop & slide
+        if (cell.numberTMP != null)
+        {
+            var amtRt = cell.numberTMP.rectTransform;
+            float topVal = amountStartTop;
+            seq.AppendCallback(() =>
+            {
+                SpriteFontNumber.Set(cell.numberTMP, spin.awardValue);
+                cell.numberTMP.DOKill();
+                amtRt.DOKill();
+                var col = cell.numberTMP.color;
+                col.a = 1f;
+                cell.numberTMP.color = col;
+                SetRectTop(amtRt, amountStartTop);
+                amtRt.localScale = Vector3.one * 0.6f;
+                cell.numberTMP.gameObject.SetActive(true);
+            });
+            seq.Append(amtRt.DOScale(1f, amountPopDuration).SetEase(Ease.OutBack));
+            seq.Append(DOTween.To(() => topVal, t => { topVal = t; SetRectTop(amtRt, t); }, amountEndTop, amountSlideDuration).SetEase(Ease.OutQuad));
+        }
+
+        seq.OnComplete(() =>
+        {
+            if (cell.numberTMP != null)
+            {
+                var blinkTw = cell.numberTMP.DOFade(amountBlinkLow, amountBlinkHalf)
+                    .SetEase(Ease.Linear)
+                    .SetLoops(-1, LoopType.Yoyo);
+                activeTweens.Add(blinkTw);
+            }
+            onSlideDone?.Invoke();
+        });
+
+        activeTweens.Add(seq);
     }
 
     public void ForceStop()
     {
         StopAllCoroutines();
-        CleanupWheelsAndRestore();
+        ClearScatterWheels();
         IsActive = false;
     }
 
-    private void CleanupWheelsAndRestore()
+    public void ClearScatterWheels()
     {
+        StopAllCoroutines();
         AudioManager.Instance?.StopWheelRotating();
-        AudioManager.Instance?.ExitBonusMusic();
+        if (IsActive)
+        {
+            AudioManager.Instance?.ExitBonusMusic();
+        }
         foreach (var tw in activeTweens)
         {
             tw?.Kill();
@@ -262,6 +349,23 @@ public class ScatterBonusController : MonoBehaviour
                         cell.numberTMP.rectTransform.localScale = Vector3.one;
                         cell.numberTMP.gameObject.SetActive(false);
                     }
+                    if (cell.wheel != null)
+                    {
+                        var coverImg = cell.wheel.GetComponent<Image>();
+                        if (coverImg != null)
+                        {
+                            coverImg.DOKill();
+                            var cc = coverImg.color;
+                            cc.a = 1f;
+                            coverImg.color = cc;
+                        }
+                        cell.wheel.SetActive(true);
+                    }
+                    if (cell.disc != null)
+                    {
+                        cell.disc.DOKill();
+                        cell.disc.localRotation = Quaternion.identity;
+                    }
                     if (cell.particle != null)
                     {
                         cell.particle.StopAnimation();
@@ -269,22 +373,29 @@ public class ScatterBonusController : MonoBehaviour
                     }
                     if (cell.root != null)
                     {
+                        cell.root.transform.DOKill();
+                        cell.root.transform.localScale = Vector3.one;
                         cell.root.SetActive(false);
+                    }
+                    if (hasActiveScatterDisplay && slotView != null)
+                    {
+                        slotView.SetCellSymbolHidden(c, r, false);
                     }
                 }
             }
         }
 
-        if (slotView != null)
+        if (hasActiveScatterDisplay && slotView != null)
         {
             slotView.HideWinBoxes();
             slotView.RestoreAllSymbolColors(killTweens: true);
         }
+        hasActiveScatterDisplay = false;
     }
 
     private void OnDestroy()
     {
-        CleanupWheelsAndRestore();
+        ClearScatterWheels();
     }
 
     private void EnsureCellWheels()
