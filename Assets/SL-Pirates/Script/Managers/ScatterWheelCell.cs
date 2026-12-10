@@ -14,6 +14,7 @@ public class ScatterWheelCell : MonoBehaviour
     [SerializeField] private TMP_Text amountText;
     [SerializeField] private SpriteNumberText legacyAmount;   // old "Amount" under Plate, keep for fallback
     [SerializeField] private TMP_Text[] segLabels = new TMP_Text[8]; // Seg_0..Seg_7 in stop order
+    [SerializeField] private ImageAnimation particle;
 
     public RectTransform Disc => disc;
     public GameObject Wheel => wheel;
@@ -21,4 +22,5 @@ public class ScatterWheelCell : MonoBehaviour
     public TMP_Text AmountText => amountText;
     public SpriteNumberText LegacyAmount => legacyAmount;
     public TMP_Text[] SegLabels => segLabels;
+    public ImageAnimation Particle => particle;
 }

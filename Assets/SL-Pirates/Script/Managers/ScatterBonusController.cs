@@ -17,8 +17,17 @@ public class ScatterBonusController : MonoBehaviour
     [SerializeField] private float wheelStaggerDelay = 0.3f;
     [SerializeField] private float postStopDelay = 1.0f;
 
+    [Header("Selected Number Animation")]
+    [SerializeField] private float amountStartTop = 27f;
+    [SerializeField] private float amountEndTop = 185f;
+    [SerializeField] private float amountPopDuration = 0.2f;
+    [SerializeField] private float amountSlideDuration = 0.35f;
+    [SerializeField] private float amountBlinkHalf = 0.25f;
+
     private class CellWheelRefs
     {
+        public int col;
+        public int row;
         public GameObject root;
         public RectTransform disc;
         public GameObject wheel;
@@ -26,6 +35,7 @@ public class ScatterBonusController : MonoBehaviour
         public SpriteNumberText numberText;
         public TMP_Text numberTMP;
         public TMP_Text[] segLabels;
+        public ImageAnimation particle;
     }
 
     private CellWheelRefs[,] cellWheels;
@@ -109,6 +119,13 @@ public class ScatterBonusController : MonoBehaviour
             appearSeq.Append(cell.root.transform.DOScale(1.0f, 0.10f).SetEase(Ease.InOutSine));
             activeTweens.Add(appearSeq);
 
+            if (cell.particle != null)
+            {
+                cell.particle.doLoopAnimation = true;
+                cell.particle.gameObject.SetActive(true);
+                cell.particle.StartAnimation();
+            }
+
             if (cell.disc != null)
             {
                 cell.disc.gameObject.SetActive(true);
@@ -120,7 +137,15 @@ public class ScatterBonusController : MonoBehaviour
             {
                 cell.plate.gameObject.SetActive(false);
                 cell.plate.localScale = Vector3.one;
-                if (cell.numberTMP != null) SpriteFontNumber.Set(cell.numberTMP, spin.awardValue);
+            }
+            if (cell.numberTMP != null)
+            {
+                cell.numberTMP.DOKill();
+                cell.numberTMP.rectTransform.DOKill();
+                var c = cell.numberTMP.color;
+                c.a = 1f;
+                cell.numberTMP.color = c;
+                cell.numberTMP.gameObject.SetActive(false);
             }
 
             float startDelay = i * wheelStaggerDelay;
@@ -142,6 +167,26 @@ public class ScatterBonusController : MonoBehaviour
                 spinSeq.OnComplete(() =>
                 {
                     AudioManager.Instance?.PlayWheelStop();
+                    if (cell.numberTMP != null)
+                    {
+                        SpriteFontNumber.Set(cell.numberTMP, spin.awardValue);
+                        var amtRt = cell.numberTMP.rectTransform;
+                        cell.numberTMP.DOKill();
+                        amtRt.DOKill();
+                        var col = cell.numberTMP.color;
+                        col.a = 1f;
+                        cell.numberTMP.color = col;
+                        SetRectTop(amtRt, amountStartTop);
+                        amtRt.localScale = Vector3.one * 0.6f;
+                        cell.numberTMP.gameObject.SetActive(true);
+
+                        float topVal = amountStartTop;
+                        Sequence amtSeq = DOTween.Sequence();
+                        amtSeq.Append(amtRt.DOScale(1f, amountPopDuration).SetEase(Ease.OutBack));
+                        amtSeq.Append(DOTween.To(() => topVal, t => { topVal = t; SetRectTop(amtRt, t); }, amountEndTop, amountSlideDuration).SetEase(Ease.OutQuad));
+                        amtSeq.Append(cell.numberTMP.DOFade(0f, amountBlinkHalf).SetEase(Ease.Linear).SetLoops(-1, LoopType.Yoyo));
+                        activeTweens.Add(amtSeq);
+                    }
                     stoppedCount++;
                 });
                 activeTweens.Add(spinSeq);
@@ -205,7 +250,24 @@ public class ScatterBonusController : MonoBehaviour
                 for (int r = 0; r < 3; r++)
                 {
                     var cell = cellWheels[c, r];
-                    if (cell != null && cell.root != null)
+                    if (cell == null) continue;
+                    if (cell.numberTMP != null)
+                    {
+                        cell.numberTMP.DOKill();
+                        cell.numberTMP.rectTransform.DOKill();
+                        var col = cell.numberTMP.color;
+                        col.a = 1f;
+                        cell.numberTMP.color = col;
+                        SetRectTop(cell.numberTMP.rectTransform, amountEndTop);
+                        cell.numberTMP.rectTransform.localScale = Vector3.one;
+                        cell.numberTMP.gameObject.SetActive(false);
+                    }
+                    if (cell.particle != null)
+                    {
+                        cell.particle.StopAnimation();
+                        cell.particle.gameObject.SetActive(false);
+                    }
+                    if (cell.root != null)
                     {
                         cell.root.SetActive(false);
                     }
@@ -244,13 +306,16 @@ public class ScatterBonusController : MonoBehaviour
 
                 var refs = new CellWheelRefs
                 {
+                    col = c,
+                    row = r,
                     root = cellComp.Disc.parent != null ? cellComp.Disc.parent.gameObject : null,
                     disc = cellComp.Disc,
                     wheel = cellComp.Wheel,
                     plate = cellComp.Plate,
                     numberTMP = cellComp.AmountText,
                     numberText = cellComp.LegacyAmount,
-                    segLabels = cellComp.SegLabels
+                    segLabels = cellComp.SegLabels,
+                    particle = cellComp.Particle
                 };
                 if (refs.numberTMP != null && refs.numberText != null)
                 {
@@ -290,17 +355,36 @@ public class ScatterBonusController : MonoBehaviour
         for (int s = 0; s < 8; s++)
         {
             var tmp = cell.segLabels[s];
-            if (tmp == null) continue;
+            if (tmp == null)
+            {
+                if (!warnedMissingSegLabels)
+                {
+                    warnedMissingSegLabels = true;
+                    Debug.LogWarning($"[ScatterBonusController] Missing Seg_{s} on cell ({cell.col},{cell.row}).");
+                }
+                continue;
+            }
 
             if (awards != null && s < awards.Count)
             {
                 double val = awards[s] * betPerLine;
-                tmp.text = val.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+                if (tmp.spriteAsset != null)
+                    SpriteFontNumber.Set(tmp, val, "0.##");
+                else
+                    tmp.text = val.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
             }
             else
             {
                 tmp.text = "";
             }
         }
+    }
+
+    private static void SetRectTop(RectTransform rt, float top)
+    {
+        if (rt == null) return;
+        float deltaY = (-top) - rt.offsetMax.y;
+        rt.offsetMin = new Vector2(rt.offsetMin.x, rt.offsetMin.y + deltaY);
+        rt.offsetMax = new Vector2(rt.offsetMax.x, -top);
     }
 }
