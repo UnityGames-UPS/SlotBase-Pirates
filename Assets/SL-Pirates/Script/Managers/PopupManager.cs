@@ -221,7 +221,8 @@ public class PopupManager : MonoBehaviour
 
         if (errorMessageText != null)
         {
-            errorMessageText.text = message;
+            // Like Sweet Bonanza: never show an empty error box.
+            errorMessageText.text = string.IsNullOrWhiteSpace(message) ? "Something went wrong. Please try again." : message;
         }
         if (errorOkButtonText != null)
         {

@@ -178,6 +178,9 @@ public class UIManager : MonoBehaviour
 
     [Header("Guide Panel")]
     [SerializeField] private GameObject guidePanel;
+    [Tooltip("Scroll views that always open at the top (Content y = 0): GuideScroll, InfoPage.")]
+    [SerializeField] private ScrollRect guideScroll;
+    [SerializeField] private ScrollRect infoScroll;
     [SerializeField] private Button guideOpenButton;
     [SerializeField] private Button guideBackButton;
     [Header("Guide Panel - Portrait")]
@@ -774,9 +777,12 @@ public class UIManager : MonoBehaviour
     {
         currentSpinButtonState = state;
 
+        // During autoplay the AutoplayStopBtn (with the rounds left) takes the spin button's place; every other state shows the spin button.
+        bool showAutoStop = state == SpinButtonState.Stop && gameManager != null && gameManager.isAutoPlaying
+                            && (autoSpinStopButton != null || autoSpinStopButtonPortrait != null);
         SetButtonActive(stopButton, stopButtonPortrait, false);
-        SetButtonActive(autoSpinStopButton, autoSpinStopButtonPortrait, false);
-        SetButtonActive(spinButton, spinButtonPortrait, true);
+        SetButtonActive(autoSpinStopButton, autoSpinStopButtonPortrait, showAutoStop);
+        SetButtonActive(spinButton, spinButtonPortrait, !showAutoStop);
 
         Sprite normal = spinButtonDefaultSprite;
         Sprite pressed = spinPressedSprite;
@@ -796,8 +802,14 @@ public class UIManager : MonoBehaviour
             case SpinButtonState.Take:
                 if (takeNormalSprite != null) normal = takeNormalSprite;
                 pressed = takePressedSprite != null ? takePressedSprite : normal;
-                disabled = takeDisabledSprite != null ? takeDisabledSprite : normal;
+                disabled = takePressedSprite != null ? takePressedSprite : normal;//111
                 break;
+        }
+
+        // Keep Spin/Stop/Start normal look when locked; allow Take to show takeDisabledSprite during transition.
+        if (state != SpinButtonState.Take)
+        {
+            disabled = normal != null ? normal : spinButtonDefaultSprite;
         }
 
         ApplySpinButtonSprites(spinButton, normal != null ? normal : spinButtonDefaultSprite, pressed, disabled);
@@ -831,6 +843,9 @@ public class UIManager : MonoBehaviour
     {
         SetButtonInteractable(spinButton, spinButtonPortrait, interactable);
     }
+
+    internal bool IsSpinButtonInteractable =>
+        (spinButton != null && spinButton.interactable) || (spinButtonPortrait != null && spinButtonPortrait.interactable);
 
     internal void SetSpinStopButtonStates(bool isSpinningState, bool isInteractable)
     {
@@ -1172,6 +1187,7 @@ public class UIManager : MonoBehaviour
     {
         if (gameRulesPanel == null) return;
         gameRulesPanel.SetActive(true);
+        ResetScrollToTop(infoScroll);
     }
 
     private void CloseGameRulesPanel()
@@ -1198,6 +1214,15 @@ public class UIManager : MonoBehaviour
     {
         if (guidePanel == null) return;
         guidePanel.SetActive(true);
+        ResetScrollToTop(guideScroll);
+    }
+
+    private static void ResetScrollToTop(ScrollRect scroll)
+    {
+        if (scroll == null || scroll.content == null) return;
+        scroll.StopMovement();
+        var p = scroll.content.anchoredPosition;
+        scroll.content.anchoredPosition = new Vector2(p.x, 0f);
     }
 
     private void CloseGuidePanel()
@@ -1475,7 +1500,6 @@ public class UIManager : MonoBehaviour
             return;
         }
 
-        AudioManager.Instance?.PlayWinCountUp(wheelWin: true);
         isClosingUniversalWinPopup = false;
         isSpecialWinActive = true;
         universalWinPopupCallback = onTakePressed;
@@ -1654,7 +1678,6 @@ public class UIManager : MonoBehaviour
             return;
         }
 
-        AudioManager.Instance?.PlayWinCountUp(wheelWin: true);
         isClosingUniversalWinPopup = false;
         isSpecialWinActive = true;
         uwpRequireTakeOnly = true;
@@ -1682,15 +1705,14 @@ public class UIManager : MonoBehaviour
             {
                 if (uwpUltraWheelPlateTexts[i] == null) continue;
                 int val = (wheelPlateValues != null && i < wheelPlateValues.Length) ? wheelPlateValues[i] : 0;
-                uwpUltraWheelPlateTexts[i].text = val > 0 ? val.ToString() : "0";
-                // Only show the icon + plate of wheels that actually spun this round
-                bool won = val > 0;
+                // Like the reference: all 3 wheel icons and plates are always shown; only wheels that spun get a value.
+                uwpUltraWheelPlateTexts[i].text = val > 0 ? val.ToString() : "";
                 Transform plate = uwpUltraWheelPlateTexts[i].transform.parent;
                 if (plate != null)
                 {
-                    plate.gameObject.SetActive(won);
+                    plate.gameObject.SetActive(true);
                     Transform icon = plate.parent != null ? plate.parent.Find("Icon_" + (i + 1)) : null;
-                    if (icon != null) icon.gameObject.SetActive(won);
+                    if (icon != null) icon.gameObject.SetActive(true);
                 }
             }
         }
@@ -1737,17 +1759,16 @@ public class UIManager : MonoBehaviour
             SetUltraAmount(0);
             UpdateWinDisplay(0);
             if (totalAward > 0) AudioManager.Instance?.PlayWinCountUp(wheelWin: true);
+            // Like the reference: the bottom WIN panel stays at 0.00 while the Total Win popup counts; it is set after TAKE.
             uwpWinTween = DOVirtual.Float(0f, (float)totalAward, 1.5f, (val) =>
             {
                 SetUltraAmount(val);
-                UpdateWinDisplay(val);
             }).OnComplete(() =>
             {
                 AudioManager.Instance?.StopWinCountUp();
                 SetUltraAmount(totalAward);
                 if (UltraAmountTransform != null)
                     UltraAmountTransform.DOPunchScale(Vector3.one * 0.15f, 0.25f, 5, 0.5f);
-                UpdateWinDisplay(totalAward);
                 uwpWinTween = null;
             }).OnKill(() =>
             {

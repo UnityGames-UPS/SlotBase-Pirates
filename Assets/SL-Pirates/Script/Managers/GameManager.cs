@@ -38,6 +38,8 @@ public class GameManager : MonoBehaviour
     private Coroutine bonusWatchdogCoroutine;
     private Coroutine activeBonusCoroutine;
     private bool isBonusFlowRunning;
+    private bool bonusPending;      // reels stopped on a bonus that hasn't started yet (button is off on purpose)
+    private float spinOffIdleTime;  // how long the spin button has been off while the game is idle
     private bool stopRequested;
 
     internal bool IsBonusActive =>
@@ -61,6 +63,9 @@ public class GameManager : MonoBehaviour
 
     internal void OnInitDataReceived(GameConfig config, PlayerData player, List<List<int>> initialMatrix)
     {
+#if UNITY_EDITOR
+        //Debug.Log($"[FLOW] Step 1 - GameManager.OnInitDataReceived (balance={player?.balance:0.00}, bets={config?.betAmounts?.Count ?? 0})");
+#endif
         gameConfig = config;
         playerData = player;
         currentBetIndex = playerData.currentBetIndex;
@@ -161,6 +166,9 @@ public class GameManager : MonoBehaviour
             return;
         }
 
+#if UNITY_EDITOR
+        Debug.Log($"[FLOW] Step 2 - GameManager.RequestSpin (bet={currentBetAmount}, totalPay={totalPay:0.00}, balance={playerData.balance:0.00})");
+#endif
         StartSpin();
     }
 
@@ -234,6 +242,9 @@ public class GameManager : MonoBehaviour
         }
 
         currentState = GameState.Stopping;
+#if UNITY_EDITOR
+        Debug.Log($"[FLOW] Step 4 - GameManager.SpinRoutine -> {(currentSpinSpeed == SpinSpeed.QuickSpin || stopRequested ? "QuickStop" : "StopSpin")}");
+#endif
 
         if (slotView != null && lastResult.resultMatrix != null)
         {
@@ -276,6 +287,10 @@ public class GameManager : MonoBehaviour
         }
 
         bool triggersBonus = WillResultTriggerBonus(lastResult);
+        bonusPending = triggersBonus;
+#if UNITY_EDITOR
+        Debug.Log($"[FLOW] Step 4 Done - GameManager.OnReelsStoppedComplete (win={lastResult?.winAmount ?? 0:0.00}, lines={lastResult?.winLines?.Count ?? 0}, triggersBonus={triggersBonus})");
+#endif
         if (lastResult != null && lastResult.winAmount > 0 && lastResult.winLines != null && lastResult.winLines.Count > 0)
         {
             uiManager.OnSpinStopping(lastResult);
@@ -299,6 +314,24 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    // Safety net: if the game is fully idle but the spin button was left off, switch it back on once.
+    // Doesn't replace any existing on/off call; it only catches a missed "enable".
+    private void Update()
+    {
+        bool idle = isInitialized && !initializationFailed && currentState == GameState.Idle
+                    && !isAutoPlaying && !bonusPending && !IsBonusActive && uiManager != null;
+        if (!idle || uiManager.IsSpinButtonInteractable)
+        {
+            spinOffIdleTime = 0f;
+            return;
+        }
+        spinOffIdleTime += Time.unscaledDeltaTime;
+        if (spinOffIdleTime < 1f) return;
+        spinOffIdleTime = 0f;
+        Debug.LogWarning("[GameManager] Spin button was left off while idle - turning it back on.");
+        uiManager.EnableControlsAfterWinAnimation();
+    }
+
     private static bool WillResultTriggerBonus(SpinResult res)
     {
         if (res == null) return false;
@@ -311,10 +344,14 @@ public class GameManager : MonoBehaviour
     {
         bool hasScatter = lastResult != null && lastResult.scatterBonus != null && lastResult.scatterBonus.isTriggered && scatterBonusController != null;
         bool hasUltra = lastResult != null && lastResult.ultraWheel != null && lastResult.ultraWheel.isTriggered && ultraBonusController != null;
+#if UNITY_EDITOR
+        Debug.Log($"[FLOW] Step 6 - GameManager.OnWinAnimationComplete (hasScatter={hasScatter}, hasUltra={hasUltra})");
+#endif
 
         if (hasScatter || hasUltra)
         {
             isBonusFlowRunning = true;
+            bonusPending = false;
             uiManager?.DisableControlsDuringWinAnimation();
             StartBonusWatchdog();
         }
@@ -353,8 +390,12 @@ public class GameManager : MonoBehaviour
 
     private void FinishBonusAndProceed()
     {
+#if UNITY_EDITOR
+        Debug.Log("[FLOW] Step 6 Done - GameManager.FinishBonusAndProceed -> ProcessSpecialFeaturesAfterWin");
+#endif
         StopBonusWatchdog();
         isBonusFlowRunning = false;
+        bonusPending = false;
         activeBonusCoroutine = null;
         StartCoroutine(ProcessSpecialFeaturesAfterWin());
     }
@@ -407,6 +448,7 @@ public class GameManager : MonoBehaviour
         AudioManager.Instance?.StopAllSfxLoops();
         AudioManager.Instance?.ExitBonusMusic();
         isBonusFlowRunning = false;
+        bonusPending = false;
 
         if (lastResult != null)
         {
@@ -477,6 +519,9 @@ public class GameManager : MonoBehaviour
     private void ProcessSpinResult()
     {
         playerData = lastResult.playerData;
+#if UNITY_EDITOR
+        Debug.Log($"[FLOW] Step 7 - GameManager.ProcessSpinResult (win={lastResult.winAmount:0.00}, balance={playerData?.balance ?? 0:0.00}, autoPlay={isAutoPlaying})");
+#endif
 
         uiManager.OnSpinCompleted(lastResult);
 
@@ -518,6 +563,9 @@ public class GameManager : MonoBehaviour
                 }
                 else
                 {
+#if UNITY_EDITOR
+                    Debug.Log($"[FLOW] Recycle -> Next AutoPlay Spin (remaining={autoPlayRemainingRounds})");
+#endif
                     currentState = GameState.Idle;
                     RequestSpin();
                 }
@@ -525,6 +573,9 @@ public class GameManager : MonoBehaviour
         }
         else
         {
+#if UNITY_EDITOR
+            Debug.Log("[FLOW] Recycle -> Idle (Ready for next Spin)");
+#endif
             currentState = GameState.Idle;
         }
     }
@@ -591,6 +642,7 @@ public class GameManager : MonoBehaviour
             activeBonusCoroutine = null;
         }
         isBonusFlowRunning = false;
+        bonusPending = false;
         scatterBonusController?.ForceStop();
         ultraBonusController?.ForceStop();
         uiManager?.ForceCloseBonusPopupsImmediate();

@@ -376,7 +376,7 @@ public class AudioManager : MonoBehaviour
 
     internal void PlayReelStop()
     {
-        if (!_sfxEnabled || _isForceMuted || !CanTriggerClip(clipReelStop)) return;
+        if (!_sfxEnabled || _isForceMuted || !CanTriggerClip(clipReelStop, 0.02f)) return;
 
         if (wheelSegmentSource != null)
             wheelSegmentSource.PlayOneShot(clipReelStop);

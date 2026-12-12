@@ -61,14 +61,19 @@ public class SlotView : MonoBehaviour
     [SerializeField] private float[] spineWinScales = new float[13];
     [Tooltip("Per symbol ID. Extra nudge added after centering, in UI units.")]
     [SerializeField] private Vector2[] spineWinOffsets = new Vector2[13];
+    [Tooltip("Per symbol id: Spine win animation speed. 1 = normal, 0.5 = half speed. 0 or empty = 1.")]
+    [SerializeField] private float[] spineWinTimeScales = new float[13];
     private SkeletonGraphic[,] spineWinGraphics;
 
     [Header("Wild Multiplier Badges")]
+    [Tooltip("Off: a Wild that lands stays still and only animates when it is part of a win.")]
+    [SerializeField] private bool playWildLandingAnim = false;
     [SerializeField] private Sprite wildBadge2x;
     [SerializeField] private Sprite wildBadge3x;
     [SerializeField] private Sprite wildBadge4x;
     [SerializeField] private Sprite wildBadge5x;
     private Image[,] wildBadgeImages;
+    private GameObject[,] greayCovers;
 
     [Header("Reel Teaser (Waterfall)")]
     [Tooltip("Reel 0..4: ReelWaterfall_N. Each one plays its own frames (set on its ImageAnimation); code only starts and stops it.")]
@@ -431,6 +436,9 @@ public class SlotView : MonoBehaviour
     internal void StartSpin()
     {
         if (isSpinning) return;
+#if UNITY_EDITOR
+        Debug.Log("[FLOW] Step 3 - SlotView.StartSpin");
+#endif
 
         if (symbolInfoCard != null) symbolInfoCard.HideCard();
 
@@ -554,6 +562,9 @@ public class SlotView : MonoBehaviour
 
     internal void StopSpin(List<List<int>> resultMatrix, System.Action onComplete)
     {
+#if UNITY_EDITOR
+        Debug.Log("[FLOW] Step 4 - SlotView.StopSpin");
+#endif
         if (!isSpinning)
         {
             currentDisplayMatrix = resultMatrix;
@@ -755,6 +766,9 @@ public class SlotView : MonoBehaviour
 
     internal void QuickStop(List<List<int>> resultMatrix, System.Action onComplete = null)
     {
+#if UNITY_EDITOR
+        Debug.Log("[FLOW] Step 4 - SlotView.QuickStop");
+#endif
         quickStopRequested = true;
         StopAllWaterfalls();
         if (!isSpinning)
@@ -788,6 +802,7 @@ public class SlotView : MonoBehaviour
 
     private void PlayStopAnimationsForColumn(int col)
     {
+        if (!playWildLandingAnim) return;
         if (currentDisplayMatrix == null || col >= currentDisplayMatrix.Count) return;
         
         for (int row = 0; row < currentDisplayMatrix[col].Count; row++)
@@ -885,6 +900,9 @@ public class SlotView : MonoBehaviour
             onComplete?.Invoke();
             return;
         }
+#if UNITY_EDITOR
+        Debug.Log($"[FLOW] Step 5 - SlotView.ShowWinLineAnimation (lines={winLines.Count})");
+#endif
 
         ShowWildBadges(gameManager != null && gameManager.lastResult != null ? gameManager.lastResult.wildDetails : null);
 
@@ -945,6 +963,9 @@ public class SlotView : MonoBehaviour
         }
 
         // Game flow (autoplay / bonus / controls) continues after the first full loop.
+#if UNITY_EDITOR
+        Debug.Log($"[FLOW] Step 5 Done - SlotView.PlayTwoPhaseWinLines -> onComplete (bonusNext={bonusNext})");
+#endif
         onComplete?.Invoke();
     }
 
@@ -1453,6 +1474,34 @@ public class SlotView : MonoBehaviour
         }
     }
 
+    private void EnsureGreayCovers()
+    {
+        if (greayCovers != null || reelImagesList == null) return;
+        greayCovers = new GameObject[5, 3];
+
+        for (int col = 0; col < 5 && col < reelImagesList.Count; col++)
+        {
+            var reel = reelImagesList[col];
+            if (reel.images == null || reel.images.Count != 7) continue;
+
+            for (int row = 0; row < 3; row++)
+            {
+                var symbolImage = reel.images[2 + row];
+                if (symbolImage == null) continue;
+
+                for (int i = 0; i < symbolImage.transform.childCount; i++)
+                {
+                    var child = symbolImage.transform.GetChild(i);
+                    if (child.name.Trim() == "greay cover")
+                    {
+                        greayCovers[col, row] = child.gameObject;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
     internal void ShowWildBadges(List<WildDetail> wildDetails)
     {
         HideAllWildBadges();
@@ -1561,6 +1610,9 @@ public class SlotView : MonoBehaviour
             sg.rectTransform.anchoredPosition = new Vector2(-cx * scale, -cy * scale) + offset;
         }
 
+        sg.timeScale = (spineWinTimeScales != null && symbolId < spineWinTimeScales.Length && spineWinTimeScales[symbolId] > 0f)
+            ? spineWinTimeScales[symbolId]
+            : 1f;
         sg.AnimationState?.SetAnimation(0, "animation", true);
         sg.gameObject.SetActive(true);
 
@@ -1613,6 +1665,7 @@ public class SlotView : MonoBehaviour
         }
 
         EnsureWildBadgeImages();
+        EnsureGreayCovers();
         Color dimColor = new Color(0.3f, 0.3f, 0.3f, 1f); // dark layer like the reference
         for (int col = 0; col < 5 && col < reelImagesList.Count; col++)
         {
@@ -1628,11 +1681,23 @@ public class SlotView : MonoBehaviour
                 if (symbolImage == null) continue;
 
                 bool isWinning = winningCells.Contains(row * 5 + col);
-                symbolImage.color = isWinning ? Color.white : dimColor;
-
-                if (wildBadgeImages != null && wildBadgeImages[col, row] != null && wildBadgeImages[col, row].gameObject.activeSelf)
+                GameObject cover = greayCovers != null ? greayCovers[col, row] : null;
+                if (cover != null)
                 {
-                    wildBadgeImages[col, row].color = isWinning ? Color.white : dimColor;
+                    cover.SetActive(!isWinning);
+                    symbolImage.color = Color.white;
+                    if (wildBadgeImages != null && wildBadgeImages[col, row] != null && wildBadgeImages[col, row].gameObject.activeSelf)
+                    {
+                        wildBadgeImages[col, row].color = Color.white;
+                    }
+                }
+                else
+                {
+                    symbolImage.color = isWinning ? Color.white : dimColor;
+                    if (wildBadgeImages != null && wildBadgeImages[col, row] != null && wildBadgeImages[col, row].gameObject.activeSelf)
+                    {
+                        wildBadgeImages[col, row].color = isWinning ? Color.white : dimColor;
+                    }
                 }
             }
         }
@@ -1672,6 +1737,20 @@ public class SlotView : MonoBehaviour
                         badge.transform.localScale = Vector3.one;
                     }
                     badge.color = Color.white;
+                }
+            }
+        }
+
+        if (greayCovers != null)
+        {
+            for (int c = 0; c < 5; c++)
+            {
+                for (int r = 0; r < 3; r++)
+                {
+                    if (greayCovers[c, r] != null && greayCovers[c, r].activeSelf)
+                    {
+                        greayCovers[c, r].SetActive(false);
+                    }
                 }
             }
         }

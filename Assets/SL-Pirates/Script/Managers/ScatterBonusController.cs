@@ -44,6 +44,7 @@ public class ScatterBonusController : MonoBehaviour
         public TMP_Text numberTMP;
         public TMP_Text[] segLabels;
         public ImageAnimation particle;
+        public ScatterWheelCell cell;
         public Image coverDisc;
         public bool hasCachedEndOffsets;
         public Vector2 endOffsetMin;
@@ -79,6 +80,9 @@ public class ScatterBonusController : MonoBehaviour
         // Valid server data can have more scatter symbols than wheels (max one wheel per wheel type).
         // Pair positions with wheels in server order; extra scatter cells keep their normal symbol.
         int pairCount = Mathf.Min(triggers.Count, spins.Count);
+#if UNITY_EDITOR
+        Debug.Log($"[FLOW] Step 6A - ScatterBonusController.PlayScatterBonus (wheels={pairCount}, totalAward={bonus.totalAward:0.00})");
+#endif
 
         EnsureCellWheels();
         if (cellWheels != null)
@@ -174,6 +178,9 @@ public class ScatterBonusController : MonoBehaviour
         bool popupClosed = false;
         if (uiManager != null)
         {
+#if UNITY_EDITOR
+            Debug.Log($"[FLOW] Step 6A - ScatterBonusController -> ShowScatterCongratulationsPopup ({bonus.totalAward:0.00})");
+#endif
             uiManager.ShowScatterCongratulationsPopup(bonus.totalAward, () =>
             {
                 popupClosed = true;
@@ -188,6 +195,9 @@ public class ScatterBonusController : MonoBehaviour
         AudioManager.Instance?.StopWheelRotating();
         AudioManager.Instance?.ExitBonusMusic();
         IsActive = false;
+#if UNITY_EDITOR
+        Debug.Log("[FLOW] Step 6A Done - ScatterBonusController.PlayScatterBonus -> onComplete");
+#endif
         onComplete?.Invoke();
     }
 
@@ -267,12 +277,7 @@ public class ScatterBonusController : MonoBehaviour
             cell.numberTMP.gameObject.SetActive(false);
         }
 
-        if (cell.particle != null)
-        {
-            cell.particle.doLoopAnimation = true;
-            cell.particle.gameObject.SetActive(true);
-            cell.particle.StartAnimation();
-        }
+        if (cell.cell != null) cell.cell.ShowParticle(false);
 
         Sequence seq = DOTween.Sequence();
         // 1. Appear together: root scale 0 -> 1 over appearDuration (Ease.OutBack)
@@ -380,11 +385,7 @@ public class ScatterBonusController : MonoBehaviour
                 var cell = cellWheels[c, r];
                 if (cell == null) continue;
 
-                if (cell.particle != null)
-                {
-                    cell.particle.StopAnimation();
-                    cell.particle.gameObject.SetActive(false);
-                }
+                if (cell.cell != null) cell.cell.HideParticle();
 
                 if (cell.root != null && cell.root.activeSelf)
                 {
@@ -409,6 +410,9 @@ public class ScatterBonusController : MonoBehaviour
         }
 
         isExitingWithReels = true;
+#if UNITY_EDITOR
+        Debug.Log("[FLOW] Step 3 Recycle - ScatterBonusController.BeginExitWithReels");
+#endif
         slotView.OnReelCycled -= HandleReelCycled;
         slotView.OnReelCycled += HandleReelCycled;
     }
@@ -565,11 +569,7 @@ public class ScatterBonusController : MonoBehaviour
             cell.coverDisc.color = cdc;
             cell.coverDisc.gameObject.SetActive(true);
         }
-        if (cell.particle != null)
-        {
-            cell.particle.StopAnimation();
-            cell.particle.gameObject.SetActive(false);
-        }
+        if (cell.cell != null) cell.cell.HideParticle();
         if (cell.root != null)
         {
             cell.root.transform.DOKill();
@@ -661,6 +661,7 @@ public class ScatterBonusController : MonoBehaviour
                     numberText = cellComp.LegacyAmount,
                     segLabels = cellComp.SegLabels,
                     particle = cellComp.Particle,
+                    cell = cellComp,
                     coverDisc = cellComp.CoverDisc
                 };
                 if (refs.numberTMP != null && refs.numberText != null)
