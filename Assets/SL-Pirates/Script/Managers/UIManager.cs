@@ -51,6 +51,11 @@ public class UIManager : MonoBehaviour
     [SerializeField] private RectTransform universalWinPopupRect;
     [Tooltip("WinPanel scale (x base scale) at the moment a win popup opens. 0 = pops up from nothing.")]
     [SerializeField] private float winPanelOpenStartScale = 0f;
+    [Header("Ultra Total Win popup entry")]
+    [Tooltip("Where the Ultra Total Win porthole starts growing from (offset from the screen centre: the big wheel's hub).")]
+    [SerializeField] private Vector2 ultraPopupStartOffset = new Vector2(0f, 100f);
+    [SerializeField] private float ultraPopupOpenDuration = 0.9f;
+    [SerializeField] private Ease ultraPopupOpenEase = Ease.OutQuad;
     [SerializeField] private Button uwpTakeButton;
     [Header("Universal Win Popup - Portrait")]
     [SerializeField] private Button uwpTakeButtonPortrait;
@@ -1334,10 +1339,10 @@ public class UIManager : MonoBehaviour
         var source = values ?? cachedJackpotValues;
         if (source == null)
         {
-            SetTMPText(grandJackpotText, grandJackpotTextPortrait, "---");
-            SetTMPText(majorJackpotText, majorJackpotTextPortrait, "---");
-            SetTMPText(minorJackpotText, minorJackpotTextPortrait, "---");
-            SetTMPText(miniJackpotText, miniJackpotTextPortrait, "---");
+            SetTMPText(grandJackpotText, grandJackpotTextPortrait, JackpotEmptyText);
+            SetTMPText(majorJackpotText, majorJackpotTextPortrait, JackpotEmptyText);
+            SetTMPText(minorJackpotText, minorJackpotTextPortrait, JackpotEmptyText);
+            SetTMPText(miniJackpotText, miniJackpotTextPortrait, JackpotEmptyText);
             return;
         }
 
@@ -1347,9 +1352,12 @@ public class UIManager : MonoBehaviour
         SetTMPText(miniJackpotText, miniJackpotTextPortrait, FormatJackpotValue(source.miniJackpot));
     }
 
+    // Like the reference: a jackpot always shows an amount, never dashes.
+    private const string JackpotEmptyText = "$0.00";
+
     private string FormatJackpotValue(string val)
     {
-        if (string.IsNullOrEmpty(val)) return "---";
+        if (string.IsNullOrEmpty(val)) return JackpotEmptyText;
         string cleaned = val.TrimStart('$').Replace(",", "");
         if (double.TryParse(cleaned, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out double num))
         {
@@ -1706,7 +1714,9 @@ public class UIManager : MonoBehaviour
                 if (uwpUltraWheelPlateTexts[i] == null) continue;
                 int val = (wheelPlateValues != null && i < wheelPlateValues.Length) ? wheelPlateValues[i] : 0;
                 // Like the reference: all 3 wheel icons and plates are always shown; only wheels that spun get a value.
-                uwpUltraWheelPlateTexts[i].text = val > 0 ? val.ToString() : "";
+                // Plate numbers use the number sprites (<sprite=N>), like every other amount in the popup.
+                if (val > 0) SpriteFontNumber.Set(uwpUltraWheelPlateTexts[i], val, "0");
+                else uwpUltraWheelPlateTexts[i].text = "";
                 Transform plate = uwpUltraWheelPlateTexts[i].transform.parent;
                 if (plate != null)
                 {
@@ -1744,11 +1754,12 @@ public class UIManager : MonoBehaviour
         float baseScale = GetWinPopupBaseScale();
         if (universalWinPopupRect)
         {
+            // Like the reference: the porthole grows smoothly out of the big wheel's centre and settles in the middle (no bounce).
             universalWinPopupRect.DOKill();
             universalWinPopupRect.localScale = Vector3.one * (winPanelOpenStartScale * baseScale);
-            Sequence openSeq = DOTween.Sequence();
-            openSeq.Append(universalWinPopupRect.DOScale(1.05f * baseScale, 0.25f).SetEase(Ease.OutBack));
-            openSeq.Append(universalWinPopupRect.DOScale(baseScale, 0.10f).SetEase(Ease.InOutSine));
+            universalWinPopupRect.anchoredPosition = ultraPopupStartOffset;
+            universalWinPopupRect.DOScale(baseScale, ultraPopupOpenDuration).SetEase(ultraPopupOpenEase);
+            universalWinPopupRect.DOAnchorPos(Vector2.zero, ultraPopupOpenDuration).SetEase(ultraPopupOpenEase);
         }
 
         Transform ultraAmount = UltraAmountTransform;

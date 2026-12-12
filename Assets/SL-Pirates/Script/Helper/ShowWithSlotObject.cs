@@ -10,6 +10,8 @@ public class ShowWithSlotObject : MonoBehaviour
     [SerializeField] private GameObject[] linkedObjects;
     [Tooltip("How far (UI units) SlotObject may be from its resting position and still count as in place.")]
     [SerializeField] private float restTolerance = 1f;
+    [Tooltip("The linked objects also hide while any of these is on (e.g. BonusLanesPanel: no logo during the Ultra bonus lanes).")]
+    [SerializeField] private GameObject[] hideWhileActive;
 
     private RectTransform rt;
     private Vector2 restPos;
@@ -34,7 +36,11 @@ public class ShowWithSlotObject : MonoBehaviour
     private void Refresh()
     {
         bool inPlace = !hasRest || (rt.anchoredPosition - restPos).sqrMagnitude <= restTolerance * restTolerance;
-        SetLinked(inPlace);
+        bool blocked = false;
+        if (hideWhileActive != null)
+            foreach (var go in hideWhileActive)
+                if (go != null && go.activeInHierarchy) { blocked = true; break; }
+        SetLinked(inPlace && !blocked);
     }
 
     private void SetLinked(bool show)

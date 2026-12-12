@@ -15,6 +15,10 @@ public class ScatterBonusController : MonoBehaviour
     [Header("Timing")]
     [SerializeField] private float wheelSpinDuration = 2.0f;
     [SerializeField] private float wheelStaggerDelay = 0.5f;
+    [Tooltip("Size of the Scatter wheel on its cell. 1 = the 300x300 art; ~0.85 fits the 250 cell like the reference (pointer sits just above).")]
+    [SerializeField] private float wheelScale = 0.85f;
+    [Tooltip("Seconds the landed Scatter symbols play their own animation before the wheels appear. 0 = skip.")]
+    [SerializeField] private float scatterSymbolAnimHold = 2.9f;
     [SerializeField] private float appearDuration = 0.25f;
     [SerializeField] private float coverHold = 0.3f;
     [SerializeField] private float coverFadeDuration = 0.2f;
@@ -117,6 +121,13 @@ public class ScatterBonusController : MonoBehaviour
         {
             slotView.DimOnlyCells(scatterFlatPositions);
             slotView.ShowWinBoxes(scatterFlatPositions);
+            // Like the reference: the Scatter symbols play their own animation first, then the wheels appear.
+            if (scatterSymbolAnimHold > 0f)
+            {
+                slotView.PlayTriggerSymbolAnims(scatterFlatPositions);
+                yield return new WaitForSeconds(scatterSymbolAnimHold);
+                slotView.StopTriggerSymbolAnims();
+            }
         }
 
         // Pair and sort triggered wheel cells by column (left -> right), then row (top -> bottom)
@@ -281,7 +292,7 @@ public class ScatterBonusController : MonoBehaviour
 
         Sequence seq = DOTween.Sequence();
         // 1. Appear together: root scale 0 -> 1 over appearDuration (Ease.OutBack)
-        seq.Append(cell.root.transform.DOScale(1f, appearDuration).SetEase(Ease.OutBack));
+        seq.Append(cell.root.transform.DOScale(wheelScale, appearDuration).SetEase(Ease.OutBack));
 
         // Stagger only from cover hold -> cover fade -> spin -> number
         if (startDelay > 0f)
@@ -329,7 +340,7 @@ public class ScatterBonusController : MonoBehaviour
             seq.AppendCallback(() =>
             {
                 EnsureEndOffsetsCached(cell);
-                SpriteFontNumber.Set(cell.numberTMP, spin.awardValue);
+                SpriteFontNumber.Set(cell.numberTMP, ScatterHubValue(spin), "0");
                 cell.numberTMP.DOKill();
                 amtRt.DOKill();
                 var col = cell.numberTMP.color;
@@ -464,7 +475,7 @@ public class ScatterBonusController : MonoBehaviour
     {
         dst.root.SetActive(true);
         dst.root.transform.DOKill();
-        dst.root.transform.localScale = Vector3.one;
+        dst.root.transform.localScale = Vector3.one * wheelScale;
 
         if (dst.disc != null && src.disc != null)
         {
@@ -573,7 +584,7 @@ public class ScatterBonusController : MonoBehaviour
         if (cell.root != null)
         {
             cell.root.transform.DOKill();
-            cell.root.transform.localScale = Vector3.one;
+            cell.root.transform.localScale = Vector3.one * wheelScale;
             cell.root.SetActive(false);
         }
         if (restoreSymbol && slotView != null)
@@ -585,6 +596,7 @@ public class ScatterBonusController : MonoBehaviour
     public void ForceStop()
     {
         StopAllCoroutines();
+        if (slotView != null) slotView.StopTriggerSymbolAnims();
         ClearScatterWheels();
         IsActive = false;
     }
@@ -673,6 +685,19 @@ public class ScatterBonusController : MonoBehaviour
         }
     }
 
+    // The hub shows the multiplier the wheel stopped on (same numbers as the segments), like the reference.
+    private double ScatterHubValue(ScatterWheelSpin spin)
+    {
+        var sw = gameManager?.gameConfig?.piratesFeatures?.scatterWheel;
+        if (sw != null && sw.wheels != null && sw.wheels.Count > 0)
+        {
+            var aw = sw.wheels[Mathf.Clamp(spin.wheelIndex, 0, sw.wheels.Count - 1)]?.awards;
+            if (aw != null && spin.stopIndex >= 0 && spin.stopIndex < aw.Count) return aw[spin.stopIndex];
+        }
+        double bet = (gameManager != null && gameManager.currentBetAmount > 0) ? gameManager.currentBetAmount : 0.01;
+        return System.Math.Round(spin.awardValue / bet);
+    }
+
     private void PopulateDiscSegments(CellWheelRefs cell, int wheelIndex)
     {
         if (cell == null) return;
@@ -695,9 +720,6 @@ public class ScatterBonusController : MonoBehaviour
             awards = swFeature.wheels[idx]?.awards;
         }
 
-        double betPerLine = (gameManager != null && gameManager.currentBetAmount > 0)
-            ? gameManager.currentBetAmount
-            : 0.01;
 
         for (int s = 0; s < 8; s++)
         {
@@ -714,11 +736,12 @@ public class ScatterBonusController : MonoBehaviour
 
             if (awards != null && s < awards.Count)
             {
-                double val = awards[s] * betPerLine;
+                // Like the reference: the wheel shows the award multipliers (9, 21, 150...), not money.
+                double val = awards[s];
                 if (tmp.spriteAsset != null)
-                    SpriteFontNumber.Set(tmp, val, "0.##");
+                    SpriteFontNumber.Set(tmp, val, "0");
                 else
-                    tmp.text = val.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+                    tmp.text = val.ToString("0", System.Globalization.CultureInfo.InvariantCulture);
             }
             else
             {

@@ -139,6 +139,8 @@ public class SlotView : MonoBehaviour
     private List<Tween> spinTweens = new List<Tween>();
     private List<Tween> winTweens = new List<Tween>();
     private List<int> reelCycleCount = new List<int>();
+    private readonly Queue<int>[] reelFeed = { new Queue<int>(), new Queue<int>(), new Queue<int>(), new Queue<int>(), new Queue<int>() };
+    private const int VisibleStartIndex = 2;
     private Coroutine winAnimationCoroutine;
 
 
@@ -455,6 +457,7 @@ public class SlotView : MonoBehaviour
         {
             reelCycleCount[i] = 0;
         }
+        foreach (var f in reelFeed) f.Clear();
 
         for (int col = 0; col < 5; col++)
         {
@@ -509,32 +512,19 @@ public class SlotView : MonoBehaviour
 
         slotTransform.localPosition = new Vector3(slotTransform.localPosition.x, middlePosition, 0);
 
-        float currentSpeed = spinSpeed;
+        float cycleDuration = symbolHeight / spinSpeed;
 
-        float cycleDuration = symbolHeight / currentSpeed;
-
-        Sequence cycleSequence = DOTween.Sequence();
-
-        cycleSequence.Append(
-            slotTransform.DOLocalMoveY(middlePosition - symbolHeight, cycleDuration)
-                .SetEase(Ease.Linear)
-        );
-
-        cycleSequence.OnComplete(() => {
-            if (isSpinning)
+        // One looping tween per reel (no new tween every step). Each loop = one symbol step.
+        Tween cycleSequence = null;
+        cycleSequence = slotTransform.DOLocalMoveY(middlePosition - symbolHeight, cycleDuration)
+            .SetEase(Ease.Linear)
+            .SetLoops(-1, LoopType.Restart)
+            .OnStepComplete(() =>
             {
+                if (!isSpinning) { cycleSequence?.Kill(); return; }
                 CycleReelSymbols(columnIndex);
-
-                if (columnIndex < reelCycleCount.Count)
-                {
-                    reelCycleCount[columnIndex]++;
-                }
-
-                StartReelCycle(columnIndex);
-            }
-        });
-
-        cycleSequence.Play();
+                if (columnIndex < reelCycleCount.Count) reelCycleCount[columnIndex]++;
+            });
 
         if (spinTweens.Count <= columnIndex)
             spinTweens.Add(cycleSequence);
@@ -552,7 +542,9 @@ public class SlotView : MonoBehaviour
             reel.images[i].sprite = reel.images[i - 1].sprite;
         }
 
-        reel.images[0].sprite = GetSymbolSprite(Random.Range(0, 9));
+        // The stop feeds the result symbols in here (hidden top image), so they scroll into view like real reel symbols.
+        var feed = reelFeed[columnIndex];
+        reel.images[0].sprite = GetSymbolSprite(feed.Count > 0 ? feed.Dequeue() : Random.Range(0, 9));
         OnReelCycled?.Invoke(columnIndex);
     }
 
@@ -662,7 +654,9 @@ public class SlotView : MonoBehaviour
                 }
             }
 
-            float settleWait = quickStopRequested ? quickStopDuration : (stopOvershootDuration + stopSettleDuration);
+            // A normal stop also scrolls the result in (rows + 2 steps) before settling.
+            float feedTime = quickStopRequested ? 0f : (3 + VisibleStartIndex) * (symbolHeight / spinSpeed);
+            float settleWait = quickStopRequested ? quickStopDuration : (feedTime + stopOvershootDuration + stopSettleDuration);
             yield return new WaitForSeconds(settleWait);
         }
 
@@ -680,6 +674,21 @@ public class SlotView : MonoBehaviour
             yield return new WaitForSeconds(delay);
         }
 
+        // Normal stop: feed the 3 result symbols (bottom row first) into the hidden top image and let them
+        // scroll down into the rows. Only 3 sprites are written, off screen, so nothing visibly jumps.
+        bool fed = false;
+        if (!isQuickStop && targetSymbols != null && columnIndex < reelCycleCount.Count)
+        {
+            var feed = reelFeed[columnIndex];
+            feed.Clear();
+            for (int row = targetSymbols.Count - 1; row >= 0; row--) feed.Enqueue(targetSymbols[row]);
+            int landAt = reelCycleCount[columnIndex] + targetSymbols.Count + VisibleStartIndex;
+            while (reelCycleCount[columnIndex] < landAt && !quickStopRequested && isSpinning) yield return null;
+            fed = reelCycleCount[columnIndex] >= landAt;
+            feed.Clear();
+            if (!fed) isQuickStop = true; // quick stop pressed while feeding: finish the quick way
+        }
+
         if (columnIndex < spinTweens.Count && spinTweens[columnIndex] != null)
         {
             spinTweens[columnIndex].Kill();
@@ -687,18 +696,22 @@ public class SlotView : MonoBehaviour
 
         Transform slotTransform = reelTransforms[columnIndex];
 
-        SetReelSymbols(columnIndex, targetSymbols, false);
+        if (!fed) SetReelSymbols(columnIndex, targetSymbols, false);
 
-        float currentY = slotTransform.localPosition.y;
-        float targetY = middlePosition;
-        float offset = (currentY - targetY) % cycleDistance;
-        if (offset < 0) offset += cycleDistance;
+        if (!fed)
+        {
+            float currentY = slotTransform.localPosition.y;
+            float targetY = middlePosition;
+            float offset = (currentY - targetY) % cycleDistance;
+            if (offset < 0) offset += cycleDistance;
 
-        slotTransform.localPosition = new Vector3(
-            slotTransform.localPosition.x,
-            targetY + offset,
-            0
-        );
+            slotTransform.localPosition = new Vector3(
+                slotTransform.localPosition.x,
+                targetY + offset,
+                0
+            );
+        }
+        // fed: the result just reached its rows at the middle position, so the overshoot simply continues the motion.
 
         // ── Play reel-stop sound immediately when symbols lock in ──────────
         if (playStopSound)
@@ -843,7 +856,7 @@ public class SlotView : MonoBehaviour
         List<Sprite> animSprites = animationSpriteArrays[symbolId];
         if (animSprites == null || animSprites.Count == 0) return;
 
-        imageAnim.textureArray = animSprites;
+        SetAnimFrames(imageAnim, animSprites);
 
         Color originalColor = new Color(symbolImage.color.r, symbolImage.color.g, symbolImage.color.b, 1f);
 
@@ -1044,7 +1057,7 @@ public class SlotView : MonoBehaviour
                 continue;
             }
 
-            imageAnim.textureArray = animSprites;
+            SetAnimFrames(imageAnim, animSprites);
             imageAnim.doLoopAnimation = true;
 
             animGO.SetActive(true);
@@ -1249,7 +1262,7 @@ public class SlotView : MonoBehaviour
         }
 
         // Set the sprite array on the ImageAnimation component
-        imageAnim.textureArray = animSprites;
+        SetAnimFrames(imageAnim, animSprites);
 
         Color originalColor = new Color(symbolImage.color.r, symbolImage.color.g, symbolImage.color.b, 1f);
 
@@ -1380,12 +1393,83 @@ public class SlotView : MonoBehaviour
         RestoreAllSymbolColors(killTweens: true);
     }
 
+    // ---- Bonus trigger: the landed bonus symbols loop their frame animation ----
+    // One owner: PlayTriggerSymbolAnims shows it, StopTriggerSymbolAnims hides it (safe to call any time).
+    private readonly List<Vector2Int> triggerAnimCells = new List<Vector2Int>();
+
+    internal void PlayTriggerSymbolAnims(IEnumerable<int> flatPositions)
+    {
+        StopTriggerSymbolAnims();
+        if (flatPositions == null || currentDisplayMatrix == null) return;
+        foreach (int flat in flatPositions)
+        {
+            int col = flat % 5, row = flat / 5;
+            if (col >= reelImagesList.Count || reelImagesList[col].images == null || reelImagesList[col].images.Count != 7) continue;
+            if (col >= currentDisplayMatrix.Count || row >= currentDisplayMatrix[col].Count) continue;
+            Image symbolImage = reelImagesList[col].images[2 + row];
+            var animGO = WinBox(winAnimationColumns, col, row);
+            var imageAnim = animGO != null ? animGO.GetComponent<ImageAnimation>() : null;
+            int symbolId = currentDisplayMatrix[col][row];
+            if (symbolImage == null || imageAnim == null || symbolId < 0 || symbolId >= animationSpriteArrays.Length) continue;
+            var frames = animationSpriteArrays[symbolId];
+            if (frames == null || frames.Count == 0) continue;
+
+            SetAnimFrames(imageAnim, frames);
+            imageAnim.doLoopAnimation = true;
+            imageAnim.onLoopComplete = null;
+            animGO.SetActive(true);
+            if (imageAnim.rendererDelegate != null)
+            {
+                imageAnim.rendererDelegate.DOKill();
+                Color ac = imageAnim.rendererDelegate.color;
+                imageAnim.rendererDelegate.color = new Color(ac.r, ac.g, ac.b, 1f);
+            }
+            symbolImage.DOKill();
+            Color sc = symbolImage.color;
+            symbolImage.color = new Color(sc.r, sc.g, sc.b, 0f);
+            imageAnim.StartAnimation();
+            triggerAnimCells.Add(new Vector2Int(col, row));
+        }
+    }
+
+    internal void StopTriggerSymbolAnims()
+    {
+        foreach (var cell in triggerAnimCells)
+        {
+            var animGO = WinBox(winAnimationColumns, cell.x, cell.y);
+            var imageAnim = animGO != null ? animGO.GetComponent<ImageAnimation>() : null;
+            if (imageAnim != null) imageAnim.StopAnimation();
+            if (animGO != null) animGO.SetActive(false);
+            if (cell.x < reelImagesList.Count && reelImagesList[cell.x].images != null && reelImagesList[cell.x].images.Count == 7)
+            {
+                Image symbolImage = reelImagesList[cell.x].images[2 + cell.y];
+                if (symbolImage != null)
+                {
+                    symbolImage.DOKill();
+                    Color sc = symbolImage.color;
+                    symbolImage.color = new Color(sc.r, sc.g, sc.b, 1f);
+                }
+            }
+        }
+        triggerAnimCells.Clear();
+    }
+
+    // Every symbol animation plays at 24 fps: ImageAnimation's speed must equal its frame count
+    // (31-frame symbols -> 31, the 69-frame Scatter -> 69). One place, so the speed never depends on what was set before.
+    private static void SetAnimFrames(ImageAnimation imageAnim, List<Sprite> frames)
+    {
+        imageAnim.textureArray = frames;
+        if (frames != null && frames.Count > 0) imageAnim.AnimationSpeed = frames.Count;
+    }
+
+    // The reel icon at this cell (holds ScatterWheelCell: scatter wheel, particle, SymbolFront).
     internal Transform GetCellOverlayParent(int col, int row)
     {
-        if (winAnimationColumns == null || col < 0 || col >= winAnimationColumns.Length) return null;
-        var rows = winAnimationColumns[col]?.rows;
-        if (rows == null || row < 0 || row >= rows.Length) return null;
-        return rows[row] != null ? rows[row].transform.parent : null;
+        if (reelImagesList == null || col < 0 || col >= reelImagesList.Count || row < 0 || row > 2) return null;
+        var reel = reelImagesList[col];
+        if (reel.images == null || reel.images.Count != 7) return null;
+        var icon = reel.images[2 + row];
+        return icon != null ? icon.transform : null;
     }
 
     internal void SetCellSymbolHidden(int col, int row, bool hidden)

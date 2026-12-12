@@ -25,6 +25,10 @@ public class UltraBonusController : MonoBehaviour
     [SerializeField] private GameManager gameManager;
     [SerializeField] private UIManager uiManager;
     [SerializeField] private GameObject slotObject;
+    [Tooltip("The base reels inside SlotObject (SlotHolder). Hidden while the bonus lanes are shown in the same frame.")]
+    [SerializeField] private GameObject baseReelsRoot;
+    [Tooltip("The 3 bonus lanes inside SlotObject's frame (BonusLanesPanel). One frame for both: never a copy.")]
+    [SerializeField] private GameObject bonusLanesPanel;
     [SerializeField] private SlotView slotView;
 
     [Header("Trigger Highlight (before transition)")]
@@ -60,6 +64,12 @@ public class UltraBonusController : MonoBehaviour
     [SerializeField] private float laneLandBounce = 40f;
     [SerializeField] private float laneLandDuration = 0.18f;
     [SerializeField] private float laneScrollSpeed = 2200f;
+    [Tooltip("Lane spin: seconds every lane spins before the first one starts landing.")]
+    [SerializeField] private float laneSpinMinTime = 1.2f;
+    [Tooltip("Lane spin: seconds between one lane landing and the next one starting to land.")]
+    [SerializeField] private float laneStopStagger = 0.35f;
+    [Tooltip("Lane spin: chance (0-1) that a passing slot is empty, like the reference strip.")]
+    [Range(0f, 1f)] [SerializeField] private float laneBlankChance = 0.3f;
 
     [Header("Bonus Reels Exit (frame slides down before the wheels)")]
     [Tooltip("Seconds the landed wheels stay in the lanes before the frame starts sliding down.")]
@@ -180,16 +190,11 @@ public class UltraBonusController : MonoBehaviour
             if (transitionTitleRect != null) transitionTitleRect.gameObject.SetActive(false);
         }
 
-        // Bonus reels screen (3 zoomed lanes)
-        if (slotObject != null) slotObject.SetActive(false);
+        // Bonus reels screen: the same slot frame, its base reels swapped for the 3 bonus lanes.
+        if (slotObject != null) slotObject.SetActive(true);
+        ShowBonusLanesInFrame(true);
         if (ultraBonusRoot != null) ultraBonusRoot.SetActive(true);
-        if (bonusReelsRoot != null) bonusReelsRoot.SetActive(true);
-        if (bonusReelsGroup != null)
-        {
-            ResetReelsPosition();
-            bonusReelsGroup.gameObject.SetActive(true);
-            bonusReelsGroup.alpha = 1f;
-        }
+        if (bonusReelsRoot != null) bonusReelsRoot.SetActive(false);
         if (wheelStageRoot != null) wheelStageRoot.SetActive(false);
         LayoutLanes();
         ClearAllLanes();
@@ -232,27 +237,24 @@ public class UltraBonusController : MonoBehaviour
             uiManager.CloseUltraPressButtonPopup();
         }
 
-        // Spin 3 lanes vertically and stop staggered 0.3s
+        // Spin the 3 lanes; after laneSpinMinTime they land one by one (laneStopStagger apart), like the reference.
         AudioManager.Instance?.PlayUltraBonusReelsSpin();
-        bool[] laneStopped = new bool[3];
-        Coroutine[] spinCoroutines = new Coroutine[3];
+        bool[] stopRequested = new bool[3];
+        bool[] landed = new bool[3];
         for (int lane = 0; lane < 3; lane++)
         {
             int l = lane;
-            spinCoroutines[lane] = StartCoroutine(SpinBonusLaneRoutine(l, () => laneStopped[l]));
+            int wheelType = (result.bonusReels != null && l < result.bonusReels.Count) ? result.bonusReels[l] : 0;
+            StartCoroutine(SpinBonusLaneRoutine(l, wheelType, () => stopRequested[l], () => { landed[l] = true; }));
         }
 
-        yield return new WaitForSeconds(0.9f);
+        yield return new WaitForSeconds(laneSpinMinTime);
 
         for (int lane = 0; lane < 3; lane++)
         {
-            if (lane > 0) yield return new WaitForSeconds(0.3f);
-            laneStopped[lane] = true;
-            if (spinCoroutines[lane] != null) StopCoroutine(spinCoroutines[lane]);
-
-            int wheelType = (result.bonusReels != null && lane < result.bonusReels.Count) ? result.bonusReels[lane] : 0;
-            SetLandedLane(lane, wheelType);
-            AudioManager.Instance?.PlayReelStop();
+            stopRequested[lane] = true;
+            while (!landed[lane]) yield return null;
+            if (lane < 2 && laneStopStagger > 0f) yield return new WaitForSeconds(laneStopStagger);
         }
         AudioManager.Instance?.StopUltraBonusReelsSpin();
 
@@ -269,23 +271,23 @@ public class UltraBonusController : MonoBehaviour
 
     private IEnumerator OnBonusReelsComplete(UltraWheelResult result, System.Action onComplete)
     {
-        // Hide slot/Ultra frame & bonus reels -> show WheelStage over game background
-        if (bonusReelsGroup != null)
+        // Like the reference: the landed wheels stay in the lanes, then the slot frame itself (with the lanes) slides down off screen.
+        if (reelsExitClearHold > 0f) yield return new WaitForSeconds(reelsExitClearHold);
+        if (slotObject != null)
         {
-            // Like the reference: the landed wheels stay in the lanes, then the whole frame (with the lanes) slides down off screen.
-            if (reelsExitClearHold > 0f) yield return new WaitForSeconds(reelsExitClearHold);
+            CacheReturnRestPositions();
+            KillReturnSlides();
+            var soRt = (RectTransform)slotObject.transform;
+            var down = soRt.DOAnchorPosY(slotObjectRestPos.y - reelsExitDistance, reelsExitDuration).SetEase(reelsExitEase);
+            returnTweens.Add(down);
+            yield return down.WaitForCompletion();
+            returnTweens.Clear();
 
-            var reelsRt = (RectTransform)bonusReelsGroup.transform;
-            CacheReelsRestPosition();
-            reelsRt.DOKill();
-            yield return reelsRt.DOAnchorPosY(reelsRestPos.y - reelsExitDistance, reelsExitDuration)
-                .SetEase(reelsExitEase)
-                .WaitForCompletion();
-
-            // Matching hide, done while off screen: empty the lanes and put the frame back for the next round.
-            bonusReelsGroup.gameObject.SetActive(false);
+            // Matching hide, done while off screen: frame hidden, lanes emptied, base reels back inside it, frame back in place.
+            slotObject.SetActive(false);
+            ShowBonusLanesInFrame(false);
             ClearAllLanes();
-            ResetReelsPosition();
+            soRt.anchoredPosition = slotObjectRestPos;
         }
         if (bonusReelsRoot != null) bonusReelsRoot.SetActive(false);
 
@@ -409,6 +411,7 @@ public class UltraBonusController : MonoBehaviour
                 if (ultraBonusRoot != null) ultraBonusRoot.SetActive(false);
                 ResetReturnSlidePositions();
                 ClearTriggerHighlight();
+                ShowBonusLanesInFrame(false);
                 if (slotObject != null) slotObject.SetActive(true);
             };
             uiManager.OnUltraTakeClosingStarted = finishReturnNow; // safety: TAKE pressed before/while the slide runs -> snap to the end state
@@ -441,6 +444,7 @@ public class UltraBonusController : MonoBehaviour
         ClearTriggerHighlight();
         if (wheelStageRoot != null) wheelStageRoot.SetActive(false);
         if (ultraBonusRoot != null) ultraBonusRoot.SetActive(false);
+        ShowBonusLanesInFrame(false);
         if (slotObject != null) slotObject.SetActive(true);
 
         if (uiManager != null)
@@ -536,7 +540,8 @@ public class UltraBonusController : MonoBehaviour
         if (lanes == null) return;
         for (int l = 0; l < lanes.Length && l < 3; l++)
         {
-            for (int s = 0; s < 3; s++)
+            int n = LaneSlotCount(l), center = LaneCenter(l);
+            for (int s = 0; s < n; s++)
             {
                 var slot = Slot(l, s);
                 if (slot == null) continue;
@@ -544,7 +549,8 @@ public class UltraBonusController : MonoBehaviour
 #if UNITY_EDITOR
                 if (!Application.isPlaying) UnityEditor.Undo.RecordObject(slotRt, "Apply Lane Layout");
 #endif
-                slotRt.anchoredPosition = new Vector2(0f, (1 - s) * laneIconSpacing);
+                // slots[] is top -> bottom; the middle one sits in the lane centre.
+                slotRt.anchoredPosition = new Vector2(0f, (center - s) * laneIconSpacing);
             }
             if (laneStrips != null && l < laneStrips.Length && laneStrips[l] != null)
             {
@@ -556,69 +562,120 @@ public class UltraBonusController : MonoBehaviour
         }
     }
 
-    private IEnumerator SpinBonusLaneRoutine(int lane, System.Func<bool> isStopped)
-    {
-        RectTransform strip = (laneStrips != null && lane < laneStrips.Length) ? laneStrips[lane] : null;
-        FillLaneRandom(lane);
+    // ---- Lane content: what each slot of a lane shows (0 = empty, 1..3 = wheel type), top -> bottom ----
+    private int[][] laneContent;
 
-        float scrollY = laneLandY;
-        while (!isStopped())
-        {
-            if (strip != null)
-            {
-                scrollY -= laneScrollSpeed * Time.deltaTime;
-                if (scrollY <= laneLandY - laneIconSpacing)
-                {
-                    scrollY += laneIconSpacing;
-                    // New icons only when the strip wraps (not every frame), like a real reel.
-                    FillLaneRandom(lane);
-                }
-                strip.anchoredPosition = new Vector2(0f, scrollY);
-            }
-            yield return null;
-        }
+    private int LaneSlotCount(int lane)
+    {
+        return (lanes != null && lane >= 0 && lane < lanes.Length && lanes[lane] != null && lanes[lane].slots != null)
+            ? lanes[lane].slots.Length : 0;
     }
 
-    private void FillLaneRandom(int lane)
+    private int LaneCenter(int lane) { return LaneSlotCount(lane) / 2; }
+
+    private int RandomLaneContent() { return Random.value < laneBlankChance ? 0 : Random.Range(1, 4); }
+
+    private void EnsureLaneContent(int lane)
     {
-        for (int s = 0; s < 3; s++)
+        if (laneContent == null || laneContent.Length != 3) laneContent = new int[3][];
+        int n = LaneSlotCount(lane);
+        if (laneContent[lane] == null || laneContent[lane].Length != n) laneContent[lane] = new int[n];
+    }
+
+    private void ApplyLaneContent(int lane)
+    {
+        var c = laneContent[lane];
+        for (int s = 0; s < c.Length; s++)
         {
             var slot = Slot(lane, s);
             if (slot == null) continue;
             slot.StopSpin();
-            slot.ShowWheel(Random.Range(1, 4), pop: false);
+            if (c[s] >= 1 && c[s] <= 3) slot.ShowWheel(c[s], pop: false);
+            else slot.ShowEmpty();
         }
     }
 
-    private void SetLandedLane(int lane, int wheelType)
+    // Like a real reel: everything moves down one place and a new icon (or a gap) comes in at the top.
+    private void ShiftLaneDown(int lane, int incoming)
+    {
+        var c = laneContent[lane];
+        for (int s = c.Length - 1; s > 0; s--) c[s] = c[s - 1];
+        if (c.Length > 0) c[0] = incoming;
+        ApplyLaneContent(lane);
+    }
+
+    private void FillLaneRandom(int lane)
+    {
+        EnsureLaneContent(lane);
+        var c = laneContent[lane];
+        int center = LaneCenter(lane);
+        // The waiting lanes always show a wheel in the middle (never blank), like the reference.
+        for (int s = 0; s < c.Length; s++) c[s] = s == center ? Random.Range(1, 4) : RandomLaneContent();
+        ApplyLaneContent(lane);
+    }
+
+    // One lane: scrolls down at a constant speed. Once told to stop, the result enters at the (hidden) top,
+    // scrolls into view like any other icon and glides into the middle with a small overshoot.
+    private IEnumerator SpinBonusLaneRoutine(int lane, int resultType, System.Func<bool> stopRequested, System.Action onLanded)
     {
         RectTransform strip = (laneStrips != null && lane < laneStrips.Length) ? laneStrips[lane] : null;
+        EnsureLaneContent(lane);
+        int center = LaneCenter(lane);
+        int wrapsLeft = -1; // -1 = result not placed yet; 0 = result is one place above the middle
+        float scrollY = laneLandY;
         if (strip != null)
         {
             strip.DOKill();
-            strip.anchoredPosition = new Vector2(0f, laneLandY + laneLandBounce);
-            strip.DOAnchorPosY(laneLandY, laneLandDuration).SetEase(Ease.OutBack);
+            strip.anchoredPosition = new Vector2(0f, scrollY);
         }
 
-        bool hasWheel = wheelType >= 1 && wheelType <= 3;
-        // Neighbours always show an icon so the lane never looks empty; avoid repeating the center type.
-        int above = hasWheel ? (wheelType % 3) + 1 : Random.Range(1, 4);
-        int below = hasWheel ? ((wheelType + 1) % 3) + 1 : Random.Range(1, 4);
-
-        Slot(lane, 0)?.ShowWheel(above, pop: false);
-        Slot(lane, 2)?.ShowWheel(below, pop: false);
-
-        var center = Slot(lane, 1);
-        if (center == null) return;
-        if (hasWheel)
+        while (true)
         {
-            center.ShowWheel(wheelType, pop: true);
-            center.StartSpin();
+            scrollY -= laneScrollSpeed * Time.deltaTime;
+            if (scrollY <= laneLandY - laneIconSpacing)
+            {
+                scrollY += laneIconSpacing;
+                if (wrapsLeft < 0 && stopRequested())
+                {
+                    ShiftLaneDown(lane, resultType);
+                    wrapsLeft = Mathf.Max(0, center - 1);
+                }
+                else
+                {
+                    ShiftLaneDown(lane, RandomLaneContent());
+                    if (wrapsLeft > 0) wrapsLeft--;
+                }
+                if (wrapsLeft == 0)
+                {
+                    if (strip != null) strip.anchoredPosition = new Vector2(0f, scrollY);
+                    break;
+                }
+            }
+            if (strip != null) strip.anchoredPosition = new Vector2(0f, scrollY);
+            yield return null;
         }
-        else
+
+        // Last place: glide down with a soft overshoot, then settle (content moves down, strip back to rest).
+        if (strip != null)
         {
-            center.ShowEmpty();
+            float y = scrollY;
+            var glide = DOTween.To(() => y, v => { y = v; strip.anchoredPosition = new Vector2(0f, v); },
+                    laneLandY - laneIconSpacing, Mathf.Max(0.05f, laneLandDuration))
+                .SetEase(Ease.OutBack, Mathf.Max(0.5f, laneLandBounce / 25f))
+                .SetTarget(strip);
+            yield return glide.WaitForCompletion();
+            strip.anchoredPosition = new Vector2(0f, laneLandY);
         }
+        ShiftLaneDown(lane, RandomLaneContent());
+
+        var centerSlot = Slot(lane, center);
+        if (centerSlot != null && resultType >= 1 && resultType <= 3)
+        {
+            centerSlot.ShowWheel(resultType, pop: true);
+            centerSlot.StartSpin();
+        }
+        AudioManager.Instance?.PlayReelStop();
+        onLanded?.Invoke();
     }
 
     private void ClearAllLanes()
@@ -630,7 +687,12 @@ public class UltraBonusController : MonoBehaviour
                 laneStrips[l].DOKill();
                 laneStrips[l].anchoredPosition = new Vector2(0f, laneLandY);
             }
-            for (int s = 0; s < 3; s++) Slot(l, s)?.ResetSlot();
+            for (int s = 0; s < LaneSlotCount(l); s++)
+            {
+                // '?.' skips Unity's destroyed-object check (e.g. disconnect while Play mode stops), so test with != null.
+                var slot = Slot(l, s);
+                if (slot != null) slot.ResetSlot();
+            }
         }
     }
     // ---- Wheel stage -> base reels (matching the reels -> wheels exit) ----
@@ -734,6 +796,13 @@ public class UltraBonusController : MonoBehaviour
         returnTweens.Clear();
     }
 
+    // One owner for what shows inside the slot frame: the base reels or the 3 bonus lanes.
+    private void ShowBonusLanesInFrame(bool lanes)
+    {
+        if (baseReelsRoot != null) baseReelsRoot.SetActive(!lanes);
+        if (bonusLanesPanel != null) bonusLanesPanel.SetActive(lanes);
+    }
+
     private void CacheReelsRestPosition()
     {
         if (reelsRestCached || bonusReelsGroup == null) return;
@@ -763,6 +832,7 @@ public class UltraBonusController : MonoBehaviour
         if (bonusReelsRoot != null) bonusReelsRoot.SetActive(false);
         if (wheelStageRoot != null) wheelStageRoot.SetActive(false);
         if (ultraBonusRoot != null) ultraBonusRoot.SetActive(false);
+        ShowBonusLanesInFrame(false);
         if (slotObject != null) slotObject.SetActive(true);
         if (uiManager != null)
         {
@@ -789,7 +859,8 @@ public class UltraBonusController : MonoBehaviour
             var cell = slotView.GetCellOverlayParent(pos.col, pos.row)?.GetComponent<ScatterWheelCell>();
             if (cell != null)
             {
-                cell.ShowParticle(true);
+                // The symbol's own frame animation (drawn above the sparkles) shows the logo, so no static copy is needed.
+                cell.ShowParticle(false);
                 highlightCells.Add(cell);
             }
         }
@@ -801,6 +872,7 @@ public class UltraBonusController : MonoBehaviour
         highlightKeepsScatter = IsScatterDisplayedThisSpin();
         if (!highlightKeepsScatter) slotView.DimOnlyCells(flat);
         slotView.ShowWinBoxes(flat);
+        slotView.PlayTriggerSymbolAnims(flat);
 
         if (triggerHighlightHold > 0f) yield return new WaitForSeconds(triggerHighlightHold);
     }
@@ -810,6 +882,7 @@ public class UltraBonusController : MonoBehaviour
         foreach (var hc in highlightCells)
             if (hc != null) hc.HideParticle();
         highlightCells.Clear();
+        if (slotView != null) slotView.StopTriggerSymbolAnims();
 
         if (!highlightActive || slotView == null) return;
         highlightActive = false;
@@ -892,8 +965,8 @@ public class UltraBonusController : MonoBehaviour
         if (lanes == null || lane < 0 || lane >= lanes.Length || lanes[lane] == null) return null;
         var arr = lanes[lane].slots;
         var s = (arr != null && slot >= 0 && slot < arr.Length) ? arr[slot] : null;
-        if (s == null) WarnMissingRefs($"lanes[{lane}].slots[{slot}]");
-        return s;
+        if (ReferenceEquals(s, null)) { WarnMissingRefs($"lanes[{lane}].slots[{slot}]"); return null; }
+        return s != null ? s : null; // destroyed (scene unloading / Play mode stopping): quietly treat as missing
     }
     private void WarnMissingRefs(string what)
     {
