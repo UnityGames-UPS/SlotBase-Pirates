@@ -16848,6 +16848,7 @@ MonoBehaviour:
   restTolerance: 1
   hideWhileActive:
   - {fileID: 1317982984}
+  hideDuringUltra: {fileID: 1206269886}
 --- !u!1 &260543319
 GameObject:
   m_ObjectHideFlags: 0
@@ -76159,7 +76160,7 @@ MonoBehaviour:
   reelsExitDistance: 1300
   reelsExitDuration: 1
   returnToReelsDelay: 1
-  reelsExitEase: 4
+  reelsExitEase: 1
   stageGapHold: 0.3
   stageCharacter: {fileID: 1246953624}
   stageWheels:
@@ -76167,13 +76168,13 @@ MonoBehaviour:
   - {fileID: 277346586}
   - {fileID: 445719041}
   wheelsEnterOffsetY: -1300
-  wheelsEnterDuration: 0.6
-  wheelsEnterEase: 27
+  wheelsEnterDuration: 1
+  wheelsEnterEase: 1
   stageExitDistance: 1700
   stageExitDuration: 1.5
-  stageExitEase: 4
+  stageExitEase: 1
   returnGapHold: 0.4
-  slotEnterDuration: 0.6
+  slotEnterDuration: 1
   slotEnterEase: 1
   wheelStageRoot: {fileID: 1324551442}
   wheelStageGroup: {fileID: 1324551444}
@@ -77819,7 +77820,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 6.389036}
+  m_AnchoredPosition: {x: 0, y: 6.389038}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1229960863
@@ -83839,8 +83840,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -19.900024, y: 19.710999}
-  m_SizeDelta: {x: 67.731, y: 39.422}
+  m_AnchoredPosition: {x: -19.900024, y: 39.093}
+  m_SizeDelta: {x: 67.731, y: 78.186}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1316743926
 MonoBehaviour:
@@ -84861,7 +84862,7 @@ MonoBehaviour:
   clipBonusMusic: {fileID: 0}
   clipButtonPressed: {fileID: 8300000, guid: 85dec574358ac61449df72050e88cabb, type: 3}
   clipSpinStart: {fileID: 8300000, guid: 2dbe7cabdbc43e2469b7ffd863f1cfd4, type: 3}
-  clipReelSpinLoop: {fileID: 8300000, guid: 26fb0fe30cff9e9479f93c7517b88c67, type: 3}
+  clipReelSpinLoop: {fileID: 8300000, guid: 149c73cf779a86f4ba381574786261ee, type: 3}
   clipReelStop: {fileID: 8300000, guid: 0b49719a18e0b9a4cab6dff0090922b7, type: 3}
   clipLineWin: {fileID: 8300000, guid: 4cb62b0503644e54c9066fd69747ebb0, type: 3}
   clipScatterLand: {fileID: 8300000, guid: d4293cfc0ba53bc43ac9cd7aa51e5054, type: 3}
@@ -102595,7 +102596,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1604100393
 RectTransform:
   m_ObjectHideFlags: 0
@@ -113521,7 +113522,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1762514895
 RectTransform:
   m_ObjectHideFlags: 0

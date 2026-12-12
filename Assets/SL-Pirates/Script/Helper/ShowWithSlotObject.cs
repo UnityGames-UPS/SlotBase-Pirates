@@ -12,6 +12,8 @@ public class ShowWithSlotObject : MonoBehaviour
     [SerializeField] private float restTolerance = 1f;
     [Tooltip("The linked objects also hide while any of these is on (e.g. BonusLanesPanel: no logo during the Ultra bonus lanes).")]
     [SerializeField] private GameObject[] hideWhileActive;
+    [Tooltip("The linked objects also hide for the whole Ultra bonus: from the Ultra trigger until the round is done.")]
+    [SerializeField] private UltraBonusController hideDuringUltra;
 
     private RectTransform rt;
     private Vector2 restPos;
@@ -40,6 +42,7 @@ public class ShowWithSlotObject : MonoBehaviour
         if (hideWhileActive != null)
             foreach (var go in hideWhileActive)
                 if (go != null && go.activeInHierarchy) { blocked = true; break; }
+        if (hideDuringUltra != null && hideDuringUltra.IsActive) blocked = true;
         SetLinked(inPlace && !blocked);
     }
 

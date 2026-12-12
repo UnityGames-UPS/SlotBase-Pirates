@@ -100,6 +100,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] private Sprite stopDisabledSprite;
     [SerializeField] private Sprite startNormalSprite;
     [SerializeField] private Sprite startPressedSprite;
+
     [SerializeField] private Sprite takeNormalSprite;
     [SerializeField] private Sprite takePressedSprite;
     [SerializeField] private Sprite takeDisabledSprite;
@@ -802,7 +803,7 @@ public class UIManager : MonoBehaviour
             case SpinButtonState.Start:
                 if (startNormalSprite != null) normal = startNormalSprite;
                 pressed = startPressedSprite != null ? startPressedSprite : normal;
-                disabled = startNormalSprite != null ? startNormalSprite : normal;
+                disabled = normal;
                 break;
             case SpinButtonState.Take:
                 if (takeNormalSprite != null) normal = takeNormalSprite;
@@ -811,11 +812,8 @@ public class UIManager : MonoBehaviour
                 break;
         }
 
-        // Keep Spin/Stop/Start normal look when locked; allow Take to show takeDisabledSprite during transition.
-        if (state != SpinButtonState.Take)
-        {
-            disabled = normal != null ? normal : spinButtonDefaultSprite;
-        }
+        // Locked (not interactable) keeps the button looking pressed, so the player sees it won't react right now.
+        disabled = pressed != null ? pressed : (normal != null ? normal : spinButtonDefaultSprite);
 
         ApplySpinButtonSprites(spinButton, normal != null ? normal : spinButtonDefaultSprite, pressed, disabled);
         ApplySpinButtonSprites(spinButtonPortrait, normal != null ? normal : spinButtonPortraitDefaultSprite, pressed, disabled);
