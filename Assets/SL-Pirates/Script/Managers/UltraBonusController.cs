@@ -725,6 +725,7 @@ public class UltraBonusController : MonoBehaviour
         if (wheelStageRoot != null && wheelStageRoot.activeInHierarchy)
         {
             var ws = (RectTransform)wheelStageRoot.transform;
+            AudioManager.Instance?.PlaySpinStart(); // whoosh as the wheels leave
             var down = ws.DOAnchorPosY(wheelStageRestPos.y - stageExitDistance, stageExitDuration).SetEase(stageExitEase);
             returnTweens.Add(down);
             yield return down.WaitForCompletion();
@@ -734,7 +735,8 @@ public class UltraBonusController : MonoBehaviour
         ClearTriggerHighlight();
         if (returnGapHold > 0f) yield return new WaitForSeconds(returnGapHold);
 
-        // 2. Base reels come up from below into their place.
+        // 2. Base reels come up from below into their place, with the main game music fading back in.
+        AudioManager.Instance?.ExitBonusMusic();
         if (slotObject != null)
         {
             var so = (RectTransform)slotObject.transform;
