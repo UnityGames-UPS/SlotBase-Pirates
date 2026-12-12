@@ -129,12 +129,12 @@ TextureImporter:
       name: Main Slot Frame_0
       rect:
         serializedVersion: 2
-        x: 155
-        y: 13
-        width: 1610
-        height: 1007
+        x: 831
+        y: 227
+        width: 255
+        height: 254
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -151,7 +151,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 90f62ba956177f340a93d87680b73491
     internalID: 0
     vertices: []
     indices: 
