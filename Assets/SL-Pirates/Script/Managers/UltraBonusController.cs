@@ -29,8 +29,8 @@ public class UltraBonusController : MonoBehaviour
 
     [Header("Trigger Highlight (before transition)")]
     [Tooltip("Seconds the Ultra Wheel symbols stay highlighted (win box, dim, particle) before the transition starts.")]
-    [SerializeField] private float triggerHighlightHold = 1f;
-    private readonly List<ImageAnimation> highlightParticles = new List<ImageAnimation>();
+    [SerializeField] private float triggerHighlightHold = 3f;
+    private readonly List<ScatterWheelCell> highlightCells = new List<ScatterWheelCell>();
     private bool highlightKeepsScatter;
     private bool highlightActive;
 
@@ -48,7 +48,6 @@ public class UltraBonusController : MonoBehaviour
     [SerializeField] private RectTransform[] laneStrips = new RectTransform[3];
     [SerializeField] private RectTransform pressPanelRect;
 
-    [SerializeField] private Transform cellsContainer;
     [Tooltip("Lane 0..2: its three UltraLaneSlot instances. Slot visuals (sprites, spin, particle) live on the UltraLaneSlot prefab.")]
     [SerializeField] private UltraLane[] lanes = new UltraLane[3];
 
@@ -63,12 +62,35 @@ public class UltraBonusController : MonoBehaviour
     [SerializeField] private float laneScrollSpeed = 2200f;
 
     [Header("Bonus Reels Exit (frame slides down before the wheels)")]
-    [Tooltip("Seconds the lanes stay empty before the frame starts sliding.")]
-    [SerializeField] private float reelsExitClearHold = 0.3f;
+    [Tooltip("Seconds the landed wheels stay in the lanes before the frame starts sliding down.")]
+    [SerializeField] private float reelsExitClearHold = 0.5f;
     [Tooltip("How far down (UI units) the BonusReels frame slides. Must be enough to leave the screen.")]
     [SerializeField] private float reelsExitDistance = 1300f;
-    [SerializeField] private float reelsExitDuration = 0.6f;
-    [SerializeField] private Ease reelsExitEase = Ease.InQuad;
+    [SerializeField] private float reelsExitDuration = 1.0f;
+
+    [Header("Total Win Popup")]
+    [Tooltip("Seconds after the Total Win popup opens before the base reels come back behind it (TAKE stays on the popup).")]
+    [SerializeField] private float returnToReelsDelay = 1.0f;
+    [SerializeField] private Ease reelsExitEase = Ease.InOutSine;
+
+    [Header("Wheel Stage Enter / Exit (like the reference)")]
+    [Tooltip("Seconds of plain background between the bonus reels leaving and the wheel stage coming in.")]
+    [SerializeField] private float stageGapHold = 0.3f;
+    [Tooltip("Character on the wheel stage. Rises together with the wheels.")]
+    [SerializeField] private RectTransform stageCharacter;
+    [Tooltip("The wheels (Wheel_1..3). They rise from below together with the character.")]
+    [SerializeField] private RectTransform[] stageWheels = new RectTransform[3];
+    [SerializeField] private float wheelsEnterOffsetY = -1300f;
+    [SerializeField] private float wheelsEnterDuration = 0.6f;
+    [SerializeField] private Ease wheelsEnterEase = Ease.OutBack;
+    [Tooltip("How far down the whole wheel stage slides when it leaves. Must be enough to leave the screen.")]
+    [SerializeField] private float stageExitDistance = 1700f;
+    [SerializeField] private float stageExitDuration = 1.5f;
+    [SerializeField] private Ease stageExitEase = Ease.InOutSine;
+    [Tooltip("Seconds of plain background between the wheel stage leaving and the base reels coming up.")]
+    [SerializeField] private float returnGapHold = 0.4f;
+    [SerializeField] private float slotEnterDuration = 0.6f;
+    [SerializeField] private Ease slotEnterEase = Ease.Linear;
     private bool reelsRestCached;
     private Vector2 reelsRestPos;
 
@@ -79,8 +101,7 @@ public class UltraBonusController : MonoBehaviour
     [SerializeField] private GameObject wheelStageRoot;
     [SerializeField] private CanvasGroup wheelStageGroup;
     [SerializeField] private RectTransform[] wheelDiscs = new RectTransform[3];
-    [SerializeField] private SpriteNumberText[] wheelAwardNumbers = new SpriteNumberText[3];
-    [Tooltip("TMP text with a number sprite asset. When assigned it is used instead of the old SpriteNumberText above.")]
+    [Tooltip("Wheel 0..2: Award1Text..3Text. Not used for display any more; the code only keeps them off.")]
     [SerializeField] private TMP_Text[] wheelAwardTMP = new TMP_Text[3];
     [Tooltip("Wheel 0..2: its 22 segment labels (Disc/Seg_0..Seg_21). Assigned in the Inspector.")]
     [SerializeField] private UltraWheelLabels[] wheelSegLabels = new UltraWheelLabels[3];
@@ -104,6 +125,9 @@ public class UltraBonusController : MonoBehaviour
         }
 
         IsActive = true;
+#if UNITY_EDITOR
+        Debug.Log($"[FLOW] Step 6B - UltraBonusController.PlayUltraBonus (totalAward={result.totalAward:0.00})");
+#endif
         EnsureCells();
         AudioManager.Instance?.EnterBonusMusic();
 
@@ -159,7 +183,6 @@ public class UltraBonusController : MonoBehaviour
         // Bonus reels screen (3 zoomed lanes)
         if (slotObject != null) slotObject.SetActive(false);
         if (ultraBonusRoot != null) ultraBonusRoot.SetActive(true);
-        if (cellsContainer != null) cellsContainer.gameObject.SetActive(false);
         if (bonusReelsRoot != null) bonusReelsRoot.SetActive(true);
         if (bonusReelsGroup != null)
         {
@@ -170,6 +193,8 @@ public class UltraBonusController : MonoBehaviour
         if (wheelStageRoot != null) wheelStageRoot.SetActive(false);
         LayoutLanes();
         ClearAllLanes();
+        // Like the reference: the lanes already show wheel icons while waiting for START (never blank).
+        for (int l = 0; l < 3; l++) FillLaneRandom(l);
 
         if (pressPanelRect != null) pressPanelRect.gameObject.SetActive(false);
 
@@ -187,6 +212,9 @@ public class UltraBonusController : MonoBehaviour
         }
 
         IsWaitingForPlayerInput = true;
+#if UNITY_EDITOR
+        Debug.Log("[FLOW] Step 6B - UltraBonusController Waiting START (Lanes)");
+#endif
         while (!startPressed)
         {
             if (Input.GetKeyDown(KeyCode.Space))
@@ -244,8 +272,7 @@ public class UltraBonusController : MonoBehaviour
         // Hide slot/Ultra frame & bonus reels -> show WheelStage over game background
         if (bonusReelsGroup != null)
         {
-            // Like the reference: lanes empty out, then the whole frame slides down off screen.
-            ClearAllLanes();
+            // Like the reference: the landed wheels stay in the lanes, then the whole frame (with the lanes) slides down off screen.
             if (reelsExitClearHold > 0f) yield return new WaitForSeconds(reelsExitClearHold);
 
             var reelsRt = (RectTransform)bonusReelsGroup.transform;
@@ -255,11 +282,12 @@ public class UltraBonusController : MonoBehaviour
                 .SetEase(reelsExitEase)
                 .WaitForCompletion();
 
+            // Matching hide, done while off screen: empty the lanes and put the frame back for the next round.
             bonusReelsGroup.gameObject.SetActive(false);
+            ClearAllLanes();
             ResetReelsPosition();
         }
         if (bonusReelsRoot != null) bonusReelsRoot.SetActive(false);
-        if (cellsContainer != null) cellsContainer.gameObject.SetActive(false);
 
         if (uiManager != null)
         {
@@ -276,39 +304,47 @@ public class UltraBonusController : MonoBehaviour
             for (int i = 0; i < 3; i++)
             {
                 if (wheelDiscs[i] != null) wheelDiscs[i].localRotation = Quaternion.identity;
-                if (wheelAwardNumbers[i] != null) wheelAwardNumbers[i].gameObject.SetActive(false);
+
                 if (wheelAwardTMP != null && i < wheelAwardTMP.Length && wheelAwardTMP[i] != null) wheelAwardTMP[i].gameObject.SetActive(false);
                 SetWheelParticle(i, false);
             }
-            if (wheelStageGroup != null)
+            // Like the reference: short empty background, then the character and the wheels rise from below.
+            yield return StageEnterSlide();
+        }
+
+        startPressed = false;
+        if (uiManager != null)
+        {
+            uiManager.SetSpinButtonState(SpinButtonState.Start);
+            uiManager.SetSpinButtonInteractable(true);
+            uiManager.OnUltraStartPressed = OnStartPressed;
+        }
+
+        IsWaitingForPlayerInput = true;
+#if UNITY_EDITOR
+        Debug.Log("[FLOW] Step 6B - UltraBonusController.OnBonusReelsComplete Waiting START (WheelStage)");
+#endif
+        while (!startPressed)
+        {
+            if (Input.GetKeyDown(KeyCode.Space))
             {
-                wheelStageGroup.alpha = 0f;
-                yield return wheelStageGroup.DOFade(1f, 0.25f).WaitForCompletion();
+                OnStartPressed();
             }
+            yield return null;
+        }
+        IsWaitingForPlayerInput = false;
+
+        if (uiManager != null)
+        {
+            uiManager.OnUltraStartPressed = null;
+            uiManager.SetSpinButtonInteractable(false);
         }
 
         int[] plateValues = new int[3];
         var uw = gameManager?.gameConfig?.piratesFeatures?.ultraWheel;
         List<int>[] awardLists = new List<int>[] { uw?.wheel1Awards, uw?.wheel2Awards, uw?.wheel3Awards };
 
-        // Dim wheels that are not in this round's activeWheels; full colour for the ones that spin
-        for (int wi = 0; wi < 3; wi++)
-        {
-            bool spinsThisRound = false;
-            if (result.wheelSpins != null)
-                foreach (var s in result.wheelSpins) if (s != null && s.wheelId - 1 == wi) { spinsThisRound = true; break; }
-            RectTransform d = (wheelDiscs != null && wi < wheelDiscs.Length) ? wheelDiscs[wi] : null;
-            if (d == null) continue;
-            var view = d.GetComponentInParent<UltraWheelView>();
-            Transform wheelRoot = view != null ? view.transform : d.parent;
-            if (wheelRoot == null) continue;
-            float c = spinsThisRound ? 1f : 0.6f;
-            foreach (var g in wheelRoot.GetComponentsInChildren<UnityEngine.UI.Graphic>(true))
-            {
-                if (g is TMPro.TMP_Text) continue;
-                g.color = new Color(c, c, c, g.color.a);
-            }
-        }
+        // Like the reference: all 3 wheels keep their full colour, even the ones that don't spin this round.
 
         if (result.wheelSpins != null)
         {
@@ -317,8 +353,8 @@ public class UltraBonusController : MonoBehaviour
                 if (spin == null) continue;
                 int wIdx = Mathf.Clamp(spin.wheelId - 1, 0, 2);
                 RectTransform disc = wheelDiscs != null && wIdx < wheelDiscs.Length ? wheelDiscs[wIdx] : null;
-                SpriteNumberText awardSNT = wheelAwardNumbers != null && wIdx < wheelAwardNumbers.Length ? wheelAwardNumbers[wIdx] : null;
-                TMP_Text awardTMP = wheelAwardTMP != null && wIdx < wheelAwardTMP.Length ? wheelAwardTMP[wIdx] : null;
+
+
 
                 var list = awardLists[wIdx];
                 if (list != null && list.Count > 0)
@@ -343,21 +379,8 @@ public class UltraBonusController : MonoBehaviour
 
                 AudioManager.Instance?.PlayWheelStop();
 
-                if (awardTMP != null)
-                {
-                    awardTMP.gameObject.SetActive(true);
-                    SpriteFontNumber.Set(awardTMP, spin.awardValue);
-                    awardTMP.transform.DOKill();
-                    awardTMP.transform.localScale = Vector3.one;
-                    awardTMP.transform.DOPunchScale(Vector3.one * 0.15f, 0.25f, 5, 0.5f);
-                }
-                else if (awardSNT != null)
-                {
-                    awardSNT.gameObject.SetActive(true);
-                    awardSNT.SetValue(spin.awardValue);
-                    awardSNT.transform.localScale = Vector3.one;
-                    awardSNT.transform.DOPunchScale(Vector3.one * 0.15f, 0.25f, 5, 0.5f);
-                }
+
+
 
                 // This wheel ran and selected its result: its particle comes on (wheels that don't run stay off).
                 SetWheelParticle(wIdx, true);
@@ -371,16 +394,43 @@ public class UltraBonusController : MonoBehaviour
         if (uiManager != null)
         {
             IsWaitingForPlayerInput = true;
-            uiManager.OnUltraTakeClosingStarted = () =>
+            // Like the reference: the base reels come back BEHIND the open Total Win popup; TAKE then just closes the popup.
+            // Same kind of move as entering the wheels: the wheel stage slides DOWN off screen, then the base reels slide UP into place.
+            bool returnStarted = false;
+            bool returnFinished = false;
+            System.Action finishReturnNow = () =>
             {
+                if (returnFinished) return;
+                returnFinished = true;
+                returnStarted = true;
+                if (returnSlideCo != null) { StopCoroutine(returnSlideCo); returnSlideCo = null; }
+                KillReturnSlides();
                 if (wheelStageRoot != null) wheelStageRoot.SetActive(false);
                 if (ultraBonusRoot != null) ultraBonusRoot.SetActive(false);
+                ResetReturnSlidePositions();
                 ClearTriggerHighlight();
                 if (slotObject != null) slotObject.SetActive(true);
             };
+            uiManager.OnUltraTakeClosingStarted = finishReturnNow; // safety: TAKE pressed before/while the slide runs -> snap to the end state
+#if UNITY_EDITOR
+            Debug.Log($"[FLOW] Step 6B - UltraBonusController -> ShowUltraTotalWinPopup ({result.totalAward:0.00})");
+#endif
             uiManager.ShowUltraTotalWinPopup(result.totalAward, () => { takeClicked = true; }, plateValues);
+            // Like the reference: TAKE works only after the base reels have landed (an early TAKE would snap the slide).
+            uiManager.SetSpinButtonInteractable(false);
+            float waited = 0f;
             while (!takeClicked)
             {
+                waited += Time.deltaTime;
+                if (!returnStarted && waited >= returnToReelsDelay)
+                {
+                    returnStarted = true;
+                    returnSlideCo = StartCoroutine(ReturnToReelsSlide(() =>
+                    {
+                        finishReturnNow();
+                        uiManager.SetSpinButtonInteractable(true);
+                    }));
+                }
                 yield return null;
             }
             IsWaitingForPlayerInput = false;
@@ -406,6 +456,9 @@ public class UltraBonusController : MonoBehaviour
         }
 
         IsActive = false;
+#if UNITY_EDITOR
+        Debug.Log("[FLOW] Step 6B Done - UltraBonusController.OnBonusReelsComplete -> onComplete");
+#endif
         onComplete?.Invoke();
     }
 
@@ -580,6 +633,107 @@ public class UltraBonusController : MonoBehaviour
             for (int s = 0; s < 3; s++) Slot(l, s)?.ResetSlot();
         }
     }
+    // ---- Wheel stage -> base reels (matching the reels -> wheels exit) ----
+    private bool returnRestCached;
+    private Coroutine returnSlideCo;
+    private Vector2 wheelStageRestPos;
+    private Vector2 slotObjectRestPos;
+    private Vector2 characterRestPos;
+    private readonly Vector2[] wheelsRestPos = new Vector2[3];
+    private readonly List<Tween> returnTweens = new List<Tween>();
+
+    // Read fresh at the start of each slide (everything is resting then). Not cached once: OCController moves
+    // WheelStage and the character for portrait/landscape, so an old value would put them in the wrong place.
+    private void CacheReturnRestPositions()
+    {
+        if (wheelStageRoot != null) wheelStageRestPos = ((RectTransform)wheelStageRoot.transform).anchoredPosition;
+        if (slotObject != null) slotObjectRestPos = ((RectTransform)slotObject.transform).anchoredPosition;
+        if (stageCharacter != null) characterRestPos = stageCharacter.anchoredPosition;
+        for (int i = 0; i < stageWheels.Length && i < wheelsRestPos.Length; i++)
+            if (stageWheels[i] != null) wheelsRestPos[i] = stageWheels[i].anchoredPosition;
+        returnRestCached = true;
+    }
+
+    private IEnumerator ReturnToReelsSlide(System.Action onDone)
+    {
+        CacheReturnRestPositions();
+        KillReturnSlides();
+
+        // 1. Wheel stage slides down and away.
+        if (wheelStageRoot != null && wheelStageRoot.activeInHierarchy)
+        {
+            var ws = (RectTransform)wheelStageRoot.transform;
+            var down = ws.DOAnchorPosY(wheelStageRestPos.y - stageExitDistance, stageExitDuration).SetEase(stageExitEase);
+            returnTweens.Add(down);
+            yield return down.WaitForCompletion();
+        }
+        if (wheelStageRoot != null) wheelStageRoot.SetActive(false);
+        if (ultraBonusRoot != null) ultraBonusRoot.SetActive(false);
+        ClearTriggerHighlight();
+        if (returnGapHold > 0f) yield return new WaitForSeconds(returnGapHold);
+
+        // 2. Base reels come up from below into their place.
+        if (slotObject != null)
+        {
+            var so = (RectTransform)slotObject.transform;
+            so.anchoredPosition = new Vector2(slotObjectRestPos.x, slotObjectRestPos.y - reelsExitDistance);
+            slotObject.SetActive(true);
+            var up = so.DOAnchorPosY(slotObjectRestPos.y, slotEnterDuration).SetEase(slotEnterEase);
+            returnTweens.Add(up);
+            yield return up.WaitForCompletion();
+        }
+
+        onDone?.Invoke();
+    }
+
+    private void KillReturnSlides()
+    {
+        foreach (var tw in returnTweens) tw?.Kill();
+        returnTweens.Clear();
+    }
+
+    // Matching hide for the return slide: both objects back at their resting positions.
+    private void ResetReturnSlidePositions()
+    {
+        if (!returnRestCached) return;
+        if (wheelStageRoot != null) ((RectTransform)wheelStageRoot.transform).anchoredPosition = wheelStageRestPos;
+        if (slotObject != null) ((RectTransform)slotObject.transform).anchoredPosition = slotObjectRestPos;
+        if (stageCharacter != null) stageCharacter.anchoredPosition = characterRestPos;
+        for (int i = 0; i < stageWheels.Length && i < wheelsRestPos.Length; i++)
+            if (stageWheels[i] != null) stageWheels[i].anchoredPosition = wheelsRestPos[i];
+    }
+
+    // Wheel stage comes in: empty background, then the character and the wheels rise from below together.
+    // Matching hide: ReturnToReelsSlide / ResetReturnSlidePositions.
+    private IEnumerator StageEnterSlide()
+    {
+        CacheReturnRestPositions();
+        KillReturnSlides();
+        ResetReturnSlidePositions();
+        if (wheelStageGroup != null) wheelStageGroup.alpha = 1f;
+
+        if (stageCharacter != null) stageCharacter.anchoredPosition = characterRestPos + new Vector2(0f, wheelsEnterOffsetY);
+        for (int i = 0; i < stageWheels.Length && i < wheelsRestPos.Length; i++)
+            if (stageWheels[i] != null) stageWheels[i].anchoredPosition = wheelsRestPos[i] + new Vector2(0f, wheelsEnterOffsetY);
+
+        if (stageGapHold > 0f) yield return new WaitForSeconds(stageGapHold);
+
+        Tween last = null;
+        if (stageCharacter != null)
+        {
+            last = stageCharacter.DOAnchorPos(characterRestPos, wheelsEnterDuration).SetEase(wheelsEnterEase);
+            returnTweens.Add(last);
+        }
+        for (int i = 0; i < stageWheels.Length && i < wheelsRestPos.Length; i++)
+        {
+            if (stageWheels[i] == null) continue;
+            last = stageWheels[i].DOAnchorPos(wheelsRestPos[i], wheelsEnterDuration).SetEase(wheelsEnterEase);
+            returnTweens.Add(last);
+        }
+        if (last != null) yield return last.WaitForCompletion();
+        returnTweens.Clear();
+    }
+
     private void CacheReelsRestPosition()
     {
         if (reelsRestCached || bonusReelsGroup == null) return;
@@ -601,6 +755,8 @@ public class UltraBonusController : MonoBehaviour
     {
         StopAllCoroutines();
         ResetReelsPosition();
+        KillReturnSlides();
+        ResetReturnSlidePositions();
         CleanupAll();
         ClearTriggerHighlight();
         if (ultraTransitionRoot != null) ultraTransitionRoot.SetActive(false);
@@ -631,13 +787,10 @@ public class UltraBonusController : MonoBehaviour
             flat.Add(pos.row * 5 + pos.col);
 
             var cell = slotView.GetCellOverlayParent(pos.col, pos.row)?.GetComponent<ScatterWheelCell>();
-            var particle = cell != null ? cell.Particle : null;
-            if (particle != null)
+            if (cell != null)
             {
-                particle.doLoopAnimation = true;
-                particle.gameObject.SetActive(true);
-                particle.StartAnimation();
-                highlightParticles.Add(particle);
+                cell.ShowParticle(true);
+                highlightCells.Add(cell);
             }
         }
         if (flat.Count == 0) yield break;
@@ -654,13 +807,9 @@ public class UltraBonusController : MonoBehaviour
 
     private void ClearTriggerHighlight()
     {
-        foreach (var particle in highlightParticles)
-        {
-            if (particle == null) continue;
-            particle.StopAnimation();
-            particle.gameObject.SetActive(false);
-        }
-        highlightParticles.Clear();
+        foreach (var hc in highlightCells)
+            if (hc != null) hc.HideParticle();
+        highlightCells.Clear();
 
         if (!highlightActive || slotView == null) return;
         highlightActive = false;
